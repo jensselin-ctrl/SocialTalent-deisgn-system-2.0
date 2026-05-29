@@ -1,0 +1,239 @@
+/* =========================================================
+   Design System 2.0 — Tokens
+   Generated source: src/tokens/tokens.json
+   WCAG 2.2 AA verified — see Figma file for contrast measurements.
+   ========================================================= */
+
+:root {
+  /* ---------- Primitive: Primary ---------- */
+  --color-primary-emerald: #147D5C;
+  --color-primary-ocean:   #02271F;
+  --color-primary-black:   #1D1D1B;
+  --color-primary-white:   #FFFFFF;
+
+  /* ---------- Primitive: Complementary greens ---------- */
+  --color-green-forest:     #124035;
+  --color-green-leaf:       #00A75D;
+  --color-green-moss:       #659A7E;
+  --color-green-lime-hover: #88FF00;
+  --color-green-lime:       #97F881;
+  --color-green-pistache:   #CBE8C5;
+  --color-green-pastel:     #C2F4C4;
+  --color-green-pear:       #E2FFDC;
+  --color-green-frost:      #EBF5EB;
+  --color-green-snow:       #F2F6F2;
+
+  /* ---------- Primitive: Neutrals ---------- */
+  --color-neutral-black-100: #1D1D1B;
+  --color-neutral-black-75:  #545452;
+  --color-neutral-black-50:  #8A8A89;
+  --color-neutral-black-25:  #C1C1C1;
+  --color-neutral-black-10:  #E2E2E2;
+  --color-neutral-black-5:   #EDEDED;
+  --color-neutral-black-2-5: #F3F3F2;
+
+  /* ---------- Primitive: Status ---------- */
+  --color-status-warning:    #E1931D;
+  --color-status-stop:       #D91919;
+  --color-status-link-light: #0038FF;
+  --color-status-link-dark:  #6B8AFF;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0:  0px;
+  --space-1:  2px;
+  --space-2:  4px;
+  --space-3:  8px;
+  --space-4:  12px;
+  --space-5:  16px;
+  --space-6:  20px;
+  --space-7:  24px;
+  --space-8:  32px;
+  --space-9:  40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 96px;
+
+  /* ---------- Radius ---------- */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  /* ---------- Typography: family + weights ---------- */
+  --font-sans: "TT Hoves Pro", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-demibold: 600;
+
+  /* ---------- Typography: tiers (size / line-height / weight) ---------- */
+  --font-display-lg-size: 60px; --font-display-lg-lh: 68px; --font-display-lg-weight: 600;
+  --font-display-md-size: 48px; --font-display-md-lh: 56px; --font-display-md-weight: 600;
+  --font-display-sm-size: 36px; --font-display-sm-lh: 40px; --font-display-sm-weight: 600;
+
+  --font-h1-size: 36px; --font-h1-lh: 44px; --font-h1-weight: 600;
+  --font-h2-size: 30px; --font-h2-lh: 36px; --font-h2-weight: 600;
+  --font-h3-size: 24px; --font-h3-lh: 29px; --font-h3-weight: 600;
+  --font-h4-size: 20px; --font-h4-lh: 28px; --font-h4-weight: 600;
+  --font-h5-size: 18px; --font-h5-lh: 26px; --font-h5-weight: 600;
+  --font-h6-size: 16px; --font-h6-lh: 22px; --font-h6-weight: 600;
+
+  --font-body-lg-size:      18px; --font-body-lg-lh:      28px; --font-body-lg-weight:      400;
+  --font-body-default-size: 16px; --font-body-default-lh: 24px; --font-body-default-weight: 400;
+  --font-body-sm-size:      14px; --font-body-sm-lh:      20px; --font-body-sm-weight:      400;
+  --font-body-xs-size:      12px; --font-body-xs-lh:      16px; --font-body-xs-weight:      400;
+
+  --font-accent-default-size: 16px; --font-accent-default-lh: 20px; --font-accent-default-weight: 600;
+  --font-accent-sm-size:      14px; --font-accent-sm-lh:      18px; --font-accent-sm-weight:      600;
+
+  --font-label-default-size: 14px;   --font-label-default-lh: 18px;   --font-label-default-weight: 500;
+  --font-label-sm-size:      12px;   --font-label-sm-lh:      16px;   --font-label-sm-weight:      500;
+  --font-label-xs-size:      10px;   --font-label-xs-lh:      10px;   --font-label-xs-weight:      500;
+  --font-label-strong-size:  16px;   --font-label-strong-lh:  19.5px; --font-label-strong-weight:  500;
+
+  /* ---------- Semantic: Light (default) ---------- */
+  --bg-default:      #FFFFFF;
+  --bg-subtle:       #F3F3F2;
+  --bg-muted:        #EDEDED;
+  --bg-brand-subtle: #EBF5EB;
+
+  --text-primary:   #1D1D1B;
+  --text-secondary: #545452;
+  --text-tertiary:  #545452;
+  --text-disabled:  #8A8A89;
+  --text-brand:     #147D5C;
+  --text-link:      #0038FF;
+  --text-on-action:  #FFFFFF;
+  --text-on-success: #FFFFFF;
+  --text-on-warning: #1D1D1B;
+  --text-on-danger:  #FFFFFF;
+  --text-on-info:    #FFFFFF;
+
+  --surface-action:  #147D5C;
+  --surface-success: #147D5C;
+  --surface-warning: #E1931D;
+  --surface-danger:  #D91919;
+  --surface-info:    #0038FF;
+
+  --border-default:     #E2E2E2;
+  --border-subtle:      #EDEDED;
+  --border-strong:      #545452;
+  --border-interactive: #545452;
+  --border-focus:       #147D5C;
+
+  /* ---------- Component: Button (light) ----------
+     Component-level semantic tokens — values verified pixel-for-pixel against
+     the Figma Buttons page (light + dark frames). DO NOT alias to surface/* —
+     these have their own per-mode resolutions in Figma. */
+  --button-primary-bg:          #147D5C;          /* Emerald */
+  --button-primary-bg-hover:    #124035;          /* Forest */
+  --button-primary-text:        #FFFFFF;
+
+  --button-secondary-bg:        #FFFFFF;
+  --button-secondary-bg-hover:  #C2F4C4;          /* Pastel */
+  --button-secondary-text:      #02271F;          /* Ocean */
+  --button-secondary-border:    #02271F;          /* Ocean */
+
+  --button-ghost-bg:            transparent;
+  --button-ghost-bg-hover:      #E2FFDC;          /* Pear */
+  --button-ghost-text:          #02271F;          /* Ocean */
+
+  --button-stop-bg:             #D91919;
+  --button-stop-bg-hover:       #A91B1B;
+  --button-stop-text:           #FFFFFF;
+
+  --button-disabled-bg:         #E2E2E2;          /* Black 10% */
+  --button-disabled-text:       #545452;          /* Black 75% */
+
+  /* ---------- Component: Tooltip (light) ----------
+     Figma: color/tooltip/bg = #02271F (Ocean), color/tooltip/text = #F2F6F2 (Snow). */
+  --tooltip-bg:   #02271F;
+  --tooltip-text: #F2F6F2;
+}
+
+/* ---------- Semantic: Dark ---------- */
+[data-theme="dark"] {
+  --bg-default:      #02271F;
+  --bg-subtle:       #1D1D1B;
+  --bg-muted:        #1D1D1B;
+  --bg-brand-subtle: #124035; /* Forest — best dark-mode analog (Figma has no explicit dark resolution) */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #C1C1C1;
+  --text-tertiary:  #8A8A89;
+  --text-disabled:  #8A8A89;
+  --text-brand:     #00A75D;
+  --text-link:      #6B8AFF;
+  --text-on-action:  #FFFFFF;
+  --text-on-success: #FFFFFF;
+  --text-on-warning: #1D1D1B;
+  --text-on-danger:  #FFFFFF;
+  --text-on-info:    #1D1D1B;
+
+  --surface-action:  #147D5C;
+  --surface-success: #147D5C;
+  --surface-warning: #E1931D;
+  --surface-danger:  #D91919;
+  --surface-info:    #6B8AFF;
+
+  --border-default:     #545452;
+  --border-subtle:      #1D1D1B;
+  --border-strong:      #C1C1C1;
+  --border-interactive: #C1C1C1;
+  --border-focus:       #00A75D;
+
+  /* ---------- Component: Button (dark) ----------
+     Pixel-verified against the Figma "Dark mode" frame (node 305:488).
+     Dark mode flips primary to Lime + Ocean text, secondary to Forest + Lime,
+     ghost text to white, sleep to inverted gray. Stop is identical across modes. */
+  --button-primary-bg:          #97F881;          /* Lime */
+  --button-primary-bg-hover:    #88FF00;          /* Lime hover */
+  --button-primary-text:        #02271F;          /* Ocean — dark text on bright bg */
+
+  --button-secondary-bg:        #124035;          /* Forest */
+  --button-secondary-bg-hover:  #02271F;          /* Ocean (page bg) */
+  --button-secondary-text:      #97F881;          /* Lime */
+  --button-secondary-border:    #97F881;          /* Lime */
+
+  --button-ghost-bg:            transparent;
+  --button-ghost-bg-hover:      #1D1D1B;          /* bg/subtle */
+  --button-ghost-text:          #FFFFFF;
+
+  --button-stop-bg:             #D91919;
+  --button-stop-bg-hover:       #A91B1B;
+  --button-stop-text:           #FFFFFF;
+
+  --button-disabled-bg:         #545452;          /* Black 75% — inverted vs light */
+  --button-disabled-text:       #E2E2E2;          /* Black 10% — inverted vs light */
+
+  /* ---------- Component: Tooltip (dark) ----------
+     Inverted vs light so the tooltip still contrasts against the page (Figma has no
+     explicit dark resolution — adjust here once one exists). */
+  --tooltip-bg:   #F2F6F2;
+  --tooltip-text: #02271F;
+}
+
+/* Respect system preference when the host hasn't set [data-theme] explicitly. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-default: #02271F;
+    --bg-subtle:  #1D1D1B;
+
+    --text-primary:   #FFFFFF;
+    --text-secondary: #C1C1C1;
+    --text-tertiary:  #8A8A89;
+    --text-disabled:  #8A8A89;
+    --text-brand:     #00A75D;
+    --text-link:      #6B8AFF;
+    --text-on-info:   #1D1D1B;
+
+    --surface-info: #6B8AFF;
+
+    --border-strong:      #C1C1C1;
+    --border-interactive: #C1C1C1;
+    --border-focus:       #00A75D;
+  }
+}

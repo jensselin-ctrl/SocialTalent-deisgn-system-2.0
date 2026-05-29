@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+.DS_Store
+*.log
+.vite
+.turbo
+coverage
+
+# Claude Code — local-only settings (keep launch.json so teammates share the preview config)
+.claude/settings.local.json
+

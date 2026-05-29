@@ -1,0 +1,55 @@
+.loginButton {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+
+  /* layout — matches Figma: px space/6 (20), py space/5 (16), gap 20 */
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  width: 100%;
+
+  /* surface */
+  background-color: var(--bg-default);
+  border: 0.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+
+  /* type — label/default (14/18 Medium 500) */
+  font-family: var(--font-sans);
+  font-size: var(--font-label-default-size);
+  line-height: var(--font-label-default-lh);
+  font-weight: var(--font-label-default-weight);
+  color: var(--text-primary);
+  text-align: left;
+  white-space: nowrap;
+
+  transition: background-color 120ms ease;
+}
+
+.loginButton:hover:not(:disabled) {
+  background-color: var(--bg-brand-subtle);
+}
+
+.loginButton:focus {
+  outline: none;
+}
+
+.loginButton:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.loginButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}

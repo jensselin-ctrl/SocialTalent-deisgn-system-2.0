@@ -1,0 +1,138 @@
+/* ============================================
+   Button — base
+   ============================================ */
+.button {
+  /* reset */
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+
+  /* layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* type */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1;
+
+  /* motion */
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Sizes
+   ============================================ */
+.sm {
+  height: 24px;
+  padding: 4px 12px;
+  gap: 6px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+}
+.md {
+  height: 34px;
+  padding: 8px 20px;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-label-default-size);
+  line-height: var(--font-label-default-lh);
+}
+.lg {
+  height: 44px;
+  padding: 12px 24px;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-label-strong-size);
+  line-height: var(--font-label-strong-lh);
+}
+
+/* ============================================
+   Variants
+   ============================================ */
+.primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+.primary:hover:not(:disabled) {
+  background-color: var(--button-primary-bg-hover);
+}
+
+.secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: 0.5px solid var(--button-secondary-border);
+}
+.secondary:hover:not(:disabled) {
+  background-color: var(--button-secondary-bg-hover);
+}
+
+.ghost {
+  background-color: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+}
+.ghost:hover:not(:disabled) {
+  background-color: var(--button-ghost-bg-hover);
+}
+
+.stop {
+  background-color: var(--button-stop-bg);
+  color: var(--button-stop-text);
+}
+.stop:hover:not(:disabled) {
+  background-color: var(--button-stop-bg-hover);
+}
+
+/* ============================================
+   Disabled — "Sleep" state in Figma
+   ============================================ */
+.button:disabled {
+  cursor: not-allowed;
+  background-color: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+  border-color: transparent;
+}
+
+/* ============================================
+   Icon-only (square)
+   ============================================ */
+.iconOnly.sm { width: 30px; padding: 0; gap: 0; }
+.iconOnly.md { width: 40px; padding: 0; gap: 0; }
+.iconOnly.lg { width: 60px; padding: 0; gap: 0; }
+
+/* ============================================
+   Icon-only round (circle)
+   Big-round uses 52×52 per Figma spec
+   ============================================ */
+.round { border-radius: var(--radius-full); }
+.round.sm { width: 30px; height: 30px; padding: 0; gap: 0; }
+.round.md { width: 40px; height: 40px; padding: 0; gap: 0; }
+.round.lg { width: 52px; height: 52px; padding: 0; gap: 0; }
+
+/* ============================================
+   Icon glyphs — sized to match button scale
+   ============================================ */
+.iconGlyph { flex-shrink: 0; }
+.sm .iconGlyph { width: 16px; height: 16px; }
+.md .iconGlyph { width: 18px; height: 18px; }
+.lg .iconGlyph { width: 20px; height: 20px; }

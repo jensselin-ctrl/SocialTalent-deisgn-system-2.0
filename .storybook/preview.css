@@ -1,0 +1,17 @@
+html,
+body,
+#storybook-root {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-default);
+  margin: 0;
+}
+
+body {
+  padding: 24px;
+  background-color: var(--bg-default);
+}
+
+#storybook-root {
+  background-color: var(--bg-default);
+}
