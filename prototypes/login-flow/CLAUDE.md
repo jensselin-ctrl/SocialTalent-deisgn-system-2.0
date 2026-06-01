@@ -1,0 +1,56 @@
+# Prototype 1 — Login flow
+
+A throwaway prototype that consumes the **SocialTalent Design System 2.0** to
+demo the login flow end-to-end. The design system is the source of truth for
+every visual component — this app is just composition + routing.
+
+## Tech stack
+
+- **React 19** + **TypeScript 5**, **Vite 5** dev server (port 5173)
+- Lives inside the design-system repo at `prototypes/login-flow/`. Design
+  system pulled in via path alias `@design-system` → `../../src` (see
+  `vite.config.ts` + `tsconfig.json` paths). Edits in the design-system
+  source hot-reload here automatically — same git checkout, same Vercel
+  build.
+- No router library — a single `useState<"login" | "loading">` in `App.tsx`
+  picks which page to render. Intentional: prototype scope.
+
+## Folder layout
+
+```
+src/
+  main.tsx              StrictMode root, mounts <App />
+  App.tsx               View switch — "login" → LoginPage, "loading" → LoadingPage
+  LoginPage.tsx         Two-column layout: LoginBlock + LoginPageFooter | LoginWelcomeImage
+  LoginPage.module.css  Page grid, fluid column-gap, <900px stack breakpoint
+  LoadingPage.tsx       Centered LogoLoop placeholder for "post-login"
+  LoadingPage.module.css
+  index.css             Resets + base font/colour from design-system tokens
+```
+
+## Behaviour (where the prototype goes beyond raw component composition)
+
+- **Login → loading transition.** Submitting a valid email + any password, OR
+  clicking Continue with Google / Microsoft, swaps the view state to
+  `"loading"`, which renders `LoadingPage` (a centered `LogoLoop` at size
+  `"4xl"`, autoplay + loop). Invalid email keeps the user on the login page —
+  the validation logic itself lives inside the design-system `LoginBlock`
+  component (see its CLAUDE.md note).
+- **Responsive column-gap.** The space between the login block and the
+  welcome image is `max(136px, calc(100vw * 136 / 1440))`: locked to 136px at
+  ≤1440px viewports, then scales linearly with viewport width above that
+  (40% wider screen → 40% wider gap). Implemented in `LoginPage.module.css`.
+- **<900px stack.** Below 900px the page collapses to a single column with
+  the image on top. The `LoginWelcomeImage` component itself handles the
+  headline size + position drop at that breakpoint — see its CLAUDE.md note.
+
+## Commands
+
+```bash
+npm install     # once
+npm run dev     # vite on http://localhost:5173
+npm run build   # tsc --noEmit + vite build
+```
+
+The dev server is registered in `.claude/launch.json` as `prototype-1` so
+Claude Code's preview tools can drive it with `preview_start`.
