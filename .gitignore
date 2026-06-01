@@ -6,6 +6,7 @@ storybook-static
 .vite
 .turbo
 coverage
+.vercel
 
 # Claude Code — local-only settings (keep launch.json so teammates share the preview config)
 .claude/settings.local.json
