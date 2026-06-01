@@ -57,3 +57,14 @@
   font-weight: var(--font-weight-demibold); /* 600 */
   color: var(--color-green-pear);
 }
+
+@media (max-width: 899px) {
+  .headline {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    width: auto;
+    font-size: var(--font-size-4xl); /* 36 — display/sm */
+    line-height: var(--font-line-height-4xl); /* 40 */
+  }
+}

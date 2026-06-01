@@ -46,11 +46,19 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
 ) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailError, setEmailError] = useState(false);
   const canSubmit = email.length > 0 && password.length > 0;
+
+  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canSubmit) return;
+    if (!isValidEmail(email)) {
+      setEmailError(true);
+      return;
+    }
+    setEmailError(false);
     onSubmit?.(email, password);
   };
 
@@ -65,7 +73,12 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
           autoComplete="email"
           placeholder="Ex: johny.campell@socialtalent.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (emailError) setEmailError(false);
+          }}
+          error={emailError}
+          hint={emailError ? "Please enter a valid email address" : undefined}
         />
         <Input
           label="Enter your password"

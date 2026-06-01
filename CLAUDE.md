@@ -159,6 +159,25 @@ npm run format            # prettier --write
 | `LoginBlock` | ✓ | `Components/LoginBlock/Default` | `406:1759` |
 | `LoginWelcomeImage` | ✓ | `Components/LoginWelcomeImage/Playground` | `406:1769` |
 
+### Behaviour beyond Figma
+
+A couple of components carry runtime/responsive behaviour that the Figma file
+doesn't specify — drove from real-app use in `Prototype 1`. Document here so
+the next pull from Figma doesn't blow them away.
+
+- **`LoginBlock` — email-format validation on submit.** When the Login button
+  is clicked with a non-empty email + password, the email is checked against
+  `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`. Invalid → the `Input` flips to its existing
+  `error` + `hint` state ("Please enter a valid email address") and `onSubmit`
+  does NOT fire. Typing in the field clears the error. Valid → `onSubmit` fires
+  with the values. No new styling — reuses `Input`'s `error`/`hint` props.
+- **`LoginWelcomeImage` — responsive headline at `<900px`.** The headline
+  drops from `display/lg` (60/68) to `display/sm` (36/40) and switches from
+  the fixed `width: 635px; left: 60px; bottom: 60px` to fluid
+  `left: 24px; right: 24px; bottom: 24px; width: auto` so the text always
+  fits inside the card no matter how narrow the viewport. The 900px breakpoint
+  matches the consuming app's stack-layout breakpoint.
+
 ## Method — how to add a new component
 
 1. **Pull the Figma frame:** `get_screenshot` + `get_design_context` +
