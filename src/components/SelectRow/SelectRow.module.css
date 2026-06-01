@@ -1,0 +1,52 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4); /* 12px — Figma space/4 */
+  cursor: pointer;
+  font-family: var(--font-sans);
+  /* Make the row a positioning context for the visually-hidden input. */
+  position: relative;
+  user-select: none;
+}
+
+.root.disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+/* Visually-hidden input — drives state, focus, keyboard, and form submission.
+   Stays in the DOM (and tab order) so screen readers and forms see it. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 4px; /* matches the focus outline shape */
+}
+
+.input:focus-visible ~ .indicator {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.label {
+  flex: 1 1 auto;
+  font-size: var(--font-label-default-size); /* 14 */
+  line-height: var(--font-label-default-lh); /* 18 */
+  font-weight: var(--font-label-default-weight); /* 500 */
+  color: var(--color-text-primary);
+}
+
+.root.disabled .label {
+  color: var(--color-text-disabled);
+}

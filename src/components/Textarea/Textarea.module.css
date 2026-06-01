@@ -1,0 +1,91 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 4px */
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.label {
+  margin: 0;
+  padding: 0 var(--space-4); /* 12px */
+  font-size: var(--font-body-sm-size); /* 14 — Large area uses body/sm per Figma */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight);
+  color: var(--color-text-primary);
+}
+
+.hint {
+  margin: 0;
+  padding: 0 var(--space-4);
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight);
+  color: var(--color-input-placeholder);
+}
+
+.hint.hintError {
+  color: var(--color-danger-text);
+}
+
+/* ---------- Field container ---------- */
+
+.field {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4); /* 8 / 12 */
+  background-color: var(--color-bg-default);
+  border: 0.5px solid var(--color-border-strong);
+  border-radius: var(--radius-lg); /* 8px — Large area uses radius/lg per Figma */
+  box-shadow: var(--shadow-xs);
+}
+
+/* Size variants from Figma:
+   - compact: min 60px (266:1124 "Empty small")
+   - default: min 120px (266:1117, 266:1129, 266:1141 …)
+   - extended: fixed 300px with internal scrollbar (266:1134) */
+.field.compact   { min-height: 60px;  }
+.field.default   { min-height: 120px; }
+.field.extended  {
+  height: 300px;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); /* reserve right gutter for the scrollbar */
+}
+
+.field.disabled {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-border-subtle);
+  box-shadow: none;
+}
+
+/* ---------- Native textarea ---------- */
+
+.textarea {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none; /* browser default removed; global focus ring will cover this later */
+  padding: 0;
+  margin: 0;
+  resize: none;
+  font: inherit;
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight);
+  color: var(--color-text-primary);
+}
+
+.textarea::placeholder {
+  color: var(--color-input-placeholder);
+  opacity: 1;
+}
+
+.textarea:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  -webkit-text-fill-color: var(--color-text-disabled);
+}

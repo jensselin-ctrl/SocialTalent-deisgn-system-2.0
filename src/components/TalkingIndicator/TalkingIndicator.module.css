@@ -1,0 +1,68 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;                            /* fixed per Figma so bars resize in-place */
+  padding: var(--space-3);                 /* 8px */
+  background-color: var(--color-green-lime);
+  border-radius: var(--radius-lg);         /* 8px */
+  box-sizing: border-box;
+}
+
+.bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;                                /* between bars */
+}
+
+.bar {
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-brand-ocean);
+  border-radius: var(--radius-lg);         /* clamps to a 4×h pill */
+  flex-shrink: 0;
+}
+
+/* ---------- Talking animation ----------
+   Each bar follows its own keyframe sequence so the 4 bars together morph
+   through Figma's 4 talking frames per cycle. */
+.talking .bar1 { animation: talkBar1 var(--talk-duration, 1s) ease-in-out infinite; }
+.talking .bar2 { animation: talkBar2 var(--talk-duration, 1s) ease-in-out infinite; }
+.talking .bar3 { animation: talkBar3 var(--talk-duration, 1s) ease-in-out infinite; }
+.talking .bar4 { animation: talkBar4 var(--talk-duration, 1s) ease-in-out infinite; }
+
+/* Frame 1 → 2 → 3 → 4, then repeat. ease-in-out smoothly interpolates between
+   the Figma frame heights so each bar morphs continuously rather than stepping. */
+
+@keyframes talkBar1 {
+  0%   { height: 6px;  }   /* Talking 1 */
+  25%  { height: 12px; }   /* Talking 2 */
+  50%  { height: 6px;  }   /* Talking 3 */
+  75%  { height: 6px;  }   /* Talking 4 */
+  100% { height: 6px;  }
+}
+@keyframes talkBar2 {
+  0%   { height: 8px;  }
+  25%  { height: 6px;  }
+  50%  { height: 8px;  }
+  75%  { height: 12px; }
+  100% { height: 8px;  }
+}
+@keyframes talkBar3 {
+  0%   { height: 12px; }
+  25%  { height: 8px;  }
+  50%  { height: 6px;  }
+  75%  { height: 8px;  }
+  100% { height: 12px; }
+}
+@keyframes talkBar4 {
+  0%   { height: 8px;  }
+  25%  { height: 6px;  }
+  50%  { height: 12px; }
+  75%  { height: 6px;  }
+  100% { height: 8px;  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talking .bar { animation: none; }
+}

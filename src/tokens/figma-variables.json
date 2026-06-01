@@ -49,8 +49,10 @@
       "status": {
         "warning":   "#E1931D",
         "stop":      "#D91919",
+        "stop-dark": "#F87171",
         "link":      "#0038FF",
-        "link-dark": "#6B8AFF"
+        "link-dark": "#6B8AFF",
+        "_note":     "stop-dark is a code-side addition (not yet in Figma). 5.70:1 on brand-ocean — see CLAUDE.md → Open TODOs for the designer ask."
       }
     },
     "space": {
@@ -180,10 +182,10 @@
       "thumb": { "light": "#124035", "dark": "???" }
     },
     "selectItem": {
-      "bg":         { "light": "#FFFFFF", "dark": "???" },
-      "border":     { "light": "#1D1D1B", "dark": "???" },
-      "mark":       { "light": "#FFFFFF", "dark": "???" },
-      "bgSelected": { "light": "#147D5C", "dark": "???" }
+      "bg":         { "light": "#FFFFFF", "dark": "#1D1D1B" },
+      "border":     { "light": "#1D1D1B", "dark": "#FFFFFF" },
+      "mark":       { "light": "#FFFFFF", "dark": "#1D1D1B" },
+      "bgSelected": { "light": "#147D5C", "dark": "#C2F4C4" }
     },
     "slider": {
       "thumb":       { "light": "#124035", "dark": "???" },

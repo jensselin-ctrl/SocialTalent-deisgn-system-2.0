@@ -1,0 +1,25 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3); /* 8px — Figma space/3 */
+  width: 261px;
+  font-family: var(--font-sans);
+  /* Feeds currentColor for the logo's text glyphs (brand-green stays green). */
+  color: var(--color-text-primary);
+}
+
+.logo {
+  flex-shrink: 0;
+  display: block;
+}
+
+.copyright {
+  margin: 0;
+  width: 100%;
+  text-align: right;
+  font-size: var(--font-label-xs-size); /* 10 */
+  line-height: var(--font-label-xs-lh); /* 10 — 100% per Figma label/xs */
+  font-weight: var(--font-label-xs-weight); /* 500 Medium */
+  color: var(--color-text-primary);
+}

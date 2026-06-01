@@ -26,6 +26,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "icons:generate": "node scripts/generate-icons.mjs",
+    "tokens:sync": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-tokens.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "lint": "eslint . --ext .ts,.tsx",

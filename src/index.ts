@@ -13,6 +13,42 @@ export type { LogoLoopProps, LogoLoopHandle, LogoLoopSize } from "./components/L
 export { Tooltip, TooltipTrigger } from "./components/Tooltip";
 export type { TooltipProps, TooltipSize, TooltipTriggerProps, TooltipPlacement } from "./components/Tooltip";
 
+export { ScrollArea } from "./components/ScrollArea";
+export type { ScrollAreaProps, ScrollAreaSize } from "./components/ScrollArea";
+
+export { TalkingIndicator } from "./components/TalkingIndicator";
+export type { TalkingIndicatorProps } from "./components/TalkingIndicator";
+
+export { Dropdown } from "./components/Dropdown";
+export type { DropdownProps, DropdownOption } from "./components/Dropdown";
+
+export { CountBadge } from "./components/CountBadge";
+export type { CountBadgeProps } from "./components/CountBadge";
+
+export { SelectItem } from "./components/SelectItem";
+export type { SelectItemProps, SelectItemType } from "./components/SelectItem";
+
+export { SelectRow } from "./components/SelectRow";
+export type { SelectRowProps } from "./components/SelectRow";
+
+export { Input } from "./components/Input";
+export type { InputProps, InputType } from "./components/Input";
+
+export { Textarea } from "./components/Textarea";
+export type { TextareaProps, TextareaSize } from "./components/Textarea";
+
+export { SearchBar } from "./components/SearchBar";
+export type { SearchBarProps } from "./components/SearchBar";
+
+export { LoginPageFooter } from "./components/LoginPageFooter";
+export type { LoginPageFooterProps } from "./components/LoginPageFooter";
+
+export { LoginBlock } from "./components/LoginBlock";
+export type { LoginBlockProps } from "./components/LoginBlock";
+
+export { LoginWelcomeImage } from "./components/LoginWelcomeImage";
+export type { LoginWelcomeImageProps } from "./components/LoginWelcomeImage";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

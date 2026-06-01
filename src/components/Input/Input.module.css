@@ -1,0 +1,121 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 4px between label / field / hint */
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+/* ---------- Label & hint (above + below the field) ---------- */
+
+.label {
+  margin: 0;
+  padding: 0 var(--space-4); /* 12px horizontal — matches Figma 266:1468 */
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 Regular */
+  color: var(--color-text-primary);
+}
+
+.hint {
+  margin: 0;
+  padding: 0 var(--space-4); /* 12px horizontal */
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+  color: var(--color-input-placeholder);
+}
+
+.hint.hintError {
+  color: var(--color-danger-text);
+}
+
+/* ---------- Field container ---------- */
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 8px between input and trailing slot */
+  height: 42px;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4); /* 8 / 12 */
+  background-color: var(--color-bg-default);
+  border: 0.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md); /* 4px */
+  box-shadow: var(--shadow-xs);
+}
+
+.field.disabled {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-border-subtle);
+  box-shadow: none;
+}
+
+/* ---------- Native input ---------- */
+
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none; /* browser default removed; global focus ring will cover this later */
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 Regular */
+  color: var(--color-text-primary);
+}
+
+.input::placeholder {
+  color: var(--color-input-placeholder);
+  opacity: 1;
+}
+
+.input:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  -webkit-text-fill-color: var(--color-text-disabled); /* Safari */
+}
+
+/* Hide the native password reveal that some browsers (Edge) inject —
+   we render our own toggle. */
+.input::-ms-reveal,
+.input::-ms-clear {
+  display: none;
+}
+
+/* ---------- Trailing slot (icon or password toggle) ---------- */
+
+.endIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
+
+.endButton {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--color-icon-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.endButton:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}

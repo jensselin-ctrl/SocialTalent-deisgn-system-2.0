@@ -10,3 +10,8 @@ coverage
 # Claude Code — local-only settings (keep launch.json so teammates share the preview config)
 .claude/settings.local.json
 
+# Local secrets — Figma personal access token, etc.
+.env
+.env.local
+.env.*.local
+

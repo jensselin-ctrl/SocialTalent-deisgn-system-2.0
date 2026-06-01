@@ -1,0 +1,188 @@
+.root {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+}
+
+/* ---------- Trigger ---------- */
+
+.trigger {
+  /* reset */
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  background-color: transparent;
+  margin: 0;
+
+  /* layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4); /* 12px between label and indicators */
+  width: 100%;
+  min-width: 120px;
+  padding: var(--space-3) var(--space-5); /* 8px / 16px */
+
+  /* surface */
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-md); /* 4px */
+  color: var(--color-text-primary);
+
+  /* type */
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+  text-align: left;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.trigger.open {
+  background-color: var(--color-bg-brand-subtle);
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.label {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4); /* 12px between badge and arrow */
+  flex-shrink: 0;
+}
+
+.arrow {
+  display: inline-flex;
+  color: var(--color-icon-default);
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  /* Default to trigger width; multi-column variants opt out via .menuAuto. */
+  width: 100%;
+  min-width: 120px;
+  background-color: var(--color-dropdown-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--space-2); /* 4px — matches Figma authoring */
+  box-sizing: border-box;
+  animation: dropdownFadeIn 120ms ease-out;
+}
+
+.menuAuto {
+  /* In multi-column mode the menu's intrinsic grid width drives the box. */
+  width: auto;
+}
+
+.menuScroll {
+  height: 300px;
+  /* The ScrollArea reserves room for its 2px scrollbar on the right;
+     mirror it on the left so the visible content stays optically centered. */
+  padding: var(--space-5) var(--space-4) var(--space-5) var(--space-5);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+/* ---- Single-select layout (Figma 215:243 + 215:161) ---- */
+.list.listSingle {
+  padding: var(--space-3); /* 8px */
+  gap: var(--space-2); /* 4px between menu items */
+}
+
+/* ---- Multi-select layout (Figma 254:708) ---- */
+.list.listMulti {
+  padding: var(--space-5); /* 16px */
+  gap: var(--space-5); /* 16px between Select rows */
+}
+
+.list.embedded {
+  /* Embedded inside ScrollArea — padding is on .menuScroll instead */
+  padding: 0;
+}
+
+/* Multi-column variant — Figma 254:708 "2/3/4 rows" (columns).
+   `--dropdown-cols` and `--dropdown-rows` are injected by the component. */
+.list.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--dropdown-cols, 1), 128px);
+  grid-template-rows: repeat(var(--dropdown-rows, 1), auto);
+  grid-auto-flow: column;
+  gap: var(--space-5);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ---- Multi-select row (Figma 254:708) — SelectItem + label, no row bg ---- */
+.itemMulti {
+  gap: var(--space-4); /* 12px between checkbox and label */
+  color: var(--color-text-primary);
+  font-size: var(--font-label-default-size); /* 14 */
+  line-height: var(--font-label-default-lh); /* 18 */
+  font-weight: var(--font-label-default-weight); /* 500 */
+}
+
+/* ---- Single-select row (Figma 215:161) — full-row bg states ---- */
+.itemSingle {
+  padding: var(--space-3); /* 8px */
+  border-radius: var(--space-2); /* 4px */
+  background-color: var(--color-menu-item-bg);
+  color: var(--color-text-primary);
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 Regular */
+}
+
+.itemSingle:hover:not(.itemDisabled) {
+  background-color: var(--color-menu-item-bg-hover);
+  color: var(--color-menu-item-text-hover);
+}
+
+.itemSingleSelected,
+.itemSingleSelected:hover:not(.itemDisabled) {
+  background-color: var(--color-menu-item-bg-selected);
+  color: var(--color-menu-item-text-selected);
+}
+
+.itemDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu { animation: none; }
+}

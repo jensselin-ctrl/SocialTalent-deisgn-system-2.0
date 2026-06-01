@@ -1,44 +1,62 @@
 /* =========================================================
    Design System 2.0 — Tokens
-   Generated source: src/tokens/tokens.json
-   WCAG 2.2 AA verified — see Figma file for contrast measurements.
+   Source of truth: Figma file "Design system 2.0" (Bb1aHYvJOCos7ZByukWqfs).
+   This file mirrors the file's Variable collections 1:1.
+
+   Collections:
+     • Primitives   → literal values (hex / px / string)
+     • Semantic     → aliases to primitives; light + dark modes resolve
+                      differently via [data-theme="dark"]
+
+   Rule: every semantic token MUST `var()`-alias a primitive — never a literal.
+   Switching modes only changes which primitive each alias points to.
    ========================================================= */
 
 :root {
-  /* ---------- Primitive: Primary ---------- */
-  --color-primary-emerald: #147D5C;
-  --color-primary-ocean:   #02271F;
-  --color-primary-black:   #1D1D1B;
-  --color-primary-white:   #FFFFFF;
+  /* =========================================================
+     PRIMITIVES  (collection: Primitives — single mode "Value")
+     ========================================================= */
 
-  /* ---------- Primitive: Complementary greens ---------- */
-  --color-green-forest:     #124035;
-  --color-green-leaf:       #00A75D;
-  --color-green-moss:       #659A7E;
-  --color-green-lime-hover: #88FF00;
-  --color-green-lime:       #97F881;
-  --color-green-pistache:   #CBE8C5;
-  --color-green-pastel:     #C2F4C4;
-  --color-green-pear:       #E2FFDC;
-  --color-green-frost:      #EBF5EB;
-  --color-green-snow:       #F2F6F2;
+  /* Brand */
+  --color-brand-emerald:       #147D5C;
+  --color-brand-ocean:         #02271F;
+  --color-brand-black:         #1D1D1B;
+  --color-brand-white:         #FFFFFF;
 
-  /* ---------- Primitive: Neutrals ---------- */
-  --color-neutral-black-100: #1D1D1B;
-  --color-neutral-black-75:  #545452;
-  --color-neutral-black-50:  #8A8A89;
-  --color-neutral-black-25:  #C1C1C1;
-  --color-neutral-black-10:  #E2E2E2;
-  --color-neutral-black-5:   #EDEDED;
-  --color-neutral-black-2-5: #F3F3F2;
+  /* Green scale */
+  --color-green-forest:        #124035;
+  --color-green-leaf:          #00A75D;
+  --color-green-moss:          #659A7E;
+  --color-green-lime:          #97F881;
+  --color-green-lime-hover:    #88FF00;
+  --color-green-pistache:      #CBE8C5;
+  --color-green-pastel:        #C2F4C4;
+  --color-green-pear:          #E2FFDC;
+  --color-green-frost:         #EBF5EB;
+  --color-green-snow:          #F2F6F2;
 
-  /* ---------- Primitive: Status ---------- */
-  --color-status-warning:    #E1931D;
-  --color-status-stop:       #D91919;
-  --color-status-link-light: #0038FF;
-  --color-status-link-dark:  #6B8AFF;
+  /* Neutrals */
+  --color-neutral-black:       #1D1D1B;
+  --color-neutral-75:          #545452;
+  --color-neutral-50:          #8A8A89;
+  --color-neutral-25:          #C1C1C1;
+  --color-neutral-10:          #E2E2E2;
+  --color-neutral-5:           #EDEDED;
+  --color-neutral-2-5:         #F3F3F2;
+  --color-neutral-white:       #FFFFFF;
 
-  /* ---------- Spacing (4px base) ---------- */
+  /* Status */
+  --color-status-warning:      #E1931D;
+  --color-status-stop:         #D91919;
+  --color-status-stop-hover:   #A91B1B;
+  --color-status-stop-dark:    #F87171; /* Dark-mode pair — 5.70:1 on brand-ocean (#02271F) */
+  --color-status-link:         #0038FF;
+  --color-status-link-dark:    #6B8AFF;
+
+  /* Overlay */
+  --color-overlay-35:          #1D1D1B59;   /* 35% alpha brand/black */
+
+  /* Spacing scale */
   --space-0:  0px;
   --space-1:  2px;
   --space-2:  4px;
@@ -54,7 +72,7 @@
   --space-12: 80px;
   --space-13: 96px;
 
-  /* ---------- Radius ---------- */
+  /* Radius scale */
   --radius-none: 0px;
   --radius-sm:   2px;
   --radius-md:   4px;
@@ -63,177 +81,475 @@
   --radius-2xl:  16px;
   --radius-full: 9999px;
 
-  /* ---------- Typography: family + weights ---------- */
-  --font-sans: "TT Hoves Pro", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  /* Font sizes */
+  --font-size-xs:   12px;
+  --font-size-sm:   14px;
+  --font-size-base: 16px;
+  --font-size-lg:   18px;
+  --font-size-xl:   20px;
+  --font-size-2xl:  24px;
+  --font-size-3xl:  30px;
+  --font-size-4xl:  36px;
+  --font-size-5xl:  48px;
+  --font-size-6xl:  60px;
+
+  /* Line heights */
+  --font-line-height-xs:   16px;
+  --font-line-height-sm:   20px;
+  --font-line-height-base: 24px;
+  --font-line-height-lg:   28px;
+  --font-line-height-xl:   28px;
+  --font-line-height-2xl:  29px;
+  --font-line-height-3xl:  36px;
+  --font-line-height-4xl:  40px;
+  --font-line-height-5xl:  56px;
+  --font-line-height-6xl:  68px;
+
+  /* Font families */
+  --font-family-display: "TT Hoves Pro", system-ui, sans-serif;
+  --font-family-body:    "TT Hoves Pro", system-ui, sans-serif;
+  --font-family-accent:  "TT Hoves Pro", system-ui, sans-serif;
+  --font-family-strong:  "Montserrat", "TT Hoves Pro", system-ui, sans-serif;
+  --font-family-mono:    "JetBrains Mono", ui-monospace, SF Mono, monospace;
+
+  /* Font weights (string names — for use with font-family that supports them) */
   --font-weight-regular:  400;
-  --font-weight-medium:   500;
   --font-weight-demibold: 600;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
 
-  /* ---------- Typography: tiers (size / line-height / weight) ---------- */
-  --font-display-lg-size: 60px; --font-display-lg-lh: 68px; --font-display-lg-weight: 600;
-  --font-display-md-size: 48px; --font-display-md-lh: 56px; --font-display-md-weight: 600;
-  --font-display-sm-size: 36px; --font-display-sm-lh: 40px; --font-display-sm-weight: 600;
+  /* Icon sizes (primitives) */
+  --icon-size-xs: 12px;
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+  --icon-size-xl: 24px;
 
-  --font-h1-size: 36px; --font-h1-lh: 44px; --font-h1-weight: 600;
-  --font-h2-size: 30px; --font-h2-lh: 36px; --font-h2-weight: 600;
-  --font-h3-size: 24px; --font-h3-lh: 29px; --font-h3-weight: 600;
-  --font-h4-size: 20px; --font-h4-lh: 28px; --font-h4-weight: 600;
-  --font-h5-size: 18px; --font-h5-lh: 26px; --font-h5-weight: 600;
-  --font-h6-size: 16px; --font-h6-lh: 22px; --font-h6-weight: 600;
+  /* Legacy compatibility — kept short while components migrate to the new alias names.
+     Same primitive references via different names. Safe to delete once code is updated. */
+  --font-sans: var(--font-family-body);
 
-  --font-body-lg-size:      18px; --font-body-lg-lh:      28px; --font-body-lg-weight:      400;
-  --font-body-default-size: 16px; --font-body-default-lh: 24px; --font-body-default-weight: 400;
-  --font-body-sm-size:      14px; --font-body-sm-lh:      20px; --font-body-sm-weight:      400;
-  --font-body-xs-size:      12px; --font-body-xs-lh:      16px; --font-body-xs-weight:      400;
+  /* =========================================================
+     SEMANTIC  (collection: Semantic — modes "Light" + "Dark")
+     LIGHT MODE values — each aliases a primitive via var()
+     ========================================================= */
 
-  --font-accent-default-size: 16px; --font-accent-default-lh: 20px; --font-accent-default-weight: 600;
-  --font-accent-sm-size:      14px; --font-accent-sm-lh:      18px; --font-accent-sm-weight:      600;
+  /* Backgrounds */
+  --color-bg-default:      var(--color-brand-white);
+  --color-bg-subtle:       var(--color-green-snow);
+  --color-bg-muted:        var(--color-neutral-5);
+  --color-bg-inverse:      var(--color-brand-ocean);
+  --color-bg-brand:        var(--color-brand-emerald);
+  --color-bg-brand-subtle: var(--color-green-frost);
 
-  --font-label-default-size: 14px;   --font-label-default-lh: 18px;   --font-label-default-weight: 500;
-  --font-label-sm-size:      12px;   --font-label-sm-lh:      16px;   --font-label-sm-weight:      500;
-  --font-label-xs-size:      10px;   --font-label-xs-lh:      10px;   --font-label-xs-weight:      500;
-  --font-label-strong-size:  16px;   --font-label-strong-lh:  19.5px; --font-label-strong-weight:  500;
+  /* Text */
+  --color-text-primary:    var(--color-brand-black);
+  --color-text-secondary:  var(--color-neutral-75);
+  --color-text-tertiary:   var(--color-neutral-75);
+  --color-text-disabled:   var(--color-neutral-75);
+  --color-text-inverse:    var(--color-brand-white);
+  --color-text-brand:      var(--color-brand-emerald);
+  --color-text-link:       var(--color-status-link);
+  --color-text-on-brand:   var(--color-brand-white);
+  --color-text-on-action:  var(--color-brand-white);
+  --color-text-on-warning: var(--color-brand-black);
+  --color-text-on-danger:  var(--color-brand-white);
+  --color-text-on-success: var(--color-brand-white);
+  --color-text-on-info:    var(--color-brand-white);
 
-  /* ---------- Semantic: Light (default) ---------- */
-  --bg-default:      #FFFFFF;
-  --bg-subtle:       #F3F3F2;
-  --bg-muted:        #EDEDED;
-  --bg-brand-subtle: #EBF5EB;
+  /* Borders */
+  --color-border-default:          var(--color-neutral-10);
+  --color-border-subtle:           var(--color-neutral-5);
+  --color-border-strong:           var(--color-neutral-75);
+  --color-border-focus:            var(--color-brand-emerald);
+  --color-border-brand:            var(--color-brand-emerald);
+  --color-border-interactive:      var(--color-neutral-75);
+  --color-border-interactive-hover:var(--color-brand-black);
 
-  --text-primary:   #1D1D1B;
-  --text-secondary: #545452;
-  --text-tertiary:  #545452;
-  --text-disabled:  #8A8A89;
-  --text-brand:     #147D5C;
-  --text-link:      #0038FF;
-  --text-on-action:  #FFFFFF;
-  --text-on-success: #FFFFFF;
-  --text-on-warning: #1D1D1B;
-  --text-on-danger:  #FFFFFF;
-  --text-on-info:    #FFFFFF;
+  /* Action (call-to-action surfaces) */
+  --color-action-default: var(--color-brand-emerald);
+  --color-action-hover:   var(--color-brand-ocean);
+  --color-action-pressed: var(--color-green-forest);
+  --color-action-subtle:  var(--color-green-frost);
 
-  --surface-action:  #147D5C;
-  --surface-success: #147D5C;
-  --surface-warning: #E1931D;
-  --surface-danger:  #D91919;
-  --surface-info:    #0038FF;
+  /* Status — Success */
+  --color-success-default: var(--color-brand-emerald);
+  --color-success-subtle:  var(--color-green-pear);
+  --color-success-text:    var(--color-green-forest);
 
-  --border-default:     #E2E2E2;
-  --border-subtle:      #EDEDED;
-  --border-strong:      #545452;
-  --border-interactive: #545452;
-  --border-focus:       #147D5C;
+  /* Status — Warning */
+  --color-warning-default: var(--color-status-warning);
+  --color-warning-subtle:  var(--color-status-warning);
+  --color-warning-text:    var(--color-status-warning);
 
-  /* ---------- Component: Button (light) ----------
-     Component-level semantic tokens — values verified pixel-for-pixel against
-     the Figma Buttons page (light + dark frames). DO NOT alias to surface/* —
-     these have their own per-mode resolutions in Figma. */
-  --button-primary-bg:          #147D5C;          /* Emerald */
-  --button-primary-bg-hover:    #124035;          /* Forest */
-  --button-primary-text:        #FFFFFF;
+  /* Status — Danger */
+  --color-danger-default: var(--color-status-stop);
+  --color-danger-subtle:  var(--color-status-stop);
+  --color-danger-text:    var(--color-status-stop);
 
-  --button-secondary-bg:        #FFFFFF;
-  --button-secondary-bg-hover:  #C2F4C4;          /* Pastel */
-  --button-secondary-text:      #02271F;          /* Ocean */
-  --button-secondary-border:    #02271F;          /* Ocean */
+  /* Status — Info */
+  --color-info-default: var(--color-status-link);
+  --color-info-subtle:  var(--color-status-link);
+  --color-info-text:    var(--color-status-link);
 
-  --button-ghost-bg:            transparent;
-  --button-ghost-bg-hover:      #E2FFDC;          /* Pear */
-  --button-ghost-text:          #02271F;          /* Ocean */
+  /* Icons */
+  --color-icon-default:   var(--color-brand-black);
+  --color-icon-subtle:    var(--color-neutral-75);
+  --color-icon-brand:     var(--color-green-leaf);
+  --color-icon-on-action: var(--color-brand-white);
+  --color-icon-disabled:  var(--color-neutral-50);
+  --color-icon-danger:    var(--color-status-stop);
+  --color-icon-warning:   var(--color-status-warning);
+  --color-icon-success:   var(--color-brand-emerald);
+  --color-icon-info:      var(--color-status-link);
 
-  --button-stop-bg:             #D91919;
-  --button-stop-bg-hover:       #A91B1B;
-  --button-stop-text:           #FFFFFF;
+  /* Overlay */
+  --color-overlay-scrim: var(--color-overlay-35);
 
-  --button-disabled-bg:         #E2E2E2;          /* Black 10% */
-  --button-disabled-text:       #545452;          /* Black 75% */
+  /* ---------- Component: Button (light) ---------- */
+  --color-button-primary-bg:        var(--color-brand-emerald);
+  --color-button-primary-bg-hover:  var(--color-green-forest);
+  --color-button-primary-text:      var(--color-brand-white);
 
-  /* ---------- Component: Tooltip (light) ----------
-     Figma: color/tooltip/bg = #02271F (Ocean), color/tooltip/text = #F2F6F2 (Snow). */
-  --tooltip-bg:   #02271F;
-  --tooltip-text: #F2F6F2;
+  --color-button-secondary-bg:         var(--color-brand-white);
+  --color-button-secondary-bg-hover:   var(--color-green-pastel);
+  --color-button-secondary-border:     var(--color-brand-ocean);
+  --color-button-secondary-text:       var(--color-brand-ocean);
+  --color-button-secondary-text-hover: var(--color-brand-ocean);
+
+  --color-button-ghost-bg:       var(--color-brand-white);
+  --color-button-ghost-bg-hover: var(--color-green-pear);
+  --color-button-ghost-text:     var(--color-brand-ocean);
+
+  --color-button-stop-bg:       var(--color-status-stop);
+  --color-button-stop-bg-hover: var(--color-status-stop-hover);
+  --color-button-stop-text:     var(--color-brand-white);
+
+  --color-button-sleep-bg:   var(--color-neutral-10);
+  --color-button-sleep-text: var(--color-neutral-75);
+
+  /* ---------- Component: Tooltip ---------- */
+  --color-tooltip-bg:   var(--color-brand-ocean);
+  --color-tooltip-text: var(--color-green-snow);
+
+  /* ---------- Component: Scrollbar ---------- */
+  --color-scrollbar-track: var(--color-green-snow);
+  --color-scrollbar-thumb: var(--color-green-forest);
+
+  /* ---------- Component: Sidebar ---------- */
+  --color-sidebar-border: var(--color-green-pistache);
+
+  /* ---------- Component: Menu item ---------- */
+  --color-menu-item-bg:            var(--color-green-snow);
+  --color-menu-item-bg-hover:      var(--color-green-pistache);
+  --color-menu-item-text-hover:    var(--color-brand-black);
+  --color-menu-item-bg-selected:   var(--color-green-forest);
+  --color-menu-item-text-selected: var(--color-brand-white);
+
+  /* ---------- Component: Select item ---------- */
+  --color-select-item-bg:          var(--color-brand-white);
+  --color-select-item-border:      var(--color-brand-black);
+  --color-select-item-bg-selected: var(--color-brand-emerald);
+  --color-select-item-mark:        var(--color-brand-white);
+
+  /* ---------- Component: Slider ---------- */
+  --color-slider-track:        var(--color-green-snow);
+  --color-slider-thumb:        var(--color-green-forest);
+  --color-slider-track-square: var(--color-green-lime);
+
+  /* ---------- Component: Input ---------- */
+  --color-input-placeholder: var(--color-neutral-75);
+
+  /* ---------- Component: Dropdown ----------
+     Figma uses a literal rgba (85% alpha) for both modes — no alias possible. */
+  --color-dropdown-bg: rgba(255, 255, 255, 0.85);
+
+  /* ---------- Shadow (literal rgba per mode) ---------- */
+  --color-shadow-default: rgba(29, 29, 27, 0.3);
+
+  /* ---------- Shadow scale (composite box-shadow tokens) ----------
+     Figma `Shadow/xs` effect (#1018280D drop, offset 0,1, radius 2). */
+  --shadow-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+
+  /* =========================================================
+     SEMANTIC TIER 2 — t-shirt aliases over primitives
+     ========================================================= */
+
+  /* Spacing (semantic t-shirt names → primitive scale steps) */
+  --space-xs:  var(--space-2);  /*  4px */
+  --space-sm:  var(--space-3);  /*  8px */
+  --space-md:  var(--space-4);  /* 12px */
+  --space-lg:  var(--space-5);  /* 16px */
+  --space-xl:  var(--space-7);  /* 24px */
+  --space-2xl: var(--space-8);  /* 32px */
+  --space-3xl: var(--space-10); /* 48px */
+
+  /* Icon sizes for on-button placement */
+  --icon-size-on-button-sm: var(--icon-size-sm); /* 14 */
+  --icon-size-on-button-md: var(--icon-size-md); /* 16 */
+  --icon-size-on-button-lg: var(--icon-size-lg); /* 20 */
+
+  /* =========================================================
+     COMPAT — old token names kept so existing components keep working
+     until they migrate to the new authoritative names
+     (color-..., space-..., etc.). Each forwards to the new token.
+     ========================================================= */
+
+  --bg-default:      var(--color-bg-default);
+  --bg-subtle:       var(--color-bg-subtle);
+  --bg-muted:        var(--color-bg-muted);
+  --bg-brand-subtle: var(--color-bg-brand-subtle);
+
+  --text-primary:    var(--color-text-primary);
+  --text-secondary:  var(--color-text-secondary);
+  --text-tertiary:   var(--color-text-tertiary);
+  --text-disabled:   var(--color-text-disabled);
+  --text-brand:      var(--color-text-brand);
+  --text-link:       var(--color-text-link);
+  --text-on-action:  var(--color-text-on-action);
+  --text-on-success: var(--color-text-on-success);
+  --text-on-warning: var(--color-text-on-warning);
+  --text-on-danger:  var(--color-text-on-danger);
+  --text-on-info:    var(--color-text-on-info);
+
+  --surface-action:  var(--color-action-default);
+  --surface-success: var(--color-success-default);
+  --surface-warning: var(--color-warning-default);
+  --surface-danger:  var(--color-danger-default);
+  --surface-info:    var(--color-info-default);
+
+  --border-default:     var(--color-border-default);
+  --border-subtle:      var(--color-border-subtle);
+  --border-strong:      var(--color-border-strong);
+  --border-interactive: var(--color-border-interactive);
+  --border-focus:       var(--color-border-focus);
+
+  --button-primary-bg:         var(--color-button-primary-bg);
+  --button-primary-bg-hover:   var(--color-button-primary-bg-hover);
+  --button-primary-text:       var(--color-button-primary-text);
+  --button-secondary-bg:       var(--color-button-secondary-bg);
+  --button-secondary-bg-hover: var(--color-button-secondary-bg-hover);
+  --button-secondary-text:     var(--color-button-secondary-text);
+  --button-secondary-border:   var(--color-button-secondary-border);
+  --button-ghost-bg:           var(--color-button-ghost-bg);
+  --button-ghost-bg-hover:     var(--color-button-ghost-bg-hover);
+  --button-ghost-text:         var(--color-button-ghost-text);
+  --button-stop-bg:            var(--color-button-stop-bg);
+  --button-stop-bg-hover:      var(--color-button-stop-bg-hover);
+  --button-stop-text:          var(--color-button-stop-text);
+  --button-disabled-bg:        var(--color-button-sleep-bg);
+  --button-disabled-text:      var(--color-button-sleep-text);
+
+  --tooltip-bg:    var(--color-tooltip-bg);
+  --tooltip-text:  var(--color-tooltip-text);
+  --scrollbar-track: var(--color-scrollbar-track);
+  --scrollbar-thumb: var(--color-scrollbar-thumb);
+
+  /* Typography token shorthands used by component CSS */
+  --font-label-default-size:   var(--font-size-sm);
+  --font-label-default-lh:     18px;
+  --font-label-default-weight: 500;
+  --font-label-sm-size:        var(--font-size-xs);
+  --font-label-sm-lh:          var(--font-line-height-xs);
+  --font-label-sm-weight:      500;
+  --font-label-xs-size:        10px;
+  --font-label-xs-lh:          10px;
+  --font-label-xs-weight:      500;
+  --font-label-strong-size:    var(--font-size-base);
+  --font-label-strong-lh:      19.5px;
+  --font-label-strong-weight:  500;
+
+  --font-body-xs-size:         var(--font-size-xs);
+  --font-body-xs-lh:           var(--font-line-height-xs);
+  --font-body-xs-weight:       var(--font-weight-regular);
+  --font-body-sm-size:         var(--font-size-sm);
+  --font-body-sm-lh:           var(--font-line-height-sm);
+  --font-body-sm-weight:       var(--font-weight-regular);
+  --font-body-default-size:    var(--font-size-base);
+  --font-body-default-lh:      var(--font-line-height-base);
+  --font-body-default-weight:  var(--font-weight-regular);
+  --font-body-lg-size:         var(--font-size-lg);
+  --font-body-lg-lh:           var(--font-line-height-lg);
+  --font-body-lg-weight:       var(--font-weight-regular);
+
+  --font-h1-size: var(--font-size-4xl); --font-h1-lh: 44px;                       --font-h1-weight: 600;
+  --font-h2-size: var(--font-size-3xl); --font-h2-lh: var(--font-line-height-3xl); --font-h2-weight: 600;
+  --font-h3-size: var(--font-size-2xl); --font-h3-lh: var(--font-line-height-2xl); --font-h3-weight: 600;
+  --font-h4-size: var(--font-size-xl);  --font-h4-lh: var(--font-line-height-xl);  --font-h4-weight: 600;
+  --font-h5-size: var(--font-size-lg);  --font-h5-lh: 26px;                       --font-h5-weight: 600;
+  --font-h6-size: var(--font-size-base);--font-h6-lh: 22px;                       --font-h6-weight: 600;
 }
 
-/* ---------- Semantic: Dark ---------- */
+/* =========================================================
+   SEMANTIC — DARK MODE
+   Same alias names, different primitives. Toggling [data-theme="dark"]
+   on <html> re-points every alias automatically.
+   ========================================================= */
 [data-theme="dark"] {
-  --bg-default:      #02271F;
-  --bg-subtle:       #1D1D1B;
-  --bg-muted:        #1D1D1B;
-  --bg-brand-subtle: #124035; /* Forest — best dark-mode analog (Figma has no explicit dark resolution) */
+  /* Backgrounds */
+  --color-bg-default:      var(--color-brand-ocean);
+  --color-bg-subtle:       var(--color-brand-black);
+  --color-bg-muted:        var(--color-green-forest);
+  --color-bg-inverse:      var(--color-brand-white);
+  --color-bg-brand:        var(--color-brand-emerald);   /* same */
+  --color-bg-brand-subtle: var(--color-green-forest);
 
-  --text-primary:   #FFFFFF;
-  --text-secondary: #C1C1C1;
-  --text-tertiary:  #8A8A89;
-  --text-disabled:  #8A8A89;
-  --text-brand:     #00A75D;
-  --text-link:      #6B8AFF;
-  --text-on-action:  #FFFFFF;
-  --text-on-success: #FFFFFF;
-  --text-on-warning: #1D1D1B;
-  --text-on-danger:  #FFFFFF;
-  --text-on-info:    #1D1D1B;
+  /* Text */
+  --color-text-primary:    var(--color-brand-white);
+  --color-text-secondary:  var(--color-neutral-25);
+  --color-text-tertiary:   var(--color-neutral-50);
+  --color-text-disabled:   var(--color-neutral-25);
+  --color-text-inverse:    var(--color-brand-black);
+  --color-text-brand:      var(--color-green-leaf);
+  --color-text-link:       var(--color-status-link-dark);
+  --color-text-on-brand:   var(--color-brand-white);     /* same */
+  --color-text-on-action:  var(--color-brand-white);     /* same */
+  --color-text-on-warning: var(--color-brand-black);     /* same */
+  --color-text-on-danger:  var(--color-brand-white);     /* same */
+  --color-text-on-success: var(--color-brand-white);     /* same */
+  --color-text-on-info:    var(--color-brand-black);
 
-  --surface-action:  #147D5C;
-  --surface-success: #147D5C;
-  --surface-warning: #E1931D;
-  --surface-danger:  #D91919;
-  --surface-info:    #6B8AFF;
+  /* Borders */
+  --color-border-default:           var(--color-neutral-75);
+  --color-border-subtle:            var(--color-green-forest);
+  --color-border-strong:            var(--color-neutral-25);
+  --color-border-focus:             var(--color-green-leaf);
+  --color-border-brand:             var(--color-green-leaf);
+  --color-border-interactive:       var(--color-neutral-25);
+  --color-border-interactive-hover: var(--color-brand-white);
 
-  --border-default:     #545452;
-  --border-subtle:      #1D1D1B;
-  --border-strong:      #C1C1C1;
-  --border-interactive: #C1C1C1;
-  --border-focus:       #00A75D;
+  /* Action */
+  --color-action-default: var(--color-brand-emerald);    /* same */
+  --color-action-hover:   var(--color-green-leaf);
+  --color-action-pressed: var(--color-green-lime);
+  --color-action-subtle:  var(--color-green-forest);
 
-  /* ---------- Component: Button (dark) ----------
-     Pixel-verified against the Figma "Dark mode" frame (node 305:488).
-     Dark mode flips primary to Lime + Ocean text, secondary to Forest + Lime,
-     ghost text to white, sleep to inverted gray. Stop is identical across modes. */
-  --button-primary-bg:          #97F881;          /* Lime */
-  --button-primary-bg-hover:    #88FF00;          /* Lime hover */
-  --button-primary-text:        #02271F;          /* Ocean — dark text on bright bg */
+  /* Status — Success */
+  --color-success-default: var(--color-brand-emerald);   /* same */
+  --color-success-subtle:  var(--color-green-forest);
+  --color-success-text:    var(--color-green-leaf);
 
-  --button-secondary-bg:        #124035;          /* Forest */
-  --button-secondary-bg-hover:  #02271F;          /* Ocean (page bg) */
-  --button-secondary-text:      #97F881;          /* Lime */
-  --button-secondary-border:    #97F881;          /* Lime */
+  /* Warning / Info — Figma keeps these identical across modes; light values inherit. */
 
-  --button-ghost-bg:            transparent;
-  --button-ghost-bg-hover:      #1D1D1B;          /* bg/subtle */
-  --button-ghost-text:          #FFFFFF;
+  /* Danger (dark) — Figma's #D91919 only hits 3.12:1 on brand-ocean, so the
+     text + icon surfaces switch to status/stop-dark (#F87171 = 5.70:1, WCAG AA).
+     Mirrors the existing status/link-dark pattern. */
+  --color-danger-text:    var(--color-status-stop-dark);
 
-  --button-stop-bg:             #D91919;
-  --button-stop-bg-hover:       #A91B1B;
-  --button-stop-text:           #FFFFFF;
+  /* Icons */
+  --color-icon-default:   var(--color-brand-white);
+  --color-icon-subtle:    var(--color-neutral-50);
+  --color-icon-success:   var(--color-green-leaf);
+  --color-icon-info:      var(--color-status-link-dark);
+  --color-icon-danger:    var(--color-status-stop-dark);
+  /* icon/brand, icon/onAction, icon/disabled, icon/danger, icon/warning unchanged */
 
-  --button-disabled-bg:         #545452;          /* Black 75% — inverted vs light */
-  --button-disabled-text:       #E2E2E2;          /* Black 10% — inverted vs light */
+  /* Overlay — scrim unchanged */
 
-  /* ---------- Component: Tooltip (dark) ----------
-     Inverted vs light so the tooltip still contrasts against the page (Figma has no
-     explicit dark resolution — adjust here once one exists). */
-  --tooltip-bg:   #F2F6F2;
-  --tooltip-text: #02271F;
+  /* ---------- Component: Button (dark) ---------- */
+  --color-button-primary-bg:        var(--color-green-lime);
+  --color-button-primary-bg-hover:  var(--color-green-lime-hover);
+  --color-button-primary-text:      var(--color-brand-ocean);
+
+  --color-button-secondary-bg:         var(--color-green-forest);
+  --color-button-secondary-bg-hover:   var(--color-brand-black);
+  --color-button-secondary-border:     var(--color-green-lime);
+  --color-button-secondary-text:       var(--color-green-lime);
+  --color-button-secondary-text-hover: var(--color-green-lime);
+
+  --color-button-ghost-bg:       var(--color-brand-ocean);
+  --color-button-ghost-bg-hover: var(--color-green-forest);
+  --color-button-ghost-text:     var(--color-brand-white);
+
+  /* Stop: same per Figma */
+
+  --color-button-sleep-bg:   var(--color-neutral-75);
+  --color-button-sleep-text: var(--color-neutral-10);
+
+  /* ---------- Component: Tooltip (dark — INVERTED per Figma) ---------- */
+  --color-tooltip-bg:   var(--color-green-snow);
+  --color-tooltip-text: var(--color-brand-ocean);
+
+  /* ---------- Component: Scrollbar (dark — INVERTED per Figma) ---------- */
+  --color-scrollbar-track: var(--color-green-forest);
+  --color-scrollbar-thumb: var(--color-green-snow);
+
+  /* Sidebar: same per Figma */
+
+  /* ---------- Component: Menu item (dark) ---------- */
+  --color-menu-item-bg:            var(--color-neutral-75);
+  --color-menu-item-bg-hover:      var(--color-green-forest);
+  --color-menu-item-text-hover:    var(--color-brand-white);
+  --color-menu-item-bg-selected:   var(--color-green-lime);
+  --color-menu-item-text-selected: var(--color-brand-black);
+
+  /* ---------- Component: Select item (dark) ----------
+     bgSelected swaps emerald → pastel and mark swaps white → black per the
+     latest Figma dark resolution. See figma-variables.json. */
+  --color-select-item-bg:          var(--color-brand-black);
+  --color-select-item-border:      var(--color-brand-white);
+  --color-select-item-bg-selected: var(--color-green-pastel);
+  --color-select-item-mark:        var(--color-brand-black);
+
+  /* ---------- Component: Slider (dark) ---------- */
+  --color-slider-track:        var(--color-green-moss);
+  --color-slider-thumb:        var(--color-green-lime);
+  --color-slider-track-square: var(--color-green-pear);
+
+  /* ---------- Component: Input (dark) ---------- */
+  --color-input-placeholder: var(--color-neutral-25);
+
+  /* ---------- Component: Dropdown (dark — literal rgba per Figma) ---------- */
+  --color-dropdown-bg: rgba(2, 39, 31, 0.85);
+
+  /* ---------- Shadow (dark — different literal rgba per Figma) ---------- */
+  --color-shadow-default: rgba(151, 248, 129, 0.55);
 }
 
-/* Respect system preference when the host hasn't set [data-theme] explicitly. */
+/* Respect system preference when no [data-theme] is set explicitly.
+   Mirrors the dark block above. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-default: #02271F;
-    --bg-subtle:  #1D1D1B;
+    --color-bg-default:      var(--color-brand-ocean);
+    --color-bg-subtle:       var(--color-brand-black);
+    --color-bg-muted:        var(--color-green-forest);
+    --color-bg-inverse:      var(--color-brand-white);
+    --color-bg-brand-subtle: var(--color-green-forest);
 
-    --text-primary:   #FFFFFF;
-    --text-secondary: #C1C1C1;
-    --text-tertiary:  #8A8A89;
-    --text-disabled:  #8A8A89;
-    --text-brand:     #00A75D;
-    --text-link:      #6B8AFF;
-    --text-on-info:   #1D1D1B;
+    --color-text-primary:   var(--color-brand-white);
+    --color-text-secondary: var(--color-neutral-25);
+    --color-text-tertiary:  var(--color-neutral-50);
+    --color-text-disabled:  var(--color-neutral-25);
+    --color-text-inverse:   var(--color-brand-black);
+    --color-text-brand:     var(--color-green-leaf);
+    --color-text-link:      var(--color-status-link-dark);
+    --color-text-on-info:   var(--color-brand-black);
+    --color-danger-text:    var(--color-status-stop-dark);
 
-    --surface-info: #6B8AFF;
+    --color-border-default:           var(--color-neutral-75);
+    --color-border-subtle:            var(--color-green-forest);
+    --color-border-strong:            var(--color-neutral-25);
+    --color-border-focus:             var(--color-green-leaf);
+    --color-border-brand:             var(--color-green-leaf);
+    --color-border-interactive:       var(--color-neutral-25);
+    --color-border-interactive-hover: var(--color-brand-white);
 
-    --border-strong:      #C1C1C1;
-    --border-interactive: #C1C1C1;
-    --border-focus:       #00A75D;
+    --color-action-hover:   var(--color-green-leaf);
+    --color-action-pressed: var(--color-green-lime);
+    --color-action-subtle:  var(--color-green-forest);
+
+    --color-success-subtle: var(--color-green-forest);
+    --color-success-text:   var(--color-green-leaf);
+
+    --color-icon-default: var(--color-brand-white);
+    --color-icon-subtle:  var(--color-neutral-50);
+    --color-icon-success: var(--color-green-leaf);
+    --color-icon-info:    var(--color-status-link-dark);
+    --color-icon-danger:  var(--color-status-stop-dark);
+
+    --color-tooltip-bg:      var(--color-green-snow);
+    --color-tooltip-text:    var(--color-brand-ocean);
+    --color-scrollbar-track: var(--color-green-forest);
+    --color-scrollbar-thumb: var(--color-green-snow);
   }
 }

@@ -1,0 +1,71 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px; /* Figma authored 40 — not on the space scale */
+  width: 360px;
+  font-family: var(--font-sans);
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-size: var(--font-size-4xl); /* 36 — display/sm */
+  line-height: var(--font-line-height-4xl); /* 40 */
+  font-weight: var(--font-weight-demibold); /* 600 */
+  color: var(--color-text-primary);
+}
+
+/* ---------- Form section ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-7); /* 24 */
+  width: 100%;
+}
+
+.submit {
+  width: 100%;
+}
+
+/* ---------- Links + EULA paragraph ---------- */
+
+.forgot,
+.eula {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight);
+  color: var(--color-text-primary);
+}
+
+.link {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.link:hover {
+  /* Figma doesn't define a hover; preserve the underline-only state. */
+  color: var(--color-text-link);
+}
+
+/* ---------- SSO section ---------- */
+
+.sso {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3); /* 8 */
+  width: 100%;
+}
+
+.sso :is(button) {
+  width: 100%;
+}

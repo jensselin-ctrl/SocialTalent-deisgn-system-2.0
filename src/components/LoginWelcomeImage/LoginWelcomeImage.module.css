@@ -1,0 +1,59 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 819px;
+  height: 900px;
+  padding: var(--space-4); /* 12 — Figma space/4 */
+  font-family: var(--font-sans);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-xl); /* 12 */
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}
+
+/* Bottom-to-transparent forest fade so headline reads on top of the photo.
+   Matches Figma 406:1781 — height 329 (= 876 - 547), forest-green 99.6% → 0 at 6.8%. */
+.gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 329px;
+  background-image: linear-gradient(
+    180deg,
+    rgba(18, 64, 53, 0) 6.8%,
+    var(--color-green-forest) 99.6%
+  );
+  pointer-events: none;
+}
+
+.headline {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  width: 635px;
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: var(--font-size-6xl); /* 60 — display/lg */
+  line-height: var(--font-line-height-6xl); /* 68 */
+  font-weight: var(--font-weight-demibold); /* 600 */
+  color: var(--color-green-pear);
+}

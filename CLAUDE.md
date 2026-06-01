@@ -1,0 +1,377 @@
+# SocialTalent Design System 2.0
+
+A React + TypeScript design system built from the Figma file
+**"Design system 2.0"** (file key `Bb1aHYvJOCos7ZByukWqfs`). The Figma file is
+the **single source of truth** for every token and component — when in doubt,
+re-pull from Figma rather than guess.
+
+Remote: <https://github.com/jensselin-ctrl/SocialTalent_Design_System_2.0> (push
+auth not yet configured — see `Open TODOs` at the bottom).
+
+## Tech stack
+
+- **React 19** + **TypeScript 5**
+- **Vite 5** for the library build (ES + CJS + `.d.ts`)
+- **Storybook 9.1** (`@storybook/react-vite`) as the docs/preview surface
+- **CSS Modules** for component styles, **CSS custom properties** for tokens
+- **lottie-react** for the LogoLoop animation
+- **ESLint flat config + Prettier**
+
+## Repo layout
+
+```
+.
+├── .storybook/
+│   ├── main.ts                      Storybook config (a11y, docs, themes addons)
+│   ├── preview.ts                   Wires fonts.css + tokens.css, sets dark/light theme decorator
+│   └── preview.css                  Body / #storybook-root reset using semantic tokens
+├── scripts/
+│   └── generate-icons.mjs           SVG → typed React icon manifest. Run `npm run icons:generate`
+├── src/
+│   ├── index.ts                     Public exports (Button, Icon, LoginButton, LogoLoop, Tooltip…)
+│   ├── tokens/
+│   │   ├── tokens.css               THE token layer — :root (light) + [data-theme=dark]
+│   │   ├── tokens.json              Authoritative source-of-truth JSON mirror
+│   │   ├── tokens.ts                Typed exports + cssVar() helper
+│   │   ├── fonts.css                @font-face for TT Hoves Pro Regular/Medium/DemiBold
+│   │   └── figma-variables.json     Full extract of every Figma variable (light + dark where known)
+│   ├── Fonts/                       TT Hoves Pro .woff2 files
+│   ├── Icons/
+│   │   ├── svg/                     Raw SVGs (input to the generator)
+│   │   ├── icons.generated.ts       Generated map { iconName → { viewBox, body } }
+│   │   └── names.generated.ts       Generated IconName union
+│   ├── assets/
+│   │   └── Logo_loop.json           Lottie animation (60fps × 120 frames = 2 s)
+│   ├── components/
+│   │   ├── Button/                  Variant × size × icon matrix
+│   │   ├── Icon/                    <Icon name="..." /> using the generated manifest
+│   │   ├── LoginButton/             SSO/OAuth "Continue with…" button (Google, Microsoft presets)
+│   │   ├── LogoLoop/                Lottie wrapper with rule-of-4 size scale
+│   │   └── Tooltip/                 Bubble (Tooltip) + positioning wrapper (TooltipTrigger)
+│   └── stories/                     Foundations stories — Colors, Spacing, Radius, Typography, Icons
+├── eslint.config.js
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Core conventions
+
+**1. Tokens-first, no hardcoded hex in components.** Every component CSS
+references variables defined in `src/tokens/tokens.css`. The token layer has
+three tiers:
+
+- **Primitive** — palette hexes (`--color-primary-emerald`, `--color-green-leaf`, …).
+  These are the ONLY tokens that store literal hex values.
+- **Semantic foundation** — purpose-driven (`--bg-default`, `--text-primary`,
+  `--border-focus`, `--surface-action`, …) that **alias a primitive via `var()`**.
+  Switching modes swaps which primitive the alias points to — no component
+  ever needs to know about modes.
+- **Component-level** — per-component (`--button-primary-bg`, `--tooltip-bg`, …)
+  that **also alias primitives via `var()`** and swap per mode.
+
+Example of the alias structure:
+
+```css
+:root {
+  --color-primary-emerald: #147D5C;  /* primitive */
+  --button-primary-bg: var(--color-primary-emerald);  /* light alias */
+}
+[data-theme="dark"] {
+  --button-primary-bg: var(--color-green-lime);  /* dark re-points to a different primitive */
+}
+```
+
+Components only ever write `background-color: var(--button-primary-bg)` and the
+correct hex resolves automatically per mode. **Never write literal hex in a
+semantic or component token** — find the matching primitive (or extend the
+palette if Figma uses one that's not there yet).
+
+**2. Component-level tokens DO NOT alias to foundation `surface/*` tokens.**
+Tried this once for buttons and it broke dark mode — the Figma file defines
+component vars with their *own* per-mode resolution. Example: `surface/action`
+is Emerald in both modes, but `color/button/primary/bg` is Emerald in light
+and **Lime** in dark. Use direct hex values per mode for component tokens.
+
+**3. Pixel-verify against Figma when adding a component.** The Figma MCP's
+`get_variable_defs` returns only the *current mode's* resolved values, so for
+dark-mode resolutions of component-level tokens, screenshot the relevant
+dark-mode frame and sample pixels (see `Method` below).
+
+**3a. NEVER invent dark-mode values.** The `[data-theme="dark"]` block in
+`tokens.css` only contains tokens whose dark resolution has been **verified**
+against a Figma dark-mode frame (currently just `305:488` for buttons, plus
+the foundations WCAG dark-mode preview). Tokens absent from the dark block
+*intentionally* inherit their light value — matching Figma's authored intent.
+If a dark token looks wrong in the rendered UI, the fix is to ask the
+designer to add a dark-mode frame in Figma, not to guess a value here.
+
+**4. Icons inherit `currentColor`.** The icon generator
+(`scripts/generate-icons.mjs`) rewrites hardcoded `fill="#1D1D1B"` /
+`fill="black"` to `fill="currentColor"`. Brand-colored icons (Chrome, Google,
+Microsoft etc.) keep their colors. Re-run with `npm run icons:generate` after
+adding/renaming SVGs.
+
+**5. Foundations stories use `<main>` + real `<h1>`/`<h2>`.** Initially
+rendered samples in plain `<div>`s — axe flagged it, fixed by switching to
+semantic markup and a `<table>` for the typography spec rows. Keep new
+stories semantic.
+
+**6. Component-level tokens use kebab-case in CSS.** Figma variable
+`color/button/primary/bg` becomes `--button-primary-bg`; `color/bg/default`
+becomes `--bg-default`. Pattern: drop the leading `color/`, then kebab
+everything.
+
+## Commands
+
+```bash
+npm run dev               # vite dev server (rarely useful here — prefer storybook)
+npm run storybook         # storybook on port 6006
+npm run build-storybook   # static export → storybook-static/
+npm run build             # vite library build → dist/ (ES + CJS + .d.ts)
+npm run icons:generate    # regenerate src/Icons/icons.generated.ts from src/Icons/svg/
+npm run tokens:sync       # regenerate tokens.css + figma-variables.json from the Figma file
+npm run typecheck         # tsc --noEmit
+npm run lint              # eslint
+npm run format            # prettier --write
+```
+
+
+## Components built so far
+
+| Component | Status | Story path | Figma node |
+|---|---|---|---|
+| `Icon` | ✓ | `Foundations/Icons` | `33:2` |
+| `Button` | ✓ | `Components/Button/Matrix` | `55:1913` (light) + `305:488` (dark) |
+| `LoginButton` | ✓ | `Components/LoginButton/AllProviders` | `398:680` |
+| `LogoLoop` | ✓ | `Brand/LogoLoop/Variants` | n/a — Lottie asset |
+| `Tooltip` + `TooltipTrigger` | ✓ | `Components/Tooltip/PlacementRight` | `142:1692` |
+| `ScrollArea` | ✓ | `Components/ScrollArea/SideBySide` | `142:1695` |
+| `TalkingIndicator` | ✓ | `Components/TalkingIndicator/FrameGallery` | `330:1293` |
+| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `Components/Dropdown/FilterStates`, `Components/Dropdown/TwoColumn` etc. | `182:299` (trigger) + `215:243` (single-select window) + `215:161` (single-select item) + `254:708` (multi-select 1/2/3/4 columns) |
+| `CountBadge` | ✓ | `Components/CountBadge/Scale` | `182:273` (Numpers of component) |
+| `SelectItem` | ✓ | `Components/SelectItem/Matrix` | `252:159` |
+| `SelectRow` | ✓ | `Components/SelectRow/States`, `Components/SelectRow/RadioGroup` | `254:220` |
+| `Input` | ✓ | `Components/Input/States`, `Components/Input/Password`, `Components/Input/Error`, `Components/Input/DropdownTriggerLook` | `266:1116` ("Small area" variants) |
+| `Textarea` | ✓ | `Components/Textarea/Sizes`, `Components/Textarea/Error` | `266:1116` ("Large area" + "Large area extended new" variants) |
+| `SearchBar` | ✓ | `Components/SearchBar/States` | `431:1045` |
+| `LoginPageFooter` | ✓ | `Components/LoginPageFooter/Playground` | `400:792` |
+| `LoginBlock` | ✓ | `Components/LoginBlock/Default` | `406:1759` |
+| `LoginWelcomeImage` | ✓ | `Components/LoginWelcomeImage/Playground` | `406:1769` |
+
+## Method — how to add a new component
+
+1. **Pull the Figma frame:** `get_screenshot` + `get_design_context` +
+   `get_variable_defs` (in parallel) for the main symbol of the component.
+2. **For dark mode**, locate a dark-mode frame for that component in the file
+   (the Buttons page has `305:488 Dark mode`, e.g.). If none exists, pixel-sample
+   the screenshot using the Python+Pillow snippet that lives in the conversation
+   history — it scans rows for the dominant color and excludes anti-aliased edges.
+3. **Add tokens** to `src/tokens/tokens.css` (both `:root` and
+   `[data-theme="dark"]` blocks).
+4. **Mirror to `tokens.json`** if the values are foundation-level (skip for
+   component-level — JSON only tracks primitives + semantic foundations).
+5. **Build the component** under `src/components/<Name>/` with:
+   - `<Name>.tsx` (forwardRef, full TS types)
+   - `<Name>.module.css`
+   - `<Name>.stories.tsx`
+   - `index.ts`
+6. **Wire public exports** in `src/index.ts`.
+7. **Verify in Storybook** — open the story, run `getComputedStyle` via the
+   preview eval tool to compare bg / color / radius / padding to Figma. Run
+   axe-core to confirm 0 violations.
+
+## Figma authoring quirks (caught during extraction)
+
+- `label/xs` actually resolves to `10px / lineHeight: 100` (100% of font-size),
+  not `12/16`. The initial metadata text-scrape showed display labels not
+  variable values — variable extract via `get_variable_defs` is authoritative.
+- `label/sm` and `label/xs` look identical in the Foundations preview but are
+  *different* in the variables (`sm` = 12/16, `xs` = 10/100).
+- All `label/*` tokens are **TT Hoves Pro Medium (weight 500)**, not DemiBold
+  (600) as the visual swatch first suggested.
+- `color/text/disabled` has two different observed resolutions in the file
+  (`#545452` from one frame, `#8A8A89` from foundations WCAG section). Likely
+  a Figma authoring inconsistency.
+- `radius/3xl 2` (with a literal space in the name) = `24px`. Looks like a
+  duplicate/leftover — worth cleaning up in Figma.
+- `space/lg` is `16px` — duplicate alias of `space/5`.
+- Tooltip `radius/2xl` and `radius/xl` are used as *padding* tokens in the
+  generated CSS — that's intentional in the Figma file (resolved values are
+  what matter: 16 / 12). Recently the big tooltip radius was changed from
+  `radius/xl` (12px) → `space/3` (8px). Always re-pull when revisiting an
+  older component.
+- Two SVG files end with `[duplicate – review]` in the name — the icon
+  generator skips them automatically.
+- `body/sm` in the foundations table says "Inter Regular" but no Inter font
+  file is shipped. The implementation uses TT Hoves Pro Regular as a fallback.
+- The Foundations frame has only an explicit dark-mode preview for Buttons
+  (`305:488`). Other components (tooltip, dropdown, menuItem, etc.) lack
+  reachable dark-mode frames — their dark resolutions are marked `???` in
+  `figma-variables.json`. Ask the designer to add dark-mode frames before
+  refining those.
+
+## Token map of note
+
+- `--text-primary` light: `#1D1D1B`, dark: `#FFFFFF`
+- `--bg-default` light: `#FFFFFF`, dark: `#02271F` (Ocean)
+- `--surface-action` light + dark: `#147D5C` (Emerald — same per Figma)
+- `--button-primary-bg` light: `#147D5C` Emerald, dark: `#97F881` **Lime**
+- `--button-primary-text` light: `#FFFFFF`, dark: `#02271F` (dark text on light bg)
+- `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
+- `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
+  explicit dark resolution yet)
+- Spacing scale `--space-0`..`--space-13` = `0, 2, 4, 8, 12, 16, 20, 24, 32,
+  40, 48, 64, 80, 96 px`
+- Radius scale `--radius-{none, sm, md, lg, xl, 2xl, full}` = `0, 2, 4, 8, 12,
+  16, 9999 px`
+
+## Storybook addon-a11y
+
+The a11y panel surfaces axe-core violations per story. Two universal
+violations apply to every story-as-an-isolated-page (`landmark-one-main`,
+`page-has-heading-one`) — fix by wrapping the story render in `<main>` and
+using `<h1>` for the top-level title. Foundations + Button + LoginButton
+stories already do this.
+
+When a story has a *real* contrast or overlap issue, prefer fixing the
+geometry / token use rather than disabling the rule. Past culprits:
+
+- `align-items: baseline` in grid rows where one column has tiny text and the
+  other has 60-px display text — fix is `align-items: start`.
+- Using `background:` shorthand (axe can't trace the chain reliably) — prefer
+  `background-color` explicitly.
+
+## Token sync workflow
+
+The entire token layer comes directly from Figma — never hand-edit
+`src/tokens/tokens.css`. When the Figma variable library changes:
+
+```bash
+npm run tokens:sync
+```
+
+Reads the file's local variables via the Figma REST API, resolves every alias
+chain, and rewrites `tokens.css` (+ `figma-variables.json`) end-to-end. The
+generated file contains:
+
+1. **Primitives** as literal values in `:root`
+2. **Semantic Light** as `var()` aliases in `:root`
+3. **Semantic Dark** as `var()` aliases in `[data-theme="dark"]` — only for tokens whose alias differs from light
+4. A `@media (prefers-color-scheme: dark)` fallback mirroring the dark block
+5. A **COMPAT** section that forwards legacy kebab-cased names (`--bg-default`, `--button-primary-bg`, …) to the new `--color-…` authoritative names
+
+The compat layer is hand-curated in `scripts/sync-tokens.mjs` (`COMPAT` + `TYPO`
+arrays near the bottom). If a token is renamed in Figma, also update the compat
+forward there — otherwise old component CSS breaks.
+
+**Setup** — needs a Figma personal access token with `file_variables:read` scope:
+
+```bash
+echo "FIGMA_TOKEN=figd_xxx" > .env.local   # gitignored
+npm run tokens:sync
+```
+
+### Trigger phrase: **"refresh token library"**
+
+When the user says "refresh token library" (or "sync tokens" / "pull the latest
+tokens"), do this:
+
+1. **Try the REST script first.** Run `npm run tokens:sync`. If it succeeds,
+   you're done — Storybook hot-reloads automatically.
+2. **If it errors with "Missing FIGMA_TOKEN"**, fall back to the MCP path
+   below. Tell the user the REST sync is authoritative and suggest they
+   set up `.env.local` when convenient.
+
+#### MCP fallback (no Figma PAT required)
+
+Pulls resolved values per-frame via the Figma MCP, diffs against
+`figma-variables.json`, and patches anything that changed. Less thorough
+than REST (only catches variables consumed by the listed frames), but works
+without credentials.
+
+1. Call `get_variable_defs` in parallel for these nodes (these are the same
+   nodes listed in `figma-variables.json` → `$meta.extractedFrom`):
+
+   | Node       | Frame                          | Mode source |
+   |------------|--------------------------------|-------------|
+   | `18:2`     | Foundations main frame         | light       |
+   | `55:1913`  | Buttons CTA matrix             | light       |
+   | `305:488`  | Buttons dark-mode preview      | **dark**    |
+   | `265:1052` | Input fields main frame        | light       |
+   | `142:1638` | Small components main frame   | light *or* dark (current Figma mode) |
+   | `182:276`  | Dropdown main frame            | light       |
+   | `153:19`   | Sidebar main frame             | light       |
+   | `401:694`  | Login components main frame    | light       |
+
+   Skip node `12:2` — it's a page, not a frame, and the tool errors with
+   "you need to select a layer first."
+
+2. **Diff every key** in the returned payloads against the equivalent entry
+   in `figma-variables.json` (under `primitive`, `foundation`, `component`).
+   The mapping is direct: Figma's `color/selectItem/bgSelected` → JSON's
+   `component.selectItem.bgSelected.{light|dark}`. Ignore `space/*`,
+   `radius/*`, and typography font defs — those rarely change and would
+   bloat the diff.
+
+3. **For each changed value, update both files:**
+   - `src/tokens/tokens.css` — find the matching `--color-…` line in
+     `:root` (light) or `[data-theme="dark"]` (dark). The rule from the
+     "Core conventions" still applies: never use literal hex in a semantic
+     or component-level token; alias an existing primitive.
+   - `src/tokens/figma-variables.json` — update the `{ "light": ..., "dark": ... }`
+     entry. Replace `"???"` with the now-resolved hex.
+
+4. **Verify in Storybook** via the preview tools — pick a story that
+   exercises the changed token (e.g. `components-selectitem--matrix` for
+   `selectItem/*` changes). Confirm the rendered colour matches the new
+   Figma resolution, in both light and dark mode if applicable.
+
+#### Things to call out to the user after a sync
+
+- **Number of changed tokens** — even "no changes" is worth saying, so the
+  user knows it ran.
+- **Any variables they may have edited that aren't in the scanned frames** —
+  these won't be detected. For example, a brand-new component-level token
+  that isn't yet used in any frame will be invisible to the MCP sync.
+- **If a primitive renamed** — the compat layer in `scripts/sync-tokens.mjs`
+  needs the new name forwarded too.
+
+## Planned
+
+- **Global focus-visible ring** — a single `:focus-visible` outline style applied
+  across all interactively focusable elements (Input, Textarea, Dropdown trigger,
+  Button, SelectRow indicator, etc.). Uses `--color-border-focus`. Until this
+  lands, components rely on the browser default focus indicator on the native
+  focusable element. **Do not add per-component focus rings** — they'll be
+  unified by the global rule.
+
+## Open TODOs (handed off to the user)
+
+- **Designer task:** add `color/status/stop-dark` to the Figma variable library.
+  Code currently ships `--color-status-stop-dark: #F87171` as a primitive because
+  `#D91919` only gives 3.12:1 contrast on the dark `brand-ocean` background
+  (WCAG AA needs 4.5:1; `#F87171` gives 5.70:1). Mirrors the existing
+  `color/status/link-dark` pattern. Once Figma adopts it, the next
+  `tokens:sync` run should match — no code change needed.
+
+
+- **Push** the existing initial commit (`5b1e94a` on `main`) to GitHub.
+  Blocked on stale macOS keychain `x-access-token`. See the commit message
+  in `git log` and the conversation history for fix options (`gh auth login`,
+  rotate keychain entry, or switch to SSH URL).
+- **Designer task:** add dark-mode preview frames for tooltip, dropdown,
+  menuItem, slider, selectItem, sidebar — useful for spot-checking visually,
+  though the variable system now resolves dark values regardless.
+- **Designer task:** decide canonical resolution for `color/text/disabled`
+  (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
+  the Figma Variables panel.
+- **Designer task:** clean up `radius/3xl 2` and the `space/lg`/`space/5`
+  duplicate aliases.
+- **Component backlog:** Sidebar (`153:18`), Slider (`142:1637` — uses
+  already-extracted `--color-slider-*` tokens), full Checkbox / Radio
+  form controls built on top of `SelectItem` + `SelectRow` (the visual
+  primitives exist; need labelled-group / RadioGroup wrappers if desired),
+  Menu item rendered standalone (currently only consumed via `Dropdown`
+  in single-select mode), and a `LoginPage` composition that lays out
+  `LoginWelcomeImage` + `LoginBlock` + `LoginPageFooter` on a single canvas.

@@ -1,0 +1,251 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { Dropdown, type DropdownOption } from "./Dropdown";
+
+const SKILLS: DropdownOption[] = [
+  { value: "react", label: "React" },
+  { value: "typescript", label: "TypeScript" },
+  { value: "css", label: "CSS" },
+  { value: "node", label: "Node.js" },
+  { value: "design", label: "Design" },
+  { value: "figma", label: "Figma" },
+];
+
+const MANY: DropdownOption[] = Array.from({ length: 20 }, (_, i) => ({
+  value: `opt-${i}`,
+  label: `Option ${i + 1}`,
+}));
+
+const meta: Meta<typeof Dropdown> = {
+  title: "Components/Dropdown",
+  component: Dropdown,
+  args: {
+    label: "Skills",
+    options: SKILLS,
+    width: 160,
+    maxVisibleItems: 8,
+    selection: "single",
+  },
+  argTypes: {
+    label: { control: "text" },
+    selection: { control: "inline-radio", options: ["single", "multi"] },
+    width: { control: "number" },
+    maxVisibleItems: { control: "number" },
+    disabled: { control: "boolean" },
+    defaultOpen: { control: "boolean" },
+  },
+  parameters: {
+    layout: "padded",
+  },
+};
+export default meta;
+
+type Story = StoryObj<typeof Dropdown>;
+
+const h1Style: React.CSSProperties = {
+  font: "var(--font-label-default-size) / var(--font-label-default-lh) var(--font-sans)",
+  margin: "0 0 16px",
+};
+const h2Style: React.CSSProperties = {
+  font: "var(--font-body-xs-size) / var(--font-body-xs-lh) var(--font-sans)",
+  margin: "0 0 8px",
+  color: "var(--color-text-secondary)",
+};
+
+export const Playground: Story = {
+  render: (args) => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Dropdown — Playground</h1>
+      <Dropdown {...args} />
+    </main>
+  ),
+};
+
+/* ---------- Single-select stories (Figma 215:243 + 215:161) ---------- */
+
+export const SingleSelect: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Single-select (Figma 215:243)</h1>
+      <Dropdown label="Skills" options={SKILLS} selection="single" defaultOpen />
+    </main>
+  ),
+};
+
+export const SingleSelectStates: Story = {
+  render: () => {
+    const [withSelection, setWithSelection] = useState<string[]>(["typescript"]);
+    return (
+      <main style={{ minHeight: 360, padding: 16 }}>
+        <h1 style={h1Style}>Single-select states</h1>
+        <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
+          <section>
+            <h2 style={h2Style}>Closed, no selection</h2>
+            <Dropdown label="Skills" options={SKILLS} selection="single" />
+          </section>
+          <section>
+            <h2 style={h2Style}>Closed, picked "TypeScript"</h2>
+            <Dropdown
+              label="Skills"
+              options={SKILLS}
+              selection="single"
+              value={withSelection}
+              onChange={setWithSelection}
+            />
+          </section>
+          <section>
+            <h2 style={h2Style}>Open with TypeScript selected</h2>
+            <Dropdown
+              label="Skills"
+              options={SKILLS}
+              selection="single"
+              defaultValue={["typescript"]}
+              defaultOpen
+            />
+          </section>
+        </div>
+      </main>
+    );
+  },
+};
+
+export const SingleSelectScrolling: Story = {
+  render: () => (
+    <main style={{ minHeight: 420, padding: 16 }}>
+      <h1 style={h1Style}>Single-select scrolling (Figma 215:243 "More than 8")</h1>
+      <Dropdown label="Skills" options={MANY} selection="single" defaultOpen />
+    </main>
+  ),
+};
+
+/* ---------- Multi-select stories (Figma 254:708) ---------- */
+
+export const FilterStates: Story = {
+  render: () => {
+    const [closed, setClosed] = useState<string[]>([]);
+    const [withCount, setWithCount] = useState<string[]>(MANY.slice(0, 11).map((o) => o.value));
+    return (
+      <main style={{ minHeight: 360, padding: 16 }}>
+        <h1 style={h1Style}>Filter dropdown — three states (multi-select)</h1>
+        <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
+          <section>
+            <h2 style={h2Style}>Closed, no filter</h2>
+            <Dropdown
+              label="Skills"
+              options={SKILLS}
+              selection="multi"
+              value={closed}
+              onChange={setClosed}
+            />
+          </section>
+          <section>
+            <h2 style={h2Style}>Open</h2>
+            <Dropdown label="Skills" options={SKILLS} selection="multi" defaultOpen />
+          </section>
+          <section>
+            <h2 style={h2Style}>Closed, 9+ selected</h2>
+            <Dropdown
+              label="Skills"
+              options={MANY}
+              selection="multi"
+              value={withCount}
+              onChange={setWithCount}
+            />
+          </section>
+        </div>
+      </main>
+    );
+  },
+};
+
+export const MultiSelectScrolling: Story = {
+  render: () => (
+    <main style={{ minHeight: 420, padding: 16 }}>
+      <h1 style={h1Style}>Multi-select scrolling (20 items, max 8 visible)</h1>
+      <Dropdown label="Skills" options={MANY} selection="multi" defaultOpen />
+    </main>
+  ),
+};
+
+const COLS_2 = Array.from({ length: 16 }, (_, i) => ({ value: `c2-${i}`, label: `Option ${i + 1}` }));
+const COLS_3 = Array.from({ length: 24 }, (_, i) => ({ value: `c3-${i}`, label: `Option ${i + 1}` }));
+const COLS_4 = Array.from({ length: 32 }, (_, i) => ({ value: `c4-${i}`, label: `Option ${i + 1}` }));
+
+export const TwoColumn: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Two columns (Figma 254:708 "2 rows")</h1>
+      <Dropdown label="Skills" options={COLS_2} selection="multi" columns={2} defaultOpen />
+    </main>
+  ),
+};
+
+export const ThreeColumn: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Three columns (Figma 254:708 "3 rows")</h1>
+      <Dropdown label="Skills" options={COLS_3} selection="multi" columns={3} defaultOpen />
+    </main>
+  ),
+};
+
+export const FourColumn: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Four columns (Figma 254:708 "4 rows")</h1>
+      <Dropdown label="Skills" options={COLS_4} selection="multi" columns={4} defaultOpen />
+    </main>
+  ),
+};
+
+/* ---------- Misc ---------- */
+
+export const Controlled: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<string[]>(["react"]);
+    return (
+      <main style={{ minHeight: 360, padding: 16 }}>
+        <h1 style={h1Style}>Controlled (single-select)</h1>
+        <Dropdown
+          label="Skills"
+          options={SKILLS}
+          selection="single"
+          value={selected}
+          onChange={setSelected}
+        />
+        <p style={{ marginTop: 24, font: "var(--font-body-xs-size) / var(--font-body-xs-lh) var(--font-sans)" }}>
+          Selected: <code>{JSON.stringify(selected)}</code>
+        </p>
+      </main>
+    );
+  },
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <main style={{ minHeight: 200, padding: 16 }}>
+      <h1 style={h1Style}>Disabled</h1>
+      <Dropdown label="Skills" options={SKILLS} disabled />
+    </main>
+  ),
+};
+
+export const DisabledOptions: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16 }}>
+      <h1 style={h1Style}>Disabled options (single-select)</h1>
+      <Dropdown
+        label="Skills"
+        selection="single"
+        options={[
+          { value: "react", label: "React" },
+          { value: "ts", label: "TypeScript", disabled: true },
+          { value: "css", label: "CSS" },
+          { value: "node", label: "Node.js", disabled: true },
+          { value: "design", label: "Design" },
+        ]}
+        defaultOpen
+      />
+    </main>
+  ),
+};

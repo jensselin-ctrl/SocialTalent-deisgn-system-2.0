@@ -1,0 +1,56 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ---------- Check ---------- */
+
+.checkEmpty {
+  background-color: var(--color-select-item-bg);
+  border: 0.5px solid var(--color-select-item-border);
+  border-radius: 2px;
+}
+
+.checkSelected {
+  background-color: var(--color-select-item-bg-selected);
+  border-radius: 2px;
+  padding: var(--space-1); /* 2px — Figma uses space/1 */
+  color: var(--color-select-item-mark);
+}
+
+.checkSelected svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Radio ---------- */
+
+.radioEmpty,
+.radioSelected {
+  background-color: var(--color-select-item-bg);
+  border-radius: var(--radius-full);
+  position: relative;
+}
+
+.radioEmpty {
+  /* Empty ring is neutral (uses select-item/border = black in light, white in dark). */
+  border: 1px solid var(--color-select-item-border);
+}
+
+.radioSelected {
+  /* Selected ring picks up the brand fill so ring + dot read as one solid emerald. */
+  border: 1px solid var(--color-select-item-bg-selected);
+}
+
+.radioDot {
+  position: absolute;
+  inset: 2px; /* 12.5% of 16 — matches Figma inset */
+  border-radius: var(--radius-full);
+  background-color: var(--color-select-item-bg-selected);
+}

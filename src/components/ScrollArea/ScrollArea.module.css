@@ -1,0 +1,65 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  /* Ensure children that depend on % height get a stacking context. */
+  isolation: isolate;
+}
+
+/* Viewport — actually scrolls; native scrollbar is hidden so the custom one
+   below is what the user sees. */
+.viewport {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  /* Firefox */
+  scrollbar-width: none;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Vertical track + thumb ---------- */
+.trackY {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--scrollbar-track);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+.thumbY {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  /* Slight transition to smooth out tiny scroll updates */
+  transition: background-color 120ms ease;
+}
+
+/* ---------- Horizontal track + thumb ---------- */
+.trackX {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--scrollbar-track);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+.thumbX {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Sizes ---------- */
+.default .trackY { width: 4px; }
+.default .trackX { height: 4px; }
+.thin .trackY    { width: 2px; }
+.thin .trackX    { height: 2px; }
