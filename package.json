@@ -4,6 +4,9 @@
   "description": "Claude Design System 2.0 — tokens, fonts, icons, and React components.",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "prototypes/*"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
