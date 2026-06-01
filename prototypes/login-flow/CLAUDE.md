@@ -44,6 +44,36 @@ src/
   the image on top. The `LoginWelcomeImage` component itself handles the
   headline size + position drop at that breakpoint — see its CLAUDE.md note.
 
+## Animations
+
+- **Login mount — waterfall cascade inside the LoginBlock.** Each leaf
+  element falls from `translateY(-60px)` to `0` over 600ms with
+  `cubic-bezier(0.22, 1, 0.36, 1)` (smooth ease-out, no overshoot). Stagger
+  is 85ms between leaves, in DOM order:
+  title → email → password → submit → forgot → eula → google → microsoft.
+  Total cascade lands at ~1195ms. The selectors live in
+  `LoginPage.module.css` and target `.blockSlot > * > …` paths — if the
+  design system reorders `LoginBlock`'s internal markup, those delays need
+  re-pairing.
+- **Login mount — slower fades around the cascade.** `.footerSlot` fades in
+  over 1300ms with a 200ms delay; `.rightColumn` (welcome image) fades over
+  1400ms with no delay. Both finish slightly after the last leaf settles, so
+  the eye reads "block falls, world fills in around it."
+- **Login → loading — sequential fade via View Transitions API.** `App.tsx`
+  routes the state change through `document.startViewTransition` wrapped
+  around a `flushSync(setView)`. `index.css` overrides the default crossfade
+  to be sequential:
+  - `::view-transition-old(root)`: 400ms fade-out, `cubic-bezier(0.4, 0, 1, 1)`
+  - `::view-transition-new(root)`: 500ms fade-in, `cubic-bezier(0, 0, 0.2, 1)`,
+    with a 400ms delay so it waits for the old view to finish.
+  The body background (`#ffffff`) shows through for the ~50ms handoff,
+  which makes the transition read as a discrete handoff rather than a
+  blended crossfade. Total transition ~900ms.
+- **Fallbacks.** Browsers without `document.startViewTransition` (Firefox
+  at time of writing) get an instant swap on submit. `prefers-reduced-motion:
+  reduce` disables both the mount cascade and the View Transition; the page
+  just appears in its final state.
+
 ## Commands
 
 ```bash

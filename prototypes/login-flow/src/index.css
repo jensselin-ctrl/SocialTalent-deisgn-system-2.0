@@ -17,8 +17,16 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
-::view-transition-old(root),
+/* Login → Loading transition: old fades out first, then new fades in.
+   No simultaneous crossfade — the page goes through white between the two
+   so the change of context reads as a discrete handoff. */
+::view-transition-old(root) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
 ::view-transition-new(root) {
   animation-duration: 500ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  animation-delay: 400ms;
 }
