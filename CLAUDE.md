@@ -5,8 +5,10 @@ A React + TypeScript design system built from the Figma file
 the **single source of truth** for every token and component — when in doubt,
 re-pull from Figma rather than guess.
 
-Remote: <https://github.com/jensselin-ctrl/SocialTalent_Design_System_2.0> (push
-auth not yet configured — see `Open TODOs` at the bottom).
+Remote: <https://github.com/jensselin-ctrl/SocialTalent_Design_System_2.0>.
+Pushed via a fine-grained PAT stored in `../Git token.rtf` (parent of the
+repo dir, gitignored by being outside the tree). If `git push` ever 403s
+again, that's the credential to fall back to.
 
 ## Tech stack
 
@@ -375,10 +377,6 @@ without credentials.
   `tokens:sync` run should match — no code change needed.
 
 
-- **Push** the existing initial commit (`5b1e94a` on `main`) to GitHub.
-  Blocked on stale macOS keychain `x-access-token`. See the commit message
-  in `git log` and the conversation history for fix options (`gh auth login`,
-  rotate keychain entry, or switch to SSH URL).
 - **Designer task:** add dark-mode preview frames for tooltip, dropdown,
   menuItem, slider, selectItem, sidebar — useful for spot-checking visually,
   though the variable system now resolves dark values regardless.
