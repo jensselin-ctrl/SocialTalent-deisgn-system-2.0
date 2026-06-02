@@ -5,7 +5,8 @@ A React + TypeScript design system built from the Figma file
 the **single source of truth** for every token and component — when in doubt,
 re-pull from Figma rather than guess.
 
-Remote: <https://github.com/jensselin-ctrl/SocialTalent_Design_System_2.0>.
+Remote: <https://github.com/jensselin-ctrl/socialtalent_design_system_2.0>
+(renamed lowercase 2026-06-02; the old uppercase URL still redirects).
 Pushed via a fine-grained PAT stored in `../Git token.rtf` (parent of the
 repo dir, gitignored by being outside the tree). If `git push` ever 403s
 again, that's the credential to fall back to.
