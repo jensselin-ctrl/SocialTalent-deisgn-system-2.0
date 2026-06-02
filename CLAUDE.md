@@ -161,6 +161,9 @@ npm run format            # prettier --write
 | `LoginPageFooter` | ✓ | `Components/LoginPageFooter/Playground` | `400:792` |
 | `LoginBlock` | ✓ | `Components/LoginBlock/Default` | `406:1759` |
 | `LoginWelcomeImage` | ✓ | `Components/LoginWelcomeImage/Playground` | `406:1769` |
+| `RequirementItem` | ✓ | `Components/RequirementItem/BothStates`, `Components/RequirementItem/PasswordChecklist` | `438:737` |
+| `ForgotPasswordBlock` | ✓ | `Components/ForgotPasswordBlock/Default` | `434:484` |
+| `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
 
 ### Behaviour beyond Figma
 
@@ -168,12 +171,28 @@ A couple of components carry runtime/responsive behaviour that the Figma file
 doesn't specify — drove from real-app use in `Prototype 1`. Document here so
 the next pull from Figma doesn't blow them away.
 
-- **`LoginBlock` — email-format validation on submit.** When the Login button
-  is clicked with a non-empty email + password, the email is checked against
-  `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`. Invalid → the `Input` flips to its existing
-  `error` + `hint` state ("Please enter a valid email address") and `onSubmit`
-  does NOT fire. Typing in the field clears the error. Valid → `onSubmit` fires
-  with the values. No new styling — reuses `Input`'s `error`/`hint` props.
+- **`LoginBlock` — email-format validation on blur + submit.** Runs three
+  checks in order: (1) no `@` → "Email is missing an '@'"; (2) no `.` after
+  the `@` → "Email is missing a domain extension (e.g. .com)"; (3) otherwise
+  fails the full `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` regex → "Please enter a valid
+  email address". Fires on blur (only if the field is non-empty) and again on
+  submit. The matching hint is shown via `Input`'s `error` + `hint` props; on
+  submit, `onSubmit` does NOT fire when invalid. Typing in the field clears
+  the hint. No new styling.
+- **`ForgotPasswordBlock` — email-format validation on blur + submit.** Same
+  three-tier checks + error/hint behaviour as `LoginBlock`. The hint surfaces
+  on blur (if non-empty) and again on submit; `onSubmit` does not fire when
+  invalid. Typing clears the error.
+- **`CreatePasswordBlock` — live internal rule checking.** Runs five
+  regex/length checks against the new-password field on every keystroke
+  (length ≥ 8, lowercase, uppercase, digit, non-alphanumeric). Each
+  `RequirementItem` flips green/check the moment its rule is satisfied.
+  The submit button only leaves the disabled "sleep" state when every rule
+  passes AND the confirm field equals the new-password field. The rules grid
+  is hidden until the user starts typing in the new-password field — matches
+  Figma's "start" frame — and appears the moment the field becomes non-empty
+  (the "entered" frame). The confirm field flips to error state with hint
+  "Passwords do not match" the moment the two fields diverge.
 - **`LoginWelcomeImage` — responsive headline at `<900px`.** The headline
   drops from `display/lg` (60/68) to `display/sm` (36/40) and switches from
   the fixed `width: 635px; left: 60px; bottom: 60px` to fluid

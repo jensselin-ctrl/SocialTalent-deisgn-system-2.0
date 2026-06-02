@@ -18,6 +18,11 @@ export interface LoginBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
    *  if you omit a handler the button no-ops on click. */
   onGoogleLogin?: () => void;
   onMicrosoftLogin?: () => void;
+  /** Click handler for the "Forgot your password?" link. When provided, the
+   *  default link navigation is suppressed and this fires instead — use it to
+   *  swap to a password-reset view inside the same page. Falls back to
+   *  `forgotPasswordHref` when omitted. */
+  onForgotPassword?: () => void;
   /** Link targets. */
   forgotPasswordHref?: string;
   eulaHref?: string;
@@ -37,6 +42,7 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
     onSubmit,
     onGoogleLogin,
     onMicrosoftLogin,
+    onForgotPassword,
     forgotPasswordHref = "#",
     eulaHref = "#",
     className,
@@ -46,19 +52,27 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
 ) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [emailError, setEmailError] = useState(false);
+  const [emailErrorMsg, setEmailErrorMsg] = useState<string | null>(null);
   const canSubmit = email.length > 0 && password.length > 0;
+  const emailError = emailErrorMsg !== null;
 
-  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  const validateEmail = (value: string): string | null => {
+    if (!value.includes("@")) return "Email is missing an '@'";
+    const domain = value.split("@")[1] ?? "";
+    if (!domain.includes(".")) return "Email is missing a domain extension (e.g. .com)";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Please enter a valid email address";
+    return null;
+  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canSubmit) return;
-    if (!isValidEmail(email)) {
-      setEmailError(true);
+    const msg = validateEmail(email);
+    if (msg) {
+      setEmailErrorMsg(msg);
       return;
     }
-    setEmailError(false);
+    setEmailErrorMsg(null);
     onSubmit?.(email, password);
   };
 
@@ -75,10 +89,13 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
-            if (emailError) setEmailError(false);
+            if (emailErrorMsg) setEmailErrorMsg(null);
+          }}
+          onBlur={() => {
+            if (email.length > 0) setEmailErrorMsg(validateEmail(email));
           }}
           error={emailError}
-          hint={emailError ? "Please enter a valid email address" : undefined}
+          hint={emailErrorMsg ?? undefined}
         />
         <Input
           label="Enter your password"
@@ -99,7 +116,16 @@ export const LoginBlock = forwardRef<HTMLDivElement, LoginBlockProps>(function L
         </Button>
       </form>
 
-      <a className={clsx(styles.forgot, styles.link)} href={forgotPasswordHref}>
+      <a
+        className={clsx(styles.forgot, styles.link)}
+        href={forgotPasswordHref}
+        onClick={(e) => {
+          if (onForgotPassword) {
+            e.preventDefault();
+            onForgotPassword();
+          }
+        }}
+      >
         Forgot your password?
       </a>
 

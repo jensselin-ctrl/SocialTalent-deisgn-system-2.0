@@ -11,9 +11,9 @@
   margin: 0;
   width: 100%;
   text-align: center;
-  font-size: var(--font-size-4xl); /* 36 — display/sm */
-  line-height: var(--font-line-height-4xl); /* 40 */
-  font-weight: var(--font-weight-demibold); /* 600 */
+  font-size: var(--font-h4-size); /* 20 — heading/h4 */
+  line-height: var(--font-h4-lh); /* 28 */
+  font-weight: var(--font-h4-weight); /* 600 DemiBold */
   color: var(--color-text-primary);
 }
 

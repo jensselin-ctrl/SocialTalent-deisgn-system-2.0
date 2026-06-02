@@ -49,6 +49,15 @@ export type { LoginBlockProps } from "./components/LoginBlock";
 export { LoginWelcomeImage } from "./components/LoginWelcomeImage";
 export type { LoginWelcomeImageProps } from "./components/LoginWelcomeImage";
 
+export { RequirementItem } from "./components/RequirementItem";
+export type { RequirementItemProps } from "./components/RequirementItem";
+
+export { ForgotPasswordBlock } from "./components/ForgotPasswordBlock";
+export type { ForgotPasswordBlockProps } from "./components/ForgotPasswordBlock";
+
+export { CreatePasswordBlock } from "./components/CreatePasswordBlock";
+export type { CreatePasswordBlockProps } from "./components/CreatePasswordBlock";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

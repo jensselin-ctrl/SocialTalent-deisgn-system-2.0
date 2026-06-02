@@ -1,0 +1,23 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3); /* 8px — Figma space/3 */
+  font-family: var(--font-sans);
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh);  /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 Regular */
+  color: var(--color-text-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.met .icon {
+  color: var(--color-icon-success);
+}
+
+.unmet .icon {
+  color: var(--color-icon-danger);
+}

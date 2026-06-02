@@ -23,7 +23,7 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 export const LoginWelcomeImage = forwardRef<HTMLDivElement, LoginWelcomeImageProps>(
   function LoginWelcomeImage(
     {
-      headline = "Finding the right candidate has  never been easier",
+      headline = "Finding the right candidate has never been easier",
       imageSrc = findTalent,
       imageAlt = "",
       className,

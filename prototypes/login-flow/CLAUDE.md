@@ -19,13 +19,14 @@ every visual component — this app is just composition + routing.
 
 ```
 src/
-  main.tsx              StrictMode root, mounts <App />
-  App.tsx               View switch — "login" → LoginPage, "loading" → LoadingPage
-  LoginPage.tsx         Two-column layout: LoginBlock + LoginPageFooter | LoginWelcomeImage
-  LoginPage.module.css  Page grid, fluid column-gap, <900px stack breakpoint
-  LoadingPage.tsx       Centered LogoLoop placeholder for "post-login"
+  main.tsx                  StrictMode root, mounts <App />
+  App.tsx                   View switch — "login" / "create-password" / "loading"
+  LoginPage.tsx             Two-column layout + block-swap state machine (login ↔ forgot)
+  LoginPage.module.css      Page grid, fluid column-gap, <900px stack breakpoint
+  CreatePasswordPage.tsx    Reuses LoginPage's layout/CSS; renders CreatePasswordBlock
+  LoadingPage.tsx           Centered LogoLoop placeholder for "post-login"
   LoadingPage.module.css
-  index.css             Resets + base font/colour from design-system tokens
+  index.css                 Resets + base font/colour from design-system tokens
 ```
 
 ## Behaviour (where the prototype goes beyond raw component composition)
@@ -36,6 +37,24 @@ src/
   `"4xl"`, autoplay + loop). Invalid email keeps the user on the login page —
   the validation logic itself lives inside the design-system `LoginBlock`
   component (see its CLAUDE.md note).
+- **Login ↔ Forgot-password in-page swap.** `LoginPage` owns a `block` state
+  (`"login" | "forgot"`) plus a `leaving` flag. Clicking "Forgot your password?"
+  in `LoginBlock` (wired via the DS's `onForgotPassword` callback) flips
+  `leaving=true` for `LEAVE_MS` (400ms), then swaps `block` to `"forgot"` and
+  clears `leaving`. Clicking "Go back" inside `ForgotPasswordBlock` reverses
+  the swap. The `blockSlot` div uses `key={block}` so the new block is a
+  fresh React mount — its waterfall cascade replays from scratch on every
+  swap. `prefers-reduced-motion: reduce` skips the fade and snaps the swap.
+- **Forgot → Create-password full-page transition.** Submitting a valid email
+  in `ForgotPasswordBlock` calls `onPasswordResetRequested`, lifted from
+  `App.tsx` so it can drive the top-level view state. `App` then invokes the
+  same `document.startViewTransition` wrapper as login → loading, swapping
+  the view to `"create-password"`. The whole page sequentially fades out and
+  the `CreatePasswordPage` fades in (per `::view-transition-old/new(root)`
+  rules in `index.css`). Once mounted, `CreatePasswordBlock`'s h1 + form
+  children cascade via the shared `.blockSlot > * > …` rules. Submitting a
+  valid new password fires `onSuccess` → loading view (same handler the
+  Login form uses).
 - **Responsive column-gap.** The space between the login block and the
   welcome image is `max(136px, calc(100vw * 136 / 1440))`: locked to 136px at
   ≤1440px viewports, then scales linearly with viewport width above that
@@ -46,15 +65,21 @@ src/
 
 ## Animations
 
-- **Login mount — waterfall cascade inside the LoginBlock.** Each leaf
-  element falls from `translateY(-60px)` to `0` over 420ms with
+- **Login mount — waterfall cascade.** Each leaf inside the current block
+  falls from `translateY(-60px)` to `0` over 420ms with
   `cubic-bezier(0.22, 1, 0.36, 1)` (smooth ease-out, no overshoot). Stagger
-  is 60ms between leaves, in DOM order:
-  title → email → password → submit → forgot → eula → google → microsoft.
-  Total cascade lands at ~840ms. The selectors live in
-  `LoginPage.module.css` and target `.blockSlot > * > …` paths — if the
-  design system reorders `LoginBlock`'s internal markup, those delays need
-  re-pairing.
+  is 60ms between leaves. The selectors target two DOM shapes:
+  - **LoginBlock**: title → email → password → submit → forgot → eula →
+    google → microsoft (8 elements, total ~840ms).
+  - **ForgotPasswordBlock**: title → email → request-button → go-back
+    (4 elements, total ~360ms). The `.blockSlot > * > button` rule (delay
+    180ms) targets ForgotPasswordBlock's top-level "Go back".
+  Same cascade plays on initial page mount AND on every block swap because
+  `LoginPage` keys the slot by `block`.
+- **Block swap fade-out.** `.blockSlot.leaving` runs a 400ms `fadeOut`
+  keyframe before the slot remounts with the new block. Matches the
+  cascade-in duration roughly so the swap reads as "one leaves, the other
+  drops in."
 - **Login mount — slower fades around the cascade.** `.footerSlot` fades in
   over 1300ms with a 200ms delay; `.rightColumn` (welcome image) fades over
   1400ms with no delay. Both finish slightly after the last leaf settles, so
