@@ -47,11 +47,11 @@ src/
 ## Animations
 
 - **Login mount — waterfall cascade inside the LoginBlock.** Each leaf
-  element falls from `translateY(-60px)` to `0` over 600ms with
+  element falls from `translateY(-60px)` to `0` over 420ms with
   `cubic-bezier(0.22, 1, 0.36, 1)` (smooth ease-out, no overshoot). Stagger
-  is 85ms between leaves, in DOM order:
+  is 60ms between leaves, in DOM order:
   title → email → password → submit → forgot → eula → google → microsoft.
-  Total cascade lands at ~1195ms. The selectors live in
+  Total cascade lands at ~840ms. The selectors live in
   `LoginPage.module.css` and target `.blockSlot > * > …` paths — if the
   design system reorders `LoginBlock`'s internal markup, those delays need
   re-pairing.

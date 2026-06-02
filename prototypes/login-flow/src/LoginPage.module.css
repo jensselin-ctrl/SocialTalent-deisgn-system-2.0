@@ -37,7 +37,7 @@
 
 /* Waterfall cascade: each leaf inside the LoginBlock drops in turn.
    Order follows the DOM: title, email, password, submit, forgot, eula,
-   google, microsoft. ~85ms between each. Depends on LoginBlock's internal
+   google, microsoft. ~60ms between each. Depends on LoginBlock's internal
    structure; if the DS reorders or restructures it, update these
    selectors to match. */
 .blockSlot > * > h1,
@@ -45,17 +45,17 @@
 .blockSlot > * > a,
 .blockSlot > * > p,
 .blockSlot > * > div > * {
-  animation: waterfallDrop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: waterfallDrop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .blockSlot > * > h1                    { animation-delay:   0ms; }
-.blockSlot > * > form > *:nth-child(1) { animation-delay:  85ms; }
-.blockSlot > * > form > *:nth-child(2) { animation-delay: 170ms; }
-.blockSlot > * > form > *:nth-child(3) { animation-delay: 255ms; }
-.blockSlot > * > a                     { animation-delay: 340ms; }
-.blockSlot > * > p                     { animation-delay: 425ms; }
-.blockSlot > * > div > *:nth-child(1)  { animation-delay: 510ms; }
-.blockSlot > * > div > *:nth-child(2)  { animation-delay: 595ms; }
+.blockSlot > * > form > *:nth-child(1) { animation-delay:  60ms; }
+.blockSlot > * > form > *:nth-child(2) { animation-delay: 120ms; }
+.blockSlot > * > form > *:nth-child(3) { animation-delay: 180ms; }
+.blockSlot > * > a                     { animation-delay: 240ms; }
+.blockSlot > * > p                     { animation-delay: 300ms; }
+.blockSlot > * > div > *:nth-child(1)  { animation-delay: 360ms; }
+.blockSlot > * > div > *:nth-child(2)  { animation-delay: 420ms; }
 
 @keyframes waterfallDrop {
   from {

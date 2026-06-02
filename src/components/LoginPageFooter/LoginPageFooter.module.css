@@ -16,8 +16,6 @@
 
 .copyright {
   margin: 0;
-  width: 100%;
-  text-align: right;
   font-size: var(--font-label-xs-size); /* 10 */
   line-height: var(--font-label-xs-lh); /* 10 — 100% per Figma label/xs */
   font-weight: var(--font-label-xs-weight); /* 500 Medium */
