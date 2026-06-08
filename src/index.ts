@@ -58,6 +58,9 @@ export type { ForgotPasswordBlockProps } from "./components/ForgotPasswordBlock"
 export { CreatePasswordBlock } from "./components/CreatePasswordBlock";
 export type { CreatePasswordBlockProps } from "./components/CreatePasswordBlock";
 
+export { ThinkingAgent } from "./components/ThinkingAgent";
+export type { ThinkingAgentProps } from "./components/ThinkingAgent";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

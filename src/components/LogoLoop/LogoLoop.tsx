@@ -41,6 +41,8 @@ export interface LogoLoopProps {
   style?: CSSProperties;
   /** Accessible label. If omitted, the animation is marked `aria-hidden`. */
   "aria-label"?: string;
+  /** Fires every time the Lottie animation completes a loop (Lottie's `loopComplete` event). */
+  onLoopComplete?: () => void;
 }
 
 /** Imperative handle for callers that need play/pause control. */
@@ -60,7 +62,7 @@ const resolveSize = (size: LogoLoopProps["size"]): number | string => {
 };
 
 export const LogoLoop = forwardRef<LogoLoopHandle, LogoLoopProps>(function LogoLoop(
-  { size = "4xl", loop = true, autoplay = true, speed = 1, className, style, ...rest },
+  { size = "4xl", loop = true, autoplay = true, speed = 1, className, style, onLoopComplete, ...rest },
   ref,
 ) {
   const resolvedSize = resolveSize(size);
@@ -96,6 +98,7 @@ export const LogoLoop = forwardRef<LogoLoopHandle, LogoLoopProps>(function LogoL
         animationData={animationData}
         loop={loop}
         autoplay={autoplay}
+        onLoopComplete={onLoopComplete}
         style={{ width: "100%", height: "100%" }}
         rendererSettings={{ preserveAspectRatio: "xMidYMid meet" }}
       />

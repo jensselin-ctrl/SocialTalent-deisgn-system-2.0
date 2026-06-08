@@ -64,7 +64,7 @@ again, that's the credential to fall back to.
 references variables defined in `src/tokens/tokens.css`. The token layer has
 three tiers:
 
-- **Primitive** — palette hexes (`--color-primary-emerald`, `--color-green-leaf`, …).
+- **Primitive** — palette hexes (`--color-brand-emerald`, `--color-green-leaf`, …).
   These are the ONLY tokens that store literal hex values.
 - **Semantic foundation** — purpose-driven (`--bg-default`, `--text-primary`,
   `--border-focus`, `--surface-action`, …) that **alias a primitive via `var()`**.
@@ -77,8 +77,8 @@ Example of the alias structure:
 
 ```css
 :root {
-  --color-primary-emerald: #147D5C;  /* primitive */
-  --button-primary-bg: var(--color-primary-emerald);  /* light alias */
+  --color-brand-emerald: #147D5C;  /* primitive */
+  --button-primary-bg: var(--color-brand-emerald);  /* light alias */
 }
 [data-theme="dark"] {
   --button-primary-bg: var(--color-green-lime);  /* dark re-points to a different primitive */
@@ -164,6 +164,7 @@ npm run format            # prettier --write
 | `RequirementItem` | ✓ | `Components/RequirementItem/BothStates`, `Components/RequirementItem/PasswordChecklist` | `438:737` |
 | `ForgotPasswordBlock` | ✓ | `Components/ForgotPasswordBlock/Default` | `434:484` |
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
+| `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` |
 
 ### Behaviour beyond Figma
 
@@ -199,6 +200,38 @@ the next pull from Figma doesn't blow them away.
   `left: 24px; right: 24px; bottom: 24px; width: auto` so the text always
   fits inside the card no matter how narrow the viewport. The 900px breakpoint
   matches the consuming app's stack-layout breakpoint.
+- **`ThinkingAgent` — animation + cycling behaviour the Figma frame doesn't
+  specify.** The Figma symbol (`335:1021`) is just the static logo + "Thinking..."
+  label; everything dynamic was added for the chat-surface use case:
+  - **Gradient shimmer** on the label, `--color-text-primary` → `--color-brand-emerald`
+    (light) / `--color-green-lime` (dark), via `background-clip: text` +
+    animated `background-position`. The animation duration is set inline per
+    render as `--thinking-agent-shimmer-duration: chars × typewriterSpeedMs`
+    so one sweep ≈ one full type-out and the band tracks the typewriter.
+    Sweep is left→right (`background-position: 100% → 0%`) matching the
+    reveal direction.
+  - **Typewriter** reveal of the label, char-by-char at `typewriterSpeedMs`
+    (default 28 ms). On by default when `tasks` is provided, off for a static
+    `label`.
+  - **`tasks: string[]` cycle.** State machine `writing → holding → idle →
+    writing(next)`. During `idle` the label fades opacity 1→0 over 220 ms
+    (CSS transition; `chars` is held at full length so the OLD task is what's
+    fading, not an empty span), then waits `taskGapMs` (default **2500 ms**)
+    before resetting `chars=0`, advancing `taskIndex`, and fading the next
+    task back in as it types. Hold time per task = `taskHoldMs` (default
+    1600 ms).
+  - **Logo behaviour during the idle gap.** Logo stays at full opacity
+    (never dimmed). On entering idle we set `pendingStopRef = true` and let
+    Lottie continue playing; on the next `onLoopComplete` event from Lottie
+    (forwarded via `LogoLoop`'s new `onLoopComplete` prop), the handler calls
+    `goToAndStop(0, true)` to park the icon at frame 0 for the rest of the
+    gap. Default `taskGapMs` of 2500 ms is deliberately ≥ one full Lottie
+    loop (2 s) so the icon reliably reaches frame 0 inside the gap.
+  - **Accessibility.** The animated/typing label is `aria-hidden`; a separate
+    visually-hidden `aria-live="polite"` element carries the full current
+    task so screen readers announce per-task (not per-keystroke).
+    `@media (prefers-reduced-motion: reduce)` strips the shimmer + opacity
+    transitions and renders flat text.
 
 ## Method — how to add a new component
 
