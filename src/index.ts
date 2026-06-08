@@ -64,6 +64,9 @@ export type { ThinkingAgentProps } from "./components/ThinkingAgent";
 export { UserMessage } from "./components/UserMessage";
 export type { UserMessageProps, UserMessageSize } from "./components/UserMessage";
 
+export { ChatInput } from "./components/ChatInput";
+export type { ChatInputProps, ChatInputHandle } from "./components/ChatInput";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

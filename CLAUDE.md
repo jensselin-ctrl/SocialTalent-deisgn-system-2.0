@@ -166,6 +166,7 @@ npm run format            # prettier --write
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
 | `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` |
 | `UserMessage` | ✓ | `Components/UserMessage/Default`, `…/Small`, `…/ShortMessage`, `…/BothSizes`, `…/InChatThread` | `337:1030` |
+| `ChatInput` | ✓ | `Components/ChatInput/Default`, `…/WithText`, `…/Recording`, `…/WithDisclaimer`, `…/Playground` | `330:1503` + `328:1002` (CTA states) + `330:2097` (disclaimer wrapper) |
 
 ### Behaviour beyond Figma
 
@@ -201,6 +202,28 @@ the next pull from Figma doesn't blow them away.
   `left: 24px; right: 24px; bottom: 24px; width: auto` so the text always
   fits inside the card no matter how narrow the viewport. The 900px breakpoint
   matches the consuming app's stack-layout breakpoint.
+- **`ChatInput` — keyboard, auto-resize, and state-driven right CTA.** The
+  Figma frame shows a flat textarea + Add/Record/Send/Stop buttons, but doesn't
+  encode the runtime behaviour. Implementation choices:
+  - **Auto-grow textarea.** A `useLayoutEffect` resets `height: auto` then sets
+    `height = scrollHeight` on every value change, so the box grows with the
+    content (verified 1 line → 4 lines → 1 line). Empty box keeps a `min-height
+    = body/sm line-height` so the input row never collapses below the placeholder.
+  - **State-driven right control.** Single component handles three right-hand
+    presentations: `Record` (ghost, mic icon) when empty + not recording;
+    `Send` (primary, arrow-up) once `value.trim()` is non-empty; or
+    `TalkingIndicator` + `Stop` (secondary outlined) when `recording={true}`.
+    Add (ghost +) is always on the left.
+  - **Enter to submit.** `Enter` without Shift calls `onSend(value)`; `Shift+Enter`
+    inserts a newline. Composition events (`isComposing`) are respected so IMEs
+    aren't broken. In uncontrolled mode the textarea auto-clears after send.
+  - **Tooltips.** Each button is wrapped in `TooltipTrigger` (size `sm`,
+    placement `top`) with the Figma copy — `"Add files"`, `"Click to record ⌘D"`,
+    `"Send"`, `"Click to stop recording ⌘K"`. Each can be overridden or hidden
+    via the `tooltips` prop.
+  - **Disclaimer slot.** Optional `disclaimer` + `disclaimerHref` props render
+    a centred `body/xs` line below the box (`<a>` when href is set, plain
+    `<p>` otherwise). Matches the Cara wrapper variant.
 - **`ThinkingAgent` — animation + cycling behaviour the Figma frame doesn't
   specify.** The Figma symbol (`335:1021`) is just the static logo + "Thinking..."
   label; everything dynamic was added for the chat-surface use case:
