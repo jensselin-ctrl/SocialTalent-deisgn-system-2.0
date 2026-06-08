@@ -1,0 +1,21 @@
+.root {
+  align-self: flex-end;
+  max-width: 420px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-brand-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-label-default-size);
+  line-height: var(--font-label-default-lh);
+  font-weight: var(--font-label-default-weight);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.small {
+  max-width: 268px;
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+}

@@ -165,6 +165,7 @@ npm run format            # prettier --write
 | `ForgotPasswordBlock` | ✓ | `Components/ForgotPasswordBlock/Default` | `434:484` |
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
 | `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` |
+| `UserMessage` | ✓ | `Components/UserMessage/Default`, `…/Small`, `…/ShortMessage`, `…/BothSizes`, `…/InChatThread` | `337:1030` |
 
 ### Behaviour beyond Figma
 
