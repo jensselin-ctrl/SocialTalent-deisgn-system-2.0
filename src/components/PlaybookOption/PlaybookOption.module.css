@@ -1,0 +1,141 @@
+.root {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: background-color 120ms ease;
+}
+
+/* ---------- Featured ---------- */
+.featured {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7); /* 24px */
+  padding: var(--space-7); /* 24px */
+  border-radius: var(--radius-xl); /* 12px */
+  background-color: var(--card-bg);
+  color: var(--card-text);
+}
+
+.featured:hover {
+  background-color: var(--card-bg-hover);
+}
+
+.featured .badge {
+  background-color: var(--card-icon-bg);
+  color: var(--card-icon-fg);
+}
+
+.featured:hover .badge {
+  background-color: var(--card-icon-bg-hover);
+}
+
+/* ---------- Small ---------- */
+.small {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-7); /* 24px */
+  padding: var(--space-4) var(--space-7); /* 12px 24px */
+  border-radius: var(--radius-lg); /* 8px */
+  background-color: var(--card-small-bg);
+  color: var(--card-small-text);
+}
+
+.small:hover {
+  background-color: var(--card-small-bg-hover);
+}
+
+.small .badge {
+  background-color: var(--card-small-icon-bg);
+  color: var(--card-small-icon-fg);
+}
+
+.small:hover .badge {
+  background-color: var(--card-small-icon-bg-hover);
+}
+
+/* ---------- Pieces ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--space-4); /* 12px → 44px circle around the 20px glyph */
+  border-radius: var(--radius-full);
+  transition: background-color 120ms ease;
+}
+
+.glyph {
+  display: block;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--card-text);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.featured:hover .arrow,
+.featured:focus-visible .arrow {
+  opacity: 1;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.featured .text {
+  width: 100%;
+  gap: var(--space-2); /* 4px */
+}
+
+.small .text {
+  flex: 1 0 0;
+  gap: var(--space-1); /* 2px */
+}
+
+.title,
+.desc {
+  margin: 0;
+  width: 100%;
+  word-break: break-word;
+}
+
+.featured .title {
+  font-size: var(--font-h6-size); /* 16 */
+  line-height: var(--font-h6-lh); /* 22 */
+  font-weight: var(--font-h6-weight); /* 600 */
+}
+
+.featured .desc {
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
+}
+
+/* accent/sm — DemiBold 14/18 (no dedicated token; composed from primitives) */
+.small .title {
+  font-size: var(--font-size-sm); /* 14 */
+  line-height: 18px;
+  font-weight: var(--font-weight-demibold); /* 600 */
+}
+
+.small .desc {
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+}

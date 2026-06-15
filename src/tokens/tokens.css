@@ -257,6 +257,26 @@
   --color-slider-thumb:        var(--color-green-forest);
   --color-slider-track-square: var(--color-green-lime);
 
+  /* ---------- Component: Toggle ---------- */
+  --color-toggle-track-on:  var(--color-brand-emerald);
+  --color-toggle-track-off: var(--color-neutral-50);
+  --color-toggle-knob:      var(--color-brand-white);
+
+  /* ---------- Component: Card / Playbook option ---------- */
+  --color-card-icon-fg:             var(--color-brand-white);
+  --color-card-icon-bg:             var(--color-green-leaf);
+  --color-card-icon-bg-hover:       var(--color-brand-emerald);
+  --color-card-text:                var(--color-brand-ocean);
+  --color-card-bg:                  var(--color-neutral-2-5);
+  --color-card-bg-hover:            var(--color-green-frost);
+
+  --color-card-small-icon-fg:       var(--color-brand-black);
+  --color-card-small-icon-bg:       var(--color-green-frost);
+  --color-card-small-icon-bg-hover: var(--color-green-pastel);
+  --color-card-small-text:          var(--color-brand-black);
+  --color-card-small-bg:            var(--color-brand-white);
+  --color-card-small-bg-hover:      var(--color-green-snow);
+
   /* ---------- Component: Input ---------- */
   --color-input-placeholder: var(--color-neutral-75);
 
@@ -339,6 +359,19 @@
   --button-stop-text:          var(--color-button-stop-text);
   --button-disabled-bg:        var(--color-button-sleep-bg);
   --button-disabled-text:      var(--color-button-sleep-text);
+
+  --card-icon-fg:             var(--color-card-icon-fg);
+  --card-icon-bg:             var(--color-card-icon-bg);
+  --card-icon-bg-hover:       var(--color-card-icon-bg-hover);
+  --card-text:                var(--color-card-text);
+  --card-bg:                  var(--color-card-bg);
+  --card-bg-hover:            var(--color-card-bg-hover);
+  --card-small-icon-fg:       var(--color-card-small-icon-fg);
+  --card-small-icon-bg:       var(--color-card-small-icon-bg);
+  --card-small-icon-bg-hover: var(--color-card-small-icon-bg-hover);
+  --card-small-text:          var(--color-card-small-text);
+  --card-small-bg:            var(--color-card-small-bg);
+  --card-small-bg-hover:      var(--color-card-small-bg-hover);
 
   --tooltip-bg:    var(--color-tooltip-bg);
   --tooltip-text:  var(--color-tooltip-text);

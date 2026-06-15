@@ -1,0 +1,27 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--space-1); /* 2px → 8px icon + 2px×2 = 12×12 */
+  border: none;
+  border-radius: var(--radius-sm); /* 2px (Figma authors this as space/1) */
+  background-color: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.root:hover:not(:disabled),
+.root:focus-visible {
+  background-color: var(--button-ghost-bg-hover);
+}
+
+.root:disabled {
+  cursor: default;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}

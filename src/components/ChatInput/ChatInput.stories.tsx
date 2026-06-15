@@ -52,6 +52,40 @@ export const Recording: Story = {
   args: { defaultValue: "Let's build a hiring plan", recording: true },
 };
 
+/** With an attached file chip above the textarea (Figma Variant5, node `503:1414`). */
+export const WithAttachment: Story = {
+  args: {
+    defaultValue: "Let's build a hiring plan",
+    attachments: [
+      { id: 1, fileName: "Company guidelines.docx", fileType: "Document", state: "loading", progress: 25 },
+    ],
+  },
+};
+
+/** Interactive — attach files persist above the input; click each X to remove. */
+export const Attachments: Story = {
+  decorators: [],
+  render: () => {
+    function Demo() {
+      const [files, setFiles] = useState([
+        { id: 1, fileName: "Company guidelines.docx", fileType: "Document", state: "ready" as const },
+        { id: 2, fileName: "Q3 budget.xlsx", fileType: "Spreadsheet", state: "loading" as const, progress: 60 },
+      ]);
+      return (
+        <div style={{ maxWidth: 644, padding: 16 }}>
+          <ChatInput
+            defaultValue="Let's build a hiring plan"
+            attachments={files}
+            onRemoveAttachment={(id) => setFiles((prev) => prev.filter((f) => f.id !== id))}
+            onSend={() => {}}
+          />
+        </div>
+      );
+    }
+    return <Demo />;
+  },
+};
+
 /** With disclaimer link below the box (matches the Cara variant `330:2097`). */
 export const WithDisclaimer: Story = {
   args: {

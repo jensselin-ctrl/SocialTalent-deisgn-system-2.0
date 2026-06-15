@@ -12,6 +12,8 @@ import {
 import { Button } from "../Button/Button";
 import { TalkingIndicator } from "../TalkingIndicator/TalkingIndicator";
 import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
+import { FileUploadCard } from "../FileUploadCard/FileUploadCard";
+import type { UploadStatusState } from "../UploadStatus";
 import styles from "./ChatInput.module.css";
 
 export interface ChatInputHandle {
@@ -19,6 +21,20 @@ export interface ChatInputHandle {
   focus(): void;
   /** Clear the textarea (only useful for uncontrolled usage). */
   clear(): void;
+}
+
+/** A file attached to the chat input, rendered as a `FileUploadCard` chip above the textarea. */
+export interface ChatAttachment {
+  /** Stable identifier, passed back to `onRemoveAttachment`. */
+  id: string | number;
+  /** File name shown on the chip. */
+  fileName: string;
+  /** Secondary line, e.g. "Document". */
+  fileType?: string;
+  /** Upload state of this file. Defaults to `"ready"`. */
+  state?: UploadStatusState;
+  /** Upload progress 0–100, used while `state="loading"`. */
+  progress?: number;
 }
 
 export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
@@ -57,6 +73,10 @@ export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   };
   /** Hide all action buttons — useful for a read-only/embed presentation. */
   hideActions?: boolean;
+  /** Files attached to the message, rendered as `FileUploadCard` chips above the textarea. */
+  attachments?: ChatAttachment[];
+  /** Called with the attachment `id` when its remove (X) button is clicked. */
+  onRemoveAttachment?: (id: ChatAttachment["id"]) => void;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -92,6 +112,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     disclaimerHref,
     tooltips,
     hideActions = false,
+    attachments,
+    onRemoveAttachment,
     className,
     ...rest
   },
@@ -244,6 +266,20 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     <div className={clsx(styles.wrap, className)} {...rest}>
       <div className={styles.box}>
         <div className={styles.inner}>
+          {attachments && attachments.length > 0 && (
+            <div className={styles.attachments}>
+              {attachments.map((a) => (
+                <FileUploadCard
+                  key={a.id}
+                  fileName={a.fileName}
+                  fileType={a.fileType}
+                  state={a.state}
+                  progress={a.progress}
+                  onRemove={() => onRemoveAttachment?.(a.id)}
+                />
+              ))}
+            </div>
+          )}
           <textarea
             ref={textareaRef}
             className={styles.input}

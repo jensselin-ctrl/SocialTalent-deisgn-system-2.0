@@ -1,0 +1,48 @@
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-4); /* 12px */
+  box-sizing: border-box;
+  padding: var(--space-3); /* 8px */
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg); /* 8px (Figma authors as space/3) */
+  background-color: var(--color-bg-default);
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 8px */
+}
+
+.status {
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 141px;
+  color: var(--color-text-primary);
+}
+
+.name,
+.type {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+  word-break: break-word;
+}
+
+.name {
+  font-size: var(--font-label-sm-size); /* 12 */
+  line-height: var(--font-label-sm-lh); /* 16 */
+  font-weight: var(--font-label-sm-weight); /* 500 */
+}
+
+.type {
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+}

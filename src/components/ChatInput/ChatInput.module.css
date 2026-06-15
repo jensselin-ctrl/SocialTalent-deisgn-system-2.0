@@ -25,6 +25,12 @@
   gap: var(--space-6);
 }
 
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3); /* 8px between multiple chips (Figma shows one; one item = exact match) */
+}
+
 .input {
   display: block;
   width: 100%;

@@ -1,0 +1,24 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border-radius: 20px; /* Figma authors this as a literal 20px squircle, not a scale token */
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+
+.root:hover {
+  background-color: var(--button-primary-bg-hover);
+}

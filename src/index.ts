@@ -31,6 +31,9 @@ export type { SelectItemProps, SelectItemType } from "./components/SelectItem";
 export { SelectRow } from "./components/SelectRow";
 export type { SelectRowProps } from "./components/SelectRow";
 
+export { Toggle } from "./components/Toggle";
+export type { ToggleProps } from "./components/Toggle";
+
 export { Input } from "./components/Input";
 export type { InputProps, InputType } from "./components/Input";
 
@@ -65,7 +68,28 @@ export { UserMessage } from "./components/UserMessage";
 export type { UserMessageProps, UserMessageSize } from "./components/UserMessage";
 
 export { ChatInput } from "./components/ChatInput";
-export type { ChatInputProps, ChatInputHandle } from "./components/ChatInput";
+export type { ChatInputProps, ChatInputHandle, ChatAttachment } from "./components/ChatInput";
+
+export { Initials } from "./components/Initials";
+export type { InitialsProps } from "./components/Initials";
+
+export { UploadStatus } from "./components/UploadStatus";
+export type { UploadStatusProps, UploadStatusState } from "./components/UploadStatus";
+
+export { RemoveButton } from "./components/RemoveButton";
+export type { RemoveButtonProps } from "./components/RemoveButton";
+
+export { FileUploadCard } from "./components/FileUploadCard";
+export type { FileUploadCardProps } from "./components/FileUploadCard";
+
+export { Sidebar, SidebarItem } from "./components/Sidebar";
+export type { SidebarProps, SidebarItemProps } from "./components/Sidebar";
+
+export { ToggleOptionChat } from "./components/ToggleOptionChat";
+export type { ToggleOptionChatProps } from "./components/ToggleOptionChat";
+
+export { PlaybookOption } from "./components/PlaybookOption";
+export type { PlaybookOptionProps, PlaybookOptionVariant } from "./components/PlaybookOption";
 
 export { tokens, cssVar } from "./tokens/tokens";
 export type {

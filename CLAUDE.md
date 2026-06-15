@@ -155,6 +155,7 @@ npm run format            # prettier --write
 | `CountBadge` | ✓ | `Components/CountBadge/Scale` | `182:273` (Numpers of component) |
 | `SelectItem` | ✓ | `Components/SelectItem/Matrix` | `252:159` |
 | `SelectRow` | ✓ | `Components/SelectRow/States`, `Components/SelectRow/RadioGroup` | `254:220` |
+| `Toggle` | ✓ | `Components/Toggle/States`, `…/NoLabel`, `…/Controlled`, `…/SettingsGroup`, `…/Playground` | `470:526` (Off `470:525` + On `470:524`) |
 | `Input` | ✓ | `Components/Input/States`, `Components/Input/Password`, `Components/Input/Error`, `Components/Input/DropdownTriggerLook` | `266:1116` ("Small area" variants) |
 | `Textarea` | ✓ | `Components/Textarea/Sizes`, `Components/Textarea/Error` | `266:1116` ("Large area" + "Large area extended new" variants) |
 | `SearchBar` | ✓ | `Components/SearchBar/States` | `431:1045` |
@@ -166,9 +167,94 @@ npm run format            # prettier --write
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
 | `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` |
 | `UserMessage` | ✓ | `Components/UserMessage/Default`, `…/Small`, `…/ShortMessage`, `…/BothSizes`, `…/InChatThread` | `337:1030` |
-| `ChatInput` | ✓ | `Components/ChatInput/Default`, `…/WithText`, `…/Recording`, `…/WithDisclaimer`, `…/Playground` | `330:1503` + `328:1002` (CTA states) + `330:2097` (disclaimer wrapper) |
+| `ChatInput` | ✓ | `Components/ChatInput/Default`, `…/WithText`, `…/Recording`, `…/WithAttachment`, `…/Attachments`, `…/WithDisclaimer`, `…/Playground` | `330:1503` + `328:1002` (CTA states) + `330:2097` (disclaimer wrapper) + `503:1414` (Variant5 — file attachment) |
+| `Initials` | ✓ | `Components/Initials/Playground`, `…/States`, `…/FromName` | `494:1443` (Default) + `494:1447` (Hover) |
+| `UploadStatus` | ✓ | `Components/UploadStatus/Playground`, `…/States`, `…/ProgressScale` | `503:1496` (Ready) + `503:1495` (Loading) |
+| `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
+| `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
+| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static` | `153:319` (rail) + `153:119` (item hover/tooltip) + `494:1491` (avatar hover) |
+| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List` | `475:1130` |
+| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2130` (featured) + `512:2129` (featured hover) + `523:720` (small) + `523:719` (small hover) |
 
 ### Behaviour beyond Figma
+
+- **`PlaybookOption` — selectable card, `featured` / `small` variants.**
+  Mirrors Figma "Playbook option blocks" (`512:2130`/`523:720`). Renders a
+  `<button>` with a circular icon badge + title + description. `featured` =
+  grey card (`card/bg`), leaf-green badge, h6 title; on hover the bg → frost,
+  badge → emerald, and an `arrow-right` reveals top-right (always in the DOM,
+  `opacity` toggled to avoid layout shift). `small` = white horizontal row,
+  frost badge (dark glyph), accent/sm title; on hover bg → snow, badge →
+  pastel. Introduced the first `card/*` tokens — all map to existing
+  primitives (`#f3f3f2` = `neutral-2-5`, `#ebf5eb` = `green-frost`, `#c2f4c4`
+  = `green-pastel`, `#f2f6f2` = `green-snow`), light-only (no dark frame yet).
+  `accent/sm` has no font token, so the small title is composed from
+  primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
+
+- **`ToggleOptionChat` — reorderable toggle row composing `Toggle`.** Mirrors
+  the Figma "Toggle option chat" (`475:1130`): bordered white card (0.5px
+  `border/default`, radius/lg, `12/16/12/8` padding) with a `drag` handle
+  (20px), a `label/default` label, and the existing `Toggle` on the right.
+  The `Toggle` renders its own label *after* the switch, so here the label is
+  positioned on the left and linked to the toggle input via `htmlFor`/`id`
+  (auto-generated with `useId`). The drag handle is a visual affordance only
+  (cursor grab/grabbing) — wire real DnD at the app level via
+  `dragHandleProps` (spread onto the handle for dnd-kit etc.). Card is
+  `width:100%` (Figma shows a fixed 400px example); `hideDragHandle` drops the
+  grip.
+
+- **`Sidebar` + `SidebarItem` — 64px icon rail.** `Sidebar` is the container
+  (`<nav>`, white `bg/default`, 0.5px `sidebar/border` (pistache) on the right,
+  `space-between`, 40px/12px padding) with a `logo` slot, `children` (the nav
+  group, 16px gap), and a `footer` slot pinned to the bottom (16px gap).
+  The `logo` slot defaults to the 24px `st-icon` (the SocialTalent brand mark,
+  `153:26` — added to `src/Icons/svg/` with a baked `#00A75D` fill, so the
+  generator leaves it brand-coloured rather than rewriting to currentColor);
+  pass any node to override or `null` to omit.
+  `SidebarItem` is the ghost icon button (40×34, radius/md, 16px glyph, ghost
+  bg → pear on hover/focus/`selected`) wrapped in `TooltipTrigger`
+  (`placement="right"`, `size="sm"`) — the item-hover frame `153:119` is just
+  the ghost button + right tooltip. The bottom user avatar is the existing
+  `Initials` component (emerald → forest on hover, per `494:1491`) wrapped in a
+  right tooltip with the full name — composed in the story, not baked into the
+  component. Icons are passed via the `icon` prop, so the component is generic;
+  the story's specific glyphs are illustrative.
+
+- **`FileUploadCard` — composition of `UploadStatus` + `RemoveButton`.** The
+  Figma "Document upload" component (`503:2333`) nests both smaller components,
+  so the card just composes them rather than re-drawing: white `bg/default`
+  card, 0.5px `border/subtle`, 8px radius/padding, 12px gap, items-start (so
+  the X sits at the top). `UploadStatus` (`state`/`progress`) is forwarded;
+  the filename is label/sm (Medium 12/16), the type line body/xs, both
+  `text/primary`. Text column is a fixed **141px** (matches Figma's hug width
+  → 221px card) with `word-break: break-word`; widen/make fluid if long names
+  need it. Remove button's `aria-label` defaults to `Remove ${fileName}`.
+
+- **`RemoveButton` — reuses `TooltipTrigger` for the hover tooltip.** The
+  Figma "Remove file component" (`503:2324`/`503:2323`) bakes the hover
+  tooltip ("Remove item", placement right) into the symbol; rather than
+  re-draw it, the button is wrapped in the existing `TooltipTrigger`
+  (`placement="right"`, `size="sm"` — which already matches Figma: ocean bg,
+  snow text, body/xs, 4/8 padding, 4px radius). 12×12 ghost box (8px `x` icon
+  + 2px padding), all colours from the **mode-aware** ghost-button tokens
+  (`--button-ghost-bg` white/ocean, `--button-ghost-bg-hover` pear/forest,
+  `--button-ghost-text` ocean/white) — so unlike the lime components, the X
+  correctly flips for dark mode. Note the X glyph uses `button/ghost/text`
+  (`#02271F`), **not** `icon/default`. `tooltip={null}` suppresses the tooltip.
+
+- **`UploadStatus` — determinate progress ring.** Sits inside a larger
+  file-upload component (e.g. a chat attachment chip), not a button. The
+  Figma `Loading` frame (`503:1495`) is a static snapshot of a circular
+  progress ring (white track `--color-brand-white` + black arc
+  `--color-brand-black`, 16×16 viewBox, r=7.5, 1px stroke); the *fill* is
+  runtime — driven by a `progress` (0–100) prop the parent sets during
+  upload. Built as an inline SVG with `stroke-dasharray`/`stroke-dashoffset`,
+  rotated −90° so the arc starts at 12 o'clock and fills clockwise (matching
+  the Figma asset's arc direction). `state="ready"` (`503:1496`) swaps in the
+  `submit-document` icon — a new icon added to `src/Icons/svg/` from the Figma
+  "🦆 icon 'submit document'" asset; **not** the pre-existing `submit` glyph.
+  Glyph colour is `--color-brand-black` in both modes (lime bg is
+  mode-invariant; `--color-icon-default` would flip to white).
 
 A couple of components carry runtime/responsive behaviour that the Figma file
 doesn't specify — drove from real-app use in `Prototype 1`. Document here so
@@ -224,6 +310,14 @@ the next pull from Figma doesn't blow them away.
   - **Disclaimer slot.** Optional `disclaimer` + `disclaimerHref` props render
     a centred `body/xs` line below the box (`<a>` when href is set, plain
     `<p>` otherwise). Matches the Cara wrapper variant.
+  - **Attachments.** An `attachments: ChatAttachment[]` prop renders
+    `FileUploadCard` chips as the first item(s) inside the box's inner column,
+    above the textarea — matching Figma Variant5 (`503:1414`). Because the
+    inner column already has a 20px (`space/6`) gap, a single chip lands
+    exactly where Figma puts it. `onRemoveAttachment(id)` fires when a chip's
+    X is clicked. Multiple chips wrap with an 8px gap (Figma only specs one).
+    Each `ChatAttachment` forwards `{ fileName, fileType, state, progress }`
+    straight to `FileUploadCard`.
 - **`ThinkingAgent` — animation + cycling behaviour the Figma frame doesn't
   specify.** The Figma symbol (`335:1021`) is just the static logo + "Thinking..."
   label; everything dynamic was added for the chat-surface use case:
@@ -455,14 +549,16 @@ without credentials.
 
 
 - **Designer task:** add dark-mode preview frames for tooltip, dropdown,
-  menuItem, slider, selectItem, sidebar — useful for spot-checking visually,
-  though the variable system now resolves dark values regardless.
+  menuItem, slider, selectItem, sidebar, toggle — useful for spot-checking
+  visually, though the variable system now resolves dark values regardless.
+  Toggle currently has no dark frame, so `--color-toggle-{track-on,track-off,knob}`
+  intentionally inherit their light values (emerald / neutral-50 / white).
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.
 - **Designer task:** clean up `radius/3xl 2` and the `space/lg`/`space/5`
   duplicate aliases.
-- **Component backlog:** Sidebar (`153:18`), Slider (`142:1637` — uses
+- **Component backlog:** Slider (`142:1637` — uses
   already-extracted `--color-slider-*` tokens), full Checkbox / Radio
   form controls built on top of `SelectItem` + `SelectRow` (the visual
   primitives exist; need labelled-group / RadioGroup wrappers if desired),

@@ -1,0 +1,40 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--space-3); /* 8px */
+  border-radius: var(--radius-lg); /* 8px */
+  background-color: var(--color-green-lime);
+  /* Black in both modes: the lime background is mode-invariant, so the glyph
+     must stay dark for contrast (--color-icon-default would flip to white). */
+  color: var(--color-brand-black);
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ring {
+  display: block;
+  flex-shrink: 0;
+  /* Start the progress arc at 12 o'clock and fill clockwise, matching Figma. */
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  stroke: var(--color-brand-white);
+}
+
+.ringProgress {
+  stroke: var(--color-brand-black);
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 200ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringProgress {
+    transition: none;
+  }
+}

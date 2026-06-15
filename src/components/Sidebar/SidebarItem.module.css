@@ -1,0 +1,29 @@
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-md); /* 4px */
+  background-color: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.item:hover:not(:disabled),
+.item:focus-visible,
+.item.selected {
+  background-color: var(--button-ghost-bg-hover);
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
