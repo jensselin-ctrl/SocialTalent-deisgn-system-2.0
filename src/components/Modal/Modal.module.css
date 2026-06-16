@@ -1,0 +1,64 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7); /* 24px breathing room on small viewports */
+  background-color: rgba(2, 39, 31, 0.45); /* brand-ocean scrim */
+  animation: modalOverlayIn 120ms ease-out;
+}
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+  background-color: var(--color-bg-default);
+  border-radius: var(--radius-2xl); /* 16px */
+  overflow: hidden;
+  outline: none;
+  font-family: var(--font-sans);
+  animation: modalPanelIn 140ms ease-out;
+}
+
+.header {
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+.bodyInner {
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-8) 0; /* 16 / 32 */
+}
+
+.footer {
+  flex-shrink: 0;
+}
+
+.footerInner {
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-8) var(--space-6); /* 16 / 32 / 20 */
+}
+
+@keyframes modalOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modalPanelIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    animation: none;
+  }
+}

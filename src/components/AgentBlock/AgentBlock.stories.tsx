@@ -4,7 +4,8 @@ import { ToggleOptionChat } from "../ToggleOptionChat";
 import { SearchBar } from "../SearchBar";
 import { OptionList, type OptionListSection } from "../OptionList";
 import { ChatInput } from "../ChatInput";
-import { Icon } from "../Icon";
+import { Button } from "../Button";
+import { TooltipTrigger } from "../Tooltip";
 
 const meta: Meta<typeof AgentBlock> = {
   title: "Components/AgentBlock",
@@ -54,7 +55,7 @@ const MODEL_SECTIONS: OptionListSection[] = [
 ];
 
 const MAKE_IT_YOURS_PLACEHOLDER =
-  "Add instructions, requirements, or context to customize the output…";
+  "Add company guidelines to ensure every job post meets your company's standards…";
 
 /** Collapsed — every block type shares this header (title + info + chevron). */
 export const Closed: Story = {
@@ -136,7 +137,8 @@ export const MakeItYoursFileUpload: Story = {
   ),
 };
 
-/** Make it yours — saved state with a footer ("Customisation saved" + Edit). */
+/** Make it yours — uploaded/saved state (Figma "uploaded info" 503:2475): no
+ *  input box, just a "Customisation saved" status with Edit + Remove actions. */
 export const MakeItYoursSaved: Story = {
   render: () => (
     <Frame>
@@ -146,22 +148,32 @@ export const MakeItYoursSaved: Story = {
         defaultOpen
         footer={
           <>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: "var(--font-body-xs-size)/var(--font-body-xs-lh) var(--font-sans)", color: "var(--color-text-primary)" }}>
-              <span style={{ width: 8, height: 8, borderRadius: 9999, backgroundColor: "var(--color-bg-brand)" }} aria-hidden />
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                font: "var(--font-body-xs-size)/var(--font-body-xs-lh) var(--font-sans)",
+                color: "var(--color-text-primary)",
+              }}
+            >
+              <span
+                style={{ width: 8, height: 8, borderRadius: 9999, backgroundColor: "var(--color-bg-brand)" }}
+                aria-hidden
+              />
               Customisation saved
             </span>
-            <button
-              type="button"
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, border: 0, background: "transparent", cursor: "pointer", color: "var(--color-text-primary)", font: "var(--font-body-xs-size)/var(--font-body-xs-lh) var(--font-sans)" }}
-            >
-              <Icon name="ai-edit" size={16} decorative />
-              Edit
-            </button>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+              <TooltipTrigger content="Edit" placement="top" size="sm">
+                <Button variant="ghost" size="md" iconOnly="ai-edit" aria-label="Edit customisation" />
+              </TooltipTrigger>
+              <TooltipTrigger content="Remove" placement="top" size="sm">
+                <Button variant="ghost" size="md" iconOnly="erase" aria-label="Remove customisation" />
+              </TooltipTrigger>
+            </span>
           </>
         }
-      >
-        <ChatInput hideRecord placeholder={MAKE_IT_YOURS_PLACEHOLDER} tooltips={{ add: "Add files" }} />
-      </AgentBlock>
+      />
     </Frame>
   ),
 };

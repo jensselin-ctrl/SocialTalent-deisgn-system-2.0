@@ -1,5 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { Icon } from "../Icon";
+import { Button } from "../Button";
+import { TooltipTrigger } from "../Tooltip";
 import type { IconName } from "../../Icons/icons.generated";
 import styles from "./PreviewHeader.module.css";
 
@@ -29,6 +31,11 @@ export interface PreviewHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "t
   /** Right-side status indicator (dot + label), e.g. "Saved". When provided it
    *  replaces `meta` + `action` (Figma "Header agent" 496:1034). */
   status?: PreviewHeaderStatus;
+  /** When set, renders a trailing ghost X button (Figma "Close pop up"
+   *  544:1513) at the far right — used by the popup/modal header. */
+  onClose?: () => void;
+  /** Accessible label for the close button. Default "Close". */
+  closeLabel?: string;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -47,7 +54,7 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * `className`/`style` if you need the exact canvas spacing.
  */
 export const PreviewHeader = forwardRef<HTMLElement, PreviewHeaderProps>(function PreviewHeader(
-  { title, icon = "show", control, meta, action, status, className, ...rest },
+  { title, icon = "show", control, meta, action, status, onClose, closeLabel = "Close", className, ...rest },
   ref,
 ) {
   return (
@@ -76,6 +83,17 @@ export const PreviewHeader = forwardRef<HTMLElement, PreviewHeaderProps>(functio
             {meta != null && <span className={styles.meta}>{meta}</span>}
             {action}
           </>
+        )}
+        {onClose != null && (
+          <TooltipTrigger content={closeLabel} placement="top" size="sm">
+            <Button
+              variant="ghost"
+              size="md"
+              iconOnly="x"
+              aria-label={closeLabel}
+              onClick={onClose}
+            />
+          </TooltipTrigger>
         )}
       </div>
     </header>

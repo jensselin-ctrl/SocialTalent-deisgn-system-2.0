@@ -103,7 +103,13 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       style={style}
       {...rest}
     >
-      <div ref={viewportRef} className={styles.viewport}>
+      {/* When the region actually scrolls, make it keyboard-focusable so it can
+          be scrolled with arrow keys (satisfies axe `scrollable-region-focusable`). */}
+      <div
+        ref={viewportRef}
+        className={styles.viewport}
+        tabIndex={thumbY.visible || thumbX.visible ? 0 : undefined}
+      >
         {children}
       </div>
       {thumbY.visible && (

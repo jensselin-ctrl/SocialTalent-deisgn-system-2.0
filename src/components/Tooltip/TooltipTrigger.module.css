@@ -3,26 +3,14 @@
   display: inline-flex;
 }
 
-/* Tooltip floats over the page — no flip/shift, just static placement.
-   Note: animation only animates `opacity` so it doesn't conflict with the
-   placement rules' `transform: translate*(-50%)`. */
+/* Tooltip is portaled to <body> and positioned inline (position: fixed) from the
+   trigger's rect, so it is never clipped by an ancestor's overflow. z-index sits
+   above the Modal scrim (1000). The fade animates opacity only, so it never
+   conflicts with the inline placement transform. */
 .floater {
-  position: absolute;
-  z-index: 1000;
+  z-index: 1100;
   pointer-events: none;
   animation: tooltipFadeIn 120ms ease-out;
-}
-
-.top {
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.right {
-  left: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 @keyframes tooltipFadeIn {

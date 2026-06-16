@@ -1,0 +1,31 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1); /* 2px between title and body */
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+/* accent/default — DemiBold 16/20 (no font token; composed from primitives) */
+.title {
+  margin: 0;
+  width: 100%;
+  word-break: break-word;
+  font-size: var(--font-size-base); /* 16 */
+  line-height: 20px;
+  font-weight: var(--font-weight-demibold); /* 600 */
+}
+
+/* body/default — Regular 16/24 */
+.body {
+  width: 100%;
+  word-break: break-word;
+  font-size: var(--font-body-default-size); /* 16 */
+  line-height: var(--font-body-default-lh); /* 24 */
+  font-weight: var(--font-body-default-weight); /* 400 */
+}
+
+.body :where(p) {
+  margin: 0;
+}

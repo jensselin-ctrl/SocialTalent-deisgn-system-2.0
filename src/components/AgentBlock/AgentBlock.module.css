@@ -77,11 +77,19 @@
 
 /* ---------- Body / footer ---------- */
 
+/* Revealed region wraps the body and/or footer; the root's 20px gap sits between
+   the header and this region, and this region's gap sits between body and footer. */
+.region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 20px */
+  animation: agentBlockReveal 140ms ease-out;
+}
+
 .body {
   display: flex;
   flex-direction: column;
   gap: var(--space-6); /* 20px between stacked body items (matches Figma root gap) */
-  animation: agentBlockReveal 140ms ease-out;
 }
 
 .footer {
@@ -97,5 +105,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .body { animation: none; }
+  .region { animation: none; }
 }

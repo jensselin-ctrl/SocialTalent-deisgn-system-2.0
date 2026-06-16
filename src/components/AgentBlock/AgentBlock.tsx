@@ -97,12 +97,12 @@ export const AgentBlock = forwardRef<HTMLElement, AgentBlockProps>(function Agen
         </button>
       </div>
 
-      {open && (
-        <div id={bodyId} className={styles.body}>
-          {children}
+      {open && (children != null || footer != null) && (
+        <div id={bodyId} className={styles.region}>
+          {children != null && <div className={styles.body}>{children}</div>}
+          {footer != null && <div className={styles.footer}>{footer}</div>}
         </div>
       )}
-      {open && footer != null && <div className={styles.footer}>{footer}</div>}
     </section>
   );
 });

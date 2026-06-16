@@ -178,8 +178,62 @@ npm run format            # prettier --write
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected) |
+| `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
+| `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
 
 ### Behaviour beyond Figma
+
+- **`Modal` — centred dialog (Figma "Company guidelines popup" `550:2277`).**
+  Portals a scrim + rounded (`radius/2xl`) white panel (default 900×810,
+  `width`/`height` props) with a fixed `header`, a scrollable body (`children`
+  in a `ScrollArea`), and a fixed `footer`. `contentWidth` centres the
+  body/footer columns (the popup uses 642 → ~128px gutters on the 900px panel;
+  the header spans full width). Contents are **composed**: the popup is
+  `PreviewHeader` (with `onClose` → Approve + X) + `GeneratedSection`
+  (generating) + `ChatInput` (`hideRecord`) — see the story. A11y:
+  `role="dialog"` + `aria-modal`; focus moves into the panel on open and is
+  restored on close; **Tab is trapped** (wraps at edges); **Escape** and
+  **scrim-click** close (toggle via `closeOnEscape`/`closeOnOverlayClick`); body
+  scroll is locked while open. Pass `aria-label` (or `aria-labelledby`) — the
+  popup uses the header title. Verified: dialog semantics, focus-in/restore,
+  Escape + X + scrim close, axe 0 violations.
+
+- **`PreviewHeader` — `onClose` close button.** When `onClose` is set, the
+  header renders a trailing ghost X `Button` (`iconOnly="x"`, `closeLabel`
+  defaults to "Close") at the far right — the Figma "Close pop up" (`544:1513`)
+  used by the Modal header. No-op when omitted (the standalone header has none).
+
+- **`GeneratedSection` — streamed content section (Figma "Component 1"
+  `550:1676`).** A `state` prop: `generating` composes `ThinkingAgent` with
+  `typewriter` on — the `generatingLabel` (e.g. "Generating rules for about the
+  role…") types out **once** and holds (static label, no `tasks` → no cycling),
+  with the shimmer sweep; `content` (default) renders a `title` (`accent/default` — DemiBold
+  16/20, composed from primitives since accent has no font token) + body
+  `children` (`body/default` — 16/24), 2px gap. Full-width (Figma sits in a
+  642px column). Named for its role; the Figma layer is just "Component 1".
+  Figma "Frame 18" (`550:1724`) is just a column of these in the generating
+  state, 24px apart — captured as the `GeneratingList` story, not a separate
+  component (it's pure composition; stack with a `gap: 24px` flex column).
+
+- **`JobDescriptionWindow` — preview panel (Figma "Jobdiscription window"
+  `501:2962`).** White rounded (`radius/2xl`) surface that fills its container
+  (give it a constrained height) with a `state` prop: `ready` wraps the body in
+  a `ScrollArea` (thin scrollbar); `thinking` centres an animated `LogoLoop`
+  (60px, `role="status"`); `empty` centres a prompt ("Please select role to see
+  preview", `heading/h5`, overridable via `emptyLabel`). `title`
+  (`heading/h2`, rendered `<h2>`) + `subtitle` (`body/xs`) are explicit props;
+  the body is freeform **prose** via `children` — the `.prose` styles map
+  `<h3>` → section heading (18/26), `<h4>` → sub-heading (16/22), `<p>` →
+  `body/default` (16/24), and `<ul>/<li>` bullet lists, so the consumer can
+  drop in rendered markdown. The centred content column is `max-width: 642px`
+  (→ the ~102px Figma gutters on the 847px panel).
+
+- **`ScrollArea` — scrollable viewport is now keyboard-focusable.** The
+  viewport gets `tabIndex={0}` **only when it actually overflows** (a scrollbar
+  is shown), so keyboard users can scroll with arrow keys — clears axe's
+  `scrollable-region-focusable`. Non-scrolling instances add no tab stop.
+  Applies to every `ScrollArea` consumer (Dropdown scrolling, JobDescriptionWindow…).
 
 - **`AgentBlock` — collapsible config card (Figma "Agent blocks" `488:1325`).**
   Borderless/transparent shell (24px padding, 20px header→body gap per Figma —
@@ -189,11 +243,15 @@ npm run format            # prettier --write
   title and the chevron are toggle `<button>`s (whole heading clickable); the
   `info` icon is its own tooltip button kept *outside* the toggle buttons (no
   nested interactives). Controlled (`open`/`onOpenChange`) or uncontrolled
-  (`defaultOpen`). Optional `footer` slot renders below the body when open
-  (the "Customisation saved" / Edit row). The three Figma body types are
-  **composed**, not baked in: Job post = a 4px-gap stack of `ToggleOptionChat`;
-  Model & data = `SearchBar` + `OptionList`; Make it yours = `ChatInput`
-  (`hideRecord`) — see the stories. All colours are existing mode-aware tokens.
+  (`defaultOpen`). When open, the body (`children`) and/or `footer` render inside
+  one region carrying the `bodyId` the toggles control — so a footer-only variant
+  (no `children`) keeps `aria-controls` valid and adds no empty body box. The
+  three Figma body types are **composed**, not baked in: Job post = a 4px-gap
+  stack of `ToggleOptionChat`; Model & data = `SearchBar` + `OptionList`; Make it
+  yours = `ChatInput` (`hideRecord`). The Make-it-yours **uploaded/saved** state
+  (Figma "uploaded info" `503:2475`) is footer-only — no input box — a
+  "Customisation saved" status + ghost **Edit** (`ai-edit`) and **Remove**
+  (`erase`) icon buttons (tooltips). All colours are existing mode-aware tokens.
 
 - **`OptionList` — inline single-select list (Figma "Dropdown window" `494:886`).**
   The always-open, trigger-less version of the Dropdown single-select window:

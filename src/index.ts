@@ -114,6 +114,21 @@ export type {
 export { AgentBlock } from "./components/AgentBlock";
 export type { AgentBlockProps } from "./components/AgentBlock";
 
+export { JobDescriptionWindow } from "./components/JobDescriptionWindow";
+export type {
+  JobDescriptionWindowProps,
+  JobDescriptionWindowState,
+} from "./components/JobDescriptionWindow";
+
+export { GeneratedSection } from "./components/GeneratedSection";
+export type {
+  GeneratedSectionProps,
+  GeneratedSectionState,
+} from "./components/GeneratedSection";
+
+export { Modal } from "./components/Modal";
+export type { ModalProps } from "./components/Modal";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,
