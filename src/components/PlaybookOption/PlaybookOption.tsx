@@ -34,9 +34,10 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
     { variant = "featured", icon, title, description, className, type = "button", ...rest },
     ref,
   ) {
+    // Featured badge glyph is 20px (44px circle); small is 16px (40px circle).
     const badge = (
       <span className={styles.badge}>
-        <Icon name={icon} size={20} className={styles.glyph} decorative />
+        <Icon name={icon} size={variant === "small" ? 16 : 20} className={styles.glyph} decorative />
       </span>
     );
 

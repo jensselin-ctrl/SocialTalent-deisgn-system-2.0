@@ -50,7 +50,7 @@ export const Preview: Story = {
         control={<ChangeRole />}
         meta="Updated 15 min ago"
         action={
-          <Button variant="primary" size="md" startIcon="rocket">
+          <Button variant="primary" size="md" startIcon="deploy">
             Deploy
           </Button>
         }
@@ -103,7 +103,7 @@ export const AllVariants: Story = {
         control={<ChangeRole />}
         meta="Updated 15 min ago"
         action={
-          <Button variant="primary" size="md" startIcon="rocket">
+          <Button variant="primary" size="md" startIcon="deploy">
             Deploy
           </Button>
         }

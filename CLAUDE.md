@@ -213,12 +213,18 @@ npm run format            # prettier --write
   chat behaviour (Record when empty, Send when text) is unchanged when the prop
   is absent.
 
-- **Brand icons `openai` / `anthropic`.** Added monochrome
-  (`src/Icons/svg/OpenAI.svg`, `Anthropic.svg`) so the generator rewrites their
-  fill to `currentColor` — the Model option rows inherit the row colour (dark on
-  snow, **white on the selected forest row**). Anthropic's mark has a wide
-  viewBox (`0 0 16 11.2`), so it sits slightly shorter than 16px tall — matches
-  Figma.
+- **Brand / CTA icons `openai` / `anthropic` / `deploy`.** Monochrome 60×60
+  SVGs (`src/Icons/svg/OpenAI.svg`, `Anthropic.svg`, `Deploy.svg`) with
+  `#1D1D1B` fills so the generator rewrites them to `currentColor` — the Model
+  option rows inherit the row colour (dark on snow, **white on the selected
+  forest row**), and Deploy goes white on the primary button. `deploy` is the
+  PreviewHeader CTA glyph (replaced the earlier `rocket`). Consolidated
+  2026-06-16: removed the duplicate `open-ai` / `antropic` (typo) / `rocket`
+  names and fixed `data-sourses` → `data-sources`; canonical names are
+  `openai` / `anthropic` / `deploy`. **Note:** Anthropic art was authored with
+  `#181818` — normalised to `#1D1D1B` so the currentColor rewrite catches it
+  (the generator only rewrites `#1D1D1B`/`#000`/`black`). Keep that in mind if
+  re-importing brand SVGs from Figma.
 
 - **`PreviewHeader` — preview/output header bar (Figma "Header left and right
   blocks" `509:582`).** One row, left region (leading eye icon + DemiBold
@@ -233,9 +239,9 @@ npm run format            # prettier --write
   clear the side-by-side agent block on the canvas, but the component keeps a
   uniform 24px (`space/7`) so the bar reads correctly at any width — override
   via `className`/`style` for the exact canvas spacing. CTAs reuse `Button`
-  (`primary`/`md`); Deploy uses the new `rocket` icon (added to
-  `src/Icons/svg/Rocket.svg` from the Figma Deploy asset, rewritten to
-  `currentColor` so it inherits the white button text), Approve reuses `check`.
+  (`primary`/`md`); Deploy uses the `deploy` icon (`src/Icons/svg/Deploy.svg`,
+  rewritten to `currentColor` so it inherits the white button text), Approve
+  reuses `check`.
   All colours are existing mode-aware tokens, so dark mode resolves with no new
   values (verified: header bg → ocean `#02271F`, title → white).
 
@@ -279,7 +285,8 @@ npm run format            # prettier --write
   badge → emerald, and an `arrow-right` reveals top-right (always in the DOM,
   `opacity` toggled to avoid layout shift). `small` = white horizontal row,
   frost badge (dark glyph), accent/sm title; on hover bg → snow, badge →
-  pastel. Introduced the first `card/*` tokens — all map to existing
+  pastel. The badge glyph is **20px on `featured` (44px circle), 16px on
+  `small` (40px circle)** — both with 12px (`space/4`) badge padding. Introduced the first `card/*` tokens — all map to existing
   primitives (`#f3f3f2` = `neutral-2-5`, `#ebf5eb` = `green-frost`, `#c2f4c4`
   = `green-pastel`, `#f2f6f2` = `green-snow`), light-only (no dark frame yet).
   `accent/sm` has no font token, so the small title is composed from
@@ -633,16 +640,6 @@ without credentials.
   unified by the global rule.
 
 ## Open TODOs (handed off to the user)
-
-- **Icon-set consolidation (duplicates / typos).** The brand/CTA icons exist
-  twice under different names: `openai` (`OpenAI.svg`) vs `open-ai`
-  (`Open AI.svg`); `anthropic` (`Anthropic.svg`) vs `antropic` (`Antropic.svg`,
-  mistyped); `rocket` (`Rocket.svg`) vs `deploy` (`Deploy.svg`). Plus a new
-  `data-sourses` (`Data sourses.svg`, "sourses" looks mistyped). Components
-  currently reference `openai` / `anthropic` (OptionList Model rows) and
-  `rocket` (PreviewHeader Deploy CTA). Decide which name is canonical, delete
-  the dupes, fix the typo'd filenames, re-run `npm run icons:generate`, and
-  repoint usages — left un-consolidated pending the user's call on naming.
 
 - **Designer task:** add `color/status/stop-dark` to the Figma variable library.
   Code currently ships `--color-status-stop-dark: #F87171` as a primitive because
