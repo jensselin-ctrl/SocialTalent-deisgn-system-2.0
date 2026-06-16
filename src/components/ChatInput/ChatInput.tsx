@@ -73,6 +73,10 @@ export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   };
   /** Hide all action buttons — useful for a read-only/embed presentation. */
   hideActions?: boolean;
+  /** Prompt mode (Figma "Make it yours" agent block): never show the Record
+   *  (mic) button — the right control is always Send, disabled until there's
+   *  text or an attachment. */
+  hideRecord?: boolean;
   /** Files attached to the message, rendered as `FileUploadCard` chips above the textarea. */
   attachments?: ChatAttachment[];
   /** Called with the attachment `id` when its remove (X) button is clicked. */
@@ -112,6 +116,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     disclaimerHref,
     tooltips,
     hideActions = false,
+    hideRecord = false,
     attachments,
     onRemoveAttachment,
     className,
@@ -154,10 +159,11 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
 
   const handleSend = useCallback(() => {
     const trimmed = currentValue.trim();
-    if (!trimmed) return;
+    // Allow sending with only attachments (no text) — used by prompt mode.
+    if (!trimmed && (attachments?.length ?? 0) === 0) return;
     onSend?.(currentValue);
     if (!isControlled) setInternalValue("");
-  }, [currentValue, isControlled, onSend]);
+  }, [currentValue, isControlled, onSend, attachments]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -167,6 +173,10 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
   };
 
   const hasText = currentValue.trim().length > 0;
+  const hasAttachments = (attachments?.length ?? 0) > 0;
+  // Prompt mode (`hideRecord`) keeps Send visible but disabled until there's
+  // something to send (text or an attachment).
+  const canSend = hasText || hasAttachments;
   const t = { ...DEFAULT_TOOLTIPS, ...(tooltips ?? {}) };
 
   const renderRight = () => {
@@ -196,17 +206,19 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         </div>
       );
     }
-    if (hasText) {
+    if (hasText || hideRecord) {
       const sendBtn = (
         <Button
           variant="primary"
           size="md"
           iconOnly="arrow-up"
           aria-label="Send message"
+          disabled={hideRecord && !canSend}
           onClick={handleSend}
         />
       );
-      return t.send !== null ? (
+      // In prompt mode the disabled Send has no actionable tooltip.
+      return t.send !== null && canSend ? (
         <TooltipTrigger content={t.send} size="sm" placement="top">
           {sendBtn}
         </TooltipTrigger>

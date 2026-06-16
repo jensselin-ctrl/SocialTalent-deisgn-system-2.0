@@ -1,0 +1,103 @@
+.root {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 20px between sections */
+  /* Figma "Dropdown window" 494:886 — elevated bordered box */
+  padding: var(--space-5) var(--space-3) var(--space-3); /* 16 / 8 / 8 */
+  background-color: var(--color-dropdown-bg);
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--space-2); /* 4px */
+  box-shadow: 0 2px 2px rgba(29, 29, 27, 0.12);
+  font-family: var(--font-sans);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3); /* 8px between title and items */
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  /* label/sm — Medium 12/16 */
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 4px between rows */
+}
+
+.item {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3); /* 8px between label group and check */
+  padding: var(--space-3); /* 8px */
+  border-radius: var(--space-2); /* 4px */
+
+  background-color: var(--color-menu-item-bg);
+  color: var(--color-text-primary);
+  /* body/xs — Regular 12/16 */
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+}
+
+.item:hover:not(.itemDisabled) {
+  background-color: var(--color-menu-item-bg-hover);
+  color: var(--color-menu-item-text-hover);
+}
+
+.itemSelected,
+.itemSelected:hover:not(.itemDisabled) {
+  background-color: var(--color-menu-item-bg-selected);
+  color: var(--color-menu-item-text-selected);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+.itemDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.itemContent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3); /* 8px between leading icon and label */
+  min-width: 0;
+}
+
+.itemIcon {
+  /* Inherits the row colour (currentColor): dark on snow, white on forest. */
+  flex-shrink: 0;
+}
+
+.itemLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check {
+  flex-shrink: 0;
+}

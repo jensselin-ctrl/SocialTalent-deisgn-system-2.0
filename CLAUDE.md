@@ -151,7 +151,7 @@ npm run format            # prettier --write
 | `Tooltip` + `TooltipTrigger` | ✓ | `Components/Tooltip/PlacementRight` | `142:1692` |
 | `ScrollArea` | ✓ | `Components/ScrollArea/SideBySide` | `142:1695` |
 | `TalkingIndicator` | ✓ | `Components/TalkingIndicator/FrameGallery` | `330:1293` |
-| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `Components/Dropdown/FilterStates`, `Components/Dropdown/TwoColumn` etc. | `182:299` (trigger) + `215:243` (single-select window) + `215:161` (single-select item) + `254:708` (multi-select 1/2/3/4 columns) |
+| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `…/FilterStates`, `…/TwoColumn`, `…/WithIcons`, `…/Sections`, `…/ChangeRole` etc. | `182:299` (trigger) + `215:243` (single-select window — incl. "Title" sections) + `215:161` (single-select item, incl. `iconLeft`) + `254:708` (multi-select 1/2/3/4 columns) |
 | `CountBadge` | ✓ | `Components/CountBadge/Scale` | `182:273` (Numpers of component) |
 | `SelectItem` | ✓ | `Components/SelectItem/Matrix` | `252:159` |
 | `SelectRow` | ✓ | `Components/SelectRow/States`, `Components/SelectRow/RadioGroup` | `254:220` |
@@ -175,8 +175,102 @@ npm run format            # prettier --write
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static` | `153:319` (rail) + `153:119` (item hover/tooltip) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List` | `475:1130` |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2130` (featured) + `512:2129` (featured hover) + `523:720` (small) + `523:719` (small hover) |
+| `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `496:1034` Header agent) |
+| `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
 
 ### Behaviour beyond Figma
+
+- **`AgentBlock` — collapsible config card (Figma "Agent blocks" `488:1325`).**
+  Borderless/transparent shell (24px padding, 20px header→body gap per Figma —
+  the body's direct children are also 20px apart) with a header (title `accent/sm`
+  + optional `info` tooltip icon + chevron) that toggles a slotted body. Chevron
+  is `dropdown-arrow-right` when closed, `dropdown-arrow-up` when open. Both the
+  title and the chevron are toggle `<button>`s (whole heading clickable); the
+  `info` icon is its own tooltip button kept *outside* the toggle buttons (no
+  nested interactives). Controlled (`open`/`onOpenChange`) or uncontrolled
+  (`defaultOpen`). Optional `footer` slot renders below the body when open
+  (the "Customisation saved" / Edit row). The three Figma body types are
+  **composed**, not baked in: Job post = a 4px-gap stack of `ToggleOptionChat`;
+  Model & data = `SearchBar` + `OptionList`; Make it yours = `ChatInput`
+  (`hideRecord`) — see the stories. All colours are existing mode-aware tokens.
+
+- **`OptionList` — inline single-select list (Figma "Dropdown window" `494:886`).**
+  The always-open, trigger-less version of the Dropdown single-select window:
+  an elevated bordered box (`dropdown/bg`, 0.5px `border/subtle`, `0 2px 2px`
+  shadow, radius 4, padding 16/8/8) of selectable rows, optionally grouped under
+  `label/sm` titles (20px between sections, 4px between rows). Reuses the
+  `menuItem/*` token visuals (snow default, pistache hover, forest + white check
+  selected) and supports the same `iconLeft` leading icon. Implemented as a
+  `radiogroup` with roving focus (Arrow/Home/End move + select; click selects),
+  distinct from Dropdown's combobox/listbox popup. Used as the Model & Data
+  Choice body.
+
+- **`ChatInput` — `hideRecord` prop (prompt mode).** Added for the "Make it
+  yours" agent block: never renders the Record (mic) button — the right control
+  is always Send, **disabled until there's text *or* an attachment**
+  (`canSend`). `handleSend` also fires with attachments but no text. Existing
+  chat behaviour (Record when empty, Send when text) is unchanged when the prop
+  is absent.
+
+- **Brand icons `openai` / `anthropic`.** Added monochrome
+  (`src/Icons/svg/OpenAI.svg`, `Anthropic.svg`) so the generator rewrites their
+  fill to `currentColor` — the Model option rows inherit the row colour (dark on
+  snow, **white on the selected forest row**). Anthropic's mark has a wide
+  viewBox (`0 0 16 11.2`), so it sits slightly shorter than 16px tall — matches
+  Figma.
+
+- **`PreviewHeader` — preview/output header bar (Figma "Header left and right
+  blocks" `509:582`).** One row, left region (leading eye icon + DemiBold
+  `accent/sm` title + optional `control` slot) and a right region that is
+  *either* `meta` text + an `action` slot (the "Preview" `497:561` / "tt"
+  `509:607` variants — "Updated 15 min ago" + a primary Deploy/Approve `Button`)
+  *or* a `status` dot + label (the "Header agent" `496:1034` variant — emerald
+  dot + "Saved"). `status`, when set, replaces `meta`/`action`. `icon` defaults
+  to the `show` glyph; pass `null` to omit (the agent header has no icon). Root
+  is a `<header>` (no banner-landmark conflict inside the story's `<main>`).
+  Padding: Figma's left-block variants add 80px right padding (`space/12`) to
+  clear the side-by-side agent block on the canvas, but the component keeps a
+  uniform 24px (`space/7`) so the bar reads correctly at any width — override
+  via `className`/`style` for the exact canvas spacing. CTAs reuse `Button`
+  (`primary`/`md`); Deploy uses the new `rocket` icon (added to
+  `src/Icons/svg/Rocket.svg` from the Figma Deploy asset, rewritten to
+  `currentColor` so it inherits the white button text), Approve reuses `check`.
+  All colours are existing mode-aware tokens, so dark mode resolves with no new
+  values (verified: header bg → ocean `#02271F`, title → white).
+
+- **`Dropdown` — action-dropdown additions for "Change role" (`501:2915`).**
+  Three changes let the existing single-select `Dropdown` cover the header's
+  "Change role" control: (1) a `size` prop (`sm` default = label/sm 12px filter
+  trigger; `md` = label/default **14px** trigger); (2) a `staticLabel` prop —
+  the trigger keeps showing `label` ("Change role") instead of swapping to the
+  picked value, i.e. an *action* dropdown rather than a *value* dropdown; and
+  (3) the selected single-select row now always shows a trailing `check`
+  (forest `menuItem/bgSelected` `#124035` row, white glyph) on the right —
+  matching Figma menu-item `215:170`. Use as
+  `<Dropdown size="md" width={220} staticLabel label="Change role" … />`.
+
+- **`Dropdown` — single-select leading icons + token audit (`215:161` /
+  `215:243`).** Verified the single-select menu item against the canonical
+  frames (2026-06-16): all `menuItem/*` and `scrollbar/*` token values are
+  current — `bg` snow `#f2f6f2`, **`bgHover` pistache `#cbe8c5`** (was confirmed,
+  not the brighter pastel `#c2f4c4`), `textHover` `#1d1d1b`, `bgSelected` forest
+  `#124035`, `textSelected` white, scrollbar track snow / thumb forest. Added
+  the `iconLeft` variant: `DropdownOption.icon?: IconName` renders a 16px leading
+  glyph (8px gap) before the label in single-select rows. The icon uses
+  `currentColor` so it inherits the row colour — dark on default/hover, **white
+  on the selected forest row** (verified). Story: `Components/Dropdown/WithIcons`.
+
+- **`Dropdown` — titled sections (Figma 215:243 "Title" window).** Optional
+  `sections?: DropdownSection[]` (`{ title, options }`) renders grouped rows
+  under label/sm Medium 12/16 headings — window padding `16/8/8`, **20px
+  (`space/6`) between sections**, 8px title→items gap, 4px between items.
+  Single-select only; takes precedence over `options` and disables
+  scrolling/columns. Selection + keyboard nav (Arrow/Home/End/Enter) run across
+  the **flattened** option list, so option ids/active-descendant stay sequential
+  across groups. ARIA: each section is a `<li role="presentation">` wrapping a
+  `<ul role="group" aria-labelledby>` (NOT `<li role="group">` — that trips
+  axe's `aria-allowed-role`). Story: `Components/Dropdown/Sections` (axe clean).
 
 - **`PlaybookOption` — selectable card, `featured` / `small` variants.**
   Mirrors Figma "Playbook option blocks" (`512:2130`/`523:720`). Renders a
@@ -539,6 +633,16 @@ without credentials.
   unified by the global rule.
 
 ## Open TODOs (handed off to the user)
+
+- **Icon-set consolidation (duplicates / typos).** The brand/CTA icons exist
+  twice under different names: `openai` (`OpenAI.svg`) vs `open-ai`
+  (`Open AI.svg`); `anthropic` (`Anthropic.svg`) vs `antropic` (`Antropic.svg`,
+  mistyped); `rocket` (`Rocket.svg`) vs `deploy` (`Deploy.svg`). Plus a new
+  `data-sourses` (`Data sourses.svg`, "sourses" looks mistyped). Components
+  currently reference `openai` / `anthropic` (OptionList Model rows) and
+  `rocket` (PreviewHeader Deploy CTA). Decide which name is canonical, delete
+  the dupes, fix the typo'd filenames, re-run `npm run icons:generate`, and
+  repoint usages — left un-consolidated pending the user's call on naming.
 
 - **Designer task:** add `color/status/stop-dark` to the Figma variable library.
   Code currently ships `--color-status-stop-dark: #F87171` as a primitive because

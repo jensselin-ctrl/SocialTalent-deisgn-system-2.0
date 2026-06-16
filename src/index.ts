@@ -20,7 +20,13 @@ export { TalkingIndicator } from "./components/TalkingIndicator";
 export type { TalkingIndicatorProps } from "./components/TalkingIndicator";
 
 export { Dropdown } from "./components/Dropdown";
-export type { DropdownProps, DropdownOption } from "./components/Dropdown";
+export type {
+  DropdownProps,
+  DropdownOption,
+  DropdownSection,
+  DropdownSize,
+  DropdownSelection,
+} from "./components/Dropdown";
 
 export { CountBadge } from "./components/CountBadge";
 export type { CountBadgeProps } from "./components/CountBadge";
@@ -90,6 +96,23 @@ export type { ToggleOptionChatProps } from "./components/ToggleOptionChat";
 
 export { PlaybookOption } from "./components/PlaybookOption";
 export type { PlaybookOptionProps, PlaybookOptionVariant } from "./components/PlaybookOption";
+
+export { PreviewHeader } from "./components/PreviewHeader";
+export type {
+  PreviewHeaderProps,
+  PreviewHeaderStatus,
+  PreviewHeaderStatusTone,
+} from "./components/PreviewHeader";
+
+export { OptionList } from "./components/OptionList";
+export type {
+  OptionListProps,
+  OptionListOption,
+  OptionListSection,
+} from "./components/OptionList";
+
+export { AgentBlock } from "./components/AgentBlock";
+export type { AgentBlockProps } from "./components/AgentBlock";
 
 export { tokens, cssVar } from "./tokens/tokens";
 export type {

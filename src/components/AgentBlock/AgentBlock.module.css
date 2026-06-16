@@ -1,0 +1,101 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 20px between header and body */
+  width: 100%;
+  padding: var(--space-7); /* 24px */
+  font-family: var(--font-sans);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4); /* 12px */
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 12px between title and info icon */
+  min-width: 0;
+}
+
+/* Reset both toggle buttons to bare text/icon. */
+.titleToggle,
+.chevron,
+.infoButton {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.titleToggle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--color-text-primary);
+  /* accent/sm — DemiBold 14/18 */
+  font-size: var(--font-size-sm); /* 14 */
+  line-height: var(--font-label-default-lh); /* 18 */
+  font-weight: var(--font-weight-demibold); /* 600 */
+}
+
+.infoButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
+
+.titleToggle:focus-visible,
+.infoButton:focus-visible,
+.chevron:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Body / footer ---------- */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 20px between stacked body items (matches Figma root gap) */
+  animation: agentBlockReveal 140ms ease-out;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@keyframes agentBlockReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body { animation: none; }
+}

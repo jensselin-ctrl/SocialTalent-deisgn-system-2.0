@@ -4,6 +4,7 @@ import {
   useEffect,
   useId,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -11,6 +12,7 @@ import {
 } from "react";
 import { CountBadge } from "../CountBadge";
 import { Icon } from "../Icon";
+import type { IconName } from "../../Icons/icons.generated";
 import { ScrollArea } from "../ScrollArea";
 import { SelectItem } from "../SelectItem";
 import styles from "./Dropdown.module.css";
@@ -19,14 +21,32 @@ export interface DropdownOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** Optional leading icon (Figma menu-item `215:161` `iconLeft` variant).
+   *  Rendered at 16px before the label. Single-select only. */
+  icon?: IconName;
+}
+
+export interface DropdownSection {
+  /** Section heading (Figma 215:243 "Title" window — label/sm Medium 12/16). */
+  title: string;
+  options: DropdownOption[];
 }
 
 export type DropdownSelection = "single" | "multi";
 
+export type DropdownSize = "sm" | "md";
+
 export interface DropdownProps {
   /** Trigger label — also used as the accessible name for the listbox. */
   label: string;
-  options: DropdownOption[];
+  options?: DropdownOption[];
+  /** Titled sections (Figma 215:243 "Title" window). When provided, rows are
+   *  grouped under label/sm headings; takes precedence over `options`.
+   *  Single-select only — scrolling/columns are disabled. */
+  sections?: DropdownSection[];
+  /** Trigger text scale. `sm` (default) = label/sm 12px (filter dropdown);
+   *  `md` = label/default 14px (e.g. the "Change role" header dropdown). */
+  size?: DropdownSize;
   /** Selection mode. `single` (default) = Figma 215:243 single-select dropdown
    *  (menu-item rows with bg states, click-to-pick-and-close).
    *  `multi` = Figma 254:708 multi-select (checkbox rows, menu stays open,
@@ -53,6 +73,9 @@ export interface DropdownProps {
    *  When > 1 the menu lays out as a grid with column-flow; scrolling is disabled.
    *  Only meaningful in `selection="multi"` — Figma single-select is always 1 col. */
   columns?: 1 | 2 | 3 | 4;
+  /** Action-dropdown mode (Figma "Change role" 501:2915): the trigger keeps
+   *  showing `label` instead of swapping to the picked value. Single-select only. */
+  staticLabel?: boolean;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -79,7 +102,9 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
   {
     label,
-    options,
+    options = [],
+    sections,
+    size = "sm",
     selection = "single",
     value,
     defaultValue,
@@ -93,6 +118,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     width = 160,
     maxVisibleItems = 8,
     columns = 1,
+    staticLabel = false,
   },
   ref,
 ) {
@@ -102,6 +128,14 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const optionId = (idx: number) => `${baseId}-opt-${idx}`;
 
   const isMulti = selection === "multi";
+
+  // Titled sections (single-select only) flatten to a single option list that
+  // drives selection / keyboard nav; the grouped layout is purely visual.
+  const useSections = !isMulti && sections != null && sections.length > 0;
+  const allOptions = useMemo(
+    () => (useSections ? sections!.flatMap((s) => s.options) : options),
+    [useSections, sections, options],
+  );
 
   const isOpenControlled = controlledOpen !== undefined;
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
@@ -156,16 +190,16 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       setActiveIndex(-1);
       return;
     }
-    const firstSelected = options.findIndex(
+    const firstSelected = allOptions.findIndex(
       (o) => !o.disabled && selectedRef.current.includes(o.value),
     );
     if (firstSelected >= 0) {
       setActiveIndex(firstSelected);
       return;
     }
-    const firstEnabled = options.findIndex((o) => !o.disabled);
+    const firstEnabled = allOptions.findIndex((o) => !o.disabled);
     setActiveIndex(firstEnabled);
-  }, [open, options]);
+  }, [open, allOptions]);
 
   // Outside click + global Escape.
   useEffect(() => {
@@ -189,17 +223,17 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
   const moveActive = useCallback(
     (delta: 1 | -1) => {
-      if (options.length === 0) return;
-      let next = activeIndex < 0 ? (delta === 1 ? -1 : options.length) : activeIndex;
-      for (let i = 0; i < options.length; i++) {
-        next = (next + delta + options.length) % options.length;
-        if (!options[next].disabled) {
+      if (allOptions.length === 0) return;
+      let next = activeIndex < 0 ? (delta === 1 ? -1 : allOptions.length) : activeIndex;
+      for (let i = 0; i < allOptions.length; i++) {
+        next = (next + delta + allOptions.length) % allOptions.length;
+        if (!allOptions[next].disabled) {
           setActiveIndex(next);
           return;
         }
       }
     },
-    [activeIndex, options],
+    [activeIndex, allOptions],
   );
 
   const onTriggerKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
@@ -219,19 +253,19 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       moveActive(-1);
     } else if (e.key === "Home") {
       e.preventDefault();
-      const first = options.findIndex((o) => !o.disabled);
+      const first = allOptions.findIndex((o) => !o.disabled);
       if (first >= 0) setActiveIndex(first);
     } else if (e.key === "End") {
       e.preventDefault();
-      for (let i = options.length - 1; i >= 0; i--) {
-        if (!options[i].disabled) {
+      for (let i = allOptions.length - 1; i >= 0; i--) {
+        if (!allOptions[i].disabled) {
           setActiveIndex(i);
           break;
         }
       }
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      const opt = options[activeIndex];
+      const opt = allOptions[activeIndex];
       if (opt && !opt.disabled) pickOption(opt.value);
     } else if (e.key === "Tab") {
       setOpen(false);
@@ -240,14 +274,83 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
   const count = selected.length;
   const multiColumn = isMulti && columns > 1;
-  const scrolling = !multiColumn && options.length > maxVisibleItems;
-  const rowsPerColumn = multiColumn ? Math.ceil(options.length / columns) : options.length;
+  const scrolling = !multiColumn && !useSections && allOptions.length > maxVisibleItems;
+  const rowsPerColumn = multiColumn
+    ? Math.ceil(allOptions.length / columns)
+    : allOptions.length;
 
   // Trigger label: single-select shows picked value; multi-select stays static.
+  // `staticLabel` forces the action-dropdown look (always shows `label`).
   const triggerText =
-    !isMulti && selected.length > 0
-      ? options.find((o) => o.value === selected[0])?.label ?? label
+    !isMulti && !staticLabel && selected.length > 0
+      ? allOptions.find((o) => o.value === selected[0])?.label ?? label
       : label;
+
+  const renderOption = (opt: DropdownOption, idx: number): ReactNode => {
+    const isSelected = selected.includes(opt.value);
+    return (
+      <li
+        key={opt.value}
+        id={optionId(idx)}
+        role="option"
+        aria-selected={isSelected}
+        aria-disabled={opt.disabled || undefined}
+        className={clsx(
+          styles.item,
+          isMulti ? styles.itemMulti : styles.itemSingle,
+          !isMulti && isSelected && styles.itemSingleSelected,
+          opt.disabled && styles.itemDisabled,
+        )}
+        onMouseDown={(e) => {
+          // keep focus on trigger
+          e.preventDefault();
+        }}
+        onClick={() => {
+          if (!opt.disabled) pickOption(opt.value);
+        }}
+      >
+        {isMulti ? (
+          <>
+            <SelectItem type="check" selected={isSelected} />
+            <span>{opt.label}</span>
+          </>
+        ) : (
+          <>
+            <span className={styles.itemContent}>
+              {opt.icon && (
+                <Icon name={opt.icon} size={16} className={styles.itemIcon} decorative />
+              )}
+              <span className={styles.itemLabel}>{opt.label}</span>
+            </span>
+            {isSelected && (
+              <Icon name="check" size={12} className={styles.check} decorative />
+            )}
+          </>
+        )}
+      </li>
+    );
+  };
+
+  // Titled sections render as `role="group"`s; the running index keeps each
+  // option's id/active-descendant aligned with the flattened `allOptions`.
+  let sectionOffset = 0;
+  const listChildren: ReactNode = useSections
+    ? sections!.map((section, si) => {
+        const titleId = `${baseId}-sec-${si}`;
+        const start = sectionOffset;
+        sectionOffset += section.options.length;
+        return (
+          <li key={titleId} role="presentation" className={styles.section}>
+            <span id={titleId} className={styles.sectionTitle}>
+              {section.title}
+            </span>
+            <ul role="group" aria-labelledby={titleId} className={styles.sectionItems}>
+              {section.options.map((opt, li) => renderOption(opt, start + li))}
+            </ul>
+          </li>
+        );
+      })
+    : allOptions.map((opt, idx) => renderOption(opt, idx));
 
   const list: ReactNode = (
     <ul
@@ -258,6 +361,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       className={clsx(
         styles.list,
         isMulti ? styles.listMulti : styles.listSingle,
+        useSections && styles.listTitled,
         scrolling && styles.embedded,
         multiColumn && styles.grid,
       )}
@@ -270,34 +374,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
           : undefined
       }
     >
-      {options.map((opt, idx) => {
-        const isSelected = selected.includes(opt.value);
-        return (
-          <li
-            key={opt.value}
-            id={optionId(idx)}
-            role="option"
-            aria-selected={isSelected}
-            aria-disabled={opt.disabled || undefined}
-            className={clsx(
-              styles.item,
-              isMulti ? styles.itemMulti : styles.itemSingle,
-              !isMulti && isSelected && styles.itemSingleSelected,
-              opt.disabled && styles.itemDisabled,
-            )}
-            onMouseDown={(e) => {
-              // keep focus on trigger
-              e.preventDefault();
-            }}
-            onClick={() => {
-              if (!opt.disabled) pickOption(opt.value);
-            }}
-          >
-            {isMulti && <SelectItem type="check" selected={isSelected} />}
-            <span>{opt.label}</span>
-          </li>
-        );
-      })}
+      {listChildren}
     </ul>
   );
 
@@ -319,7 +396,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         disabled={disabled}
         onClick={() => setOpen(!open)}
         onKeyDown={onTriggerKeyDown}
-        className={clsx(styles.trigger, open && styles.open)}
+        className={clsx(styles.trigger, size === "md" && styles.triggerMd, open && styles.open)}
       >
         <span className={styles.label}>{triggerText}</span>
         <span className={styles.indicators}>

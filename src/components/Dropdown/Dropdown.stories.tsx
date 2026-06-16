@@ -249,3 +249,105 @@ export const DisabledOptions: Story = {
     </main>
   ),
 };
+
+const ROLES: DropdownOption[] = [
+  { value: "engagement-manager", label: "Engagement Manager" },
+  { value: "product-owner", label: "Product Owner" },
+  { value: "ux-designer", label: "UX Designer" },
+  { value: "software-engineer", label: "Software Engineer" },
+  { value: "qa-analyst", label: "Quality Assurance Analyst" },
+  { value: "marketing-specialist", label: "Marketing Specialist" },
+  { value: "data-scientist", label: "Data Scientist" },
+  { value: "customer-success-manager", label: "Customer Success Manager" },
+];
+
+/** Single-select with optional leading icons (Figma menu-item 215:161
+ *  `iconLeft` variant). The icon inherits the row colour, so it goes white on
+ *  the selected forest row. */
+export const WithIcons: Story = {
+  render: () => (
+    <main style={{ minHeight: 320, padding: 16 }}>
+      <h1 style={h1Style}>Single-select with leading icons</h1>
+      <Dropdown
+        label="Insights"
+        selection="single"
+        width={220}
+        defaultOpen
+        defaultValue={["home"]}
+        options={[
+          { value: "home", label: "Home", icon: "home" },
+          { value: "reports", label: "Reports", icon: "reports" },
+          { value: "team", label: "Team", icon: "team" },
+          { value: "settings", label: "My settings", icon: "my-settings" },
+        ]}
+      />
+    </main>
+  ),
+};
+
+/** Titled sections (Figma 215:243 "Title" window). Rows are grouped under
+ *  label/sm headings (20px between sections); selection + keyboard nav run
+ *  across the flattened option list. */
+export const Sections: Story = {
+  render: () => (
+    <main style={{ minHeight: 460, padding: 16 }}>
+      <h1 style={h1Style}>Single-select with section titles</h1>
+      <Dropdown
+        label="Assign to"
+        selection="single"
+        width={220}
+        defaultOpen
+        defaultValue={["alex"]}
+        sections={[
+          {
+            title: "Engineering",
+            options: [
+              { value: "alex", label: "Alex Rivera" },
+              { value: "sam", label: "Sam Chen" },
+            ],
+          },
+          {
+            title: "Design",
+            options: [
+              { value: "jordan", label: "Jordan Lee" },
+              { value: "taylor", label: "Taylor Kim" },
+            ],
+          },
+        ]}
+      />
+    </main>
+  ),
+};
+
+/** Action-dropdown variant (Figma "Change role" 501:2915): `size="md"` 14px
+ *  trigger, `staticLabel` keeps the "Change role" label after picking, and the
+ *  selected row shows the forest/white check. */
+export const ChangeRole: Story = {
+  render: () => (
+    <main style={{ minHeight: 420, padding: 16, display: "flex", gap: 24 }}>
+      <div>
+        <h2 style={h2Style}>Closed</h2>
+        <Dropdown
+          label="Change role"
+          size="md"
+          width={220}
+          staticLabel
+          options={ROLES}
+          defaultValue={["engagement-manager"]}
+        />
+      </div>
+      <div>
+        <h2 style={h2Style}>Open</h2>
+        <Dropdown
+          label="Change role"
+          size="md"
+          width={220}
+          staticLabel
+          options={ROLES}
+          defaultValue={["engagement-manager"]}
+          defaultOpen
+        />
+      </div>
+    </main>
+  ),
+};
