@@ -628,5 +628,63 @@
     --color-tooltip-text:    var(--color-brand-ocean);
     --color-scrollbar-track: var(--color-green-forest);
     --color-scrollbar-thumb: var(--color-green-snow);
+
+    /* Component-level dark tokens — must mirror the [data-theme="dark"] block,
+       otherwise a dark-OS consumer with no explicit data-theme gets a broken
+       half-dark UI (dark surfaces, light components). */
+    --color-button-primary-bg:           var(--color-green-lime);
+    --color-button-primary-bg-hover:     var(--color-green-lime-hover);
+    --color-button-primary-text:         var(--color-brand-ocean);
+    --color-button-secondary-bg:         var(--color-green-forest);
+    --color-button-secondary-bg-hover:   var(--color-brand-black);
+    --color-button-secondary-border:     var(--color-green-lime);
+    --color-button-secondary-text:       var(--color-green-lime);
+    --color-button-secondary-text-hover: var(--color-green-lime);
+    --color-button-ghost-bg:             var(--color-brand-ocean);
+    --color-button-ghost-bg-hover:       var(--color-green-forest);
+    --color-button-ghost-text:           var(--color-brand-white);
+    --color-button-sleep-bg:             var(--color-neutral-75);
+    --color-button-sleep-text:           var(--color-neutral-10);
+
+    --color-card-icon-fg:             var(--color-brand-ocean);
+    --color-card-icon-bg:             var(--color-green-lime);
+    --color-card-icon-bg-hover:       var(--color-green-lime-hover);
+    --color-card-text:                var(--color-brand-white);
+    --color-card-bg:                  var(--color-neutral-75);
+    --color-card-bg-hover:            var(--color-green-forest);
+    --color-card-small-icon-fg:       var(--color-brand-white);
+    --color-card-small-icon-bg:       var(--color-green-moss);
+    --color-card-small-icon-bg-hover: var(--color-green-moss);
+    --color-card-small-text:          var(--color-brand-white);
+    --color-card-small-bg:            var(--color-brand-black);
+    --color-card-small-bg-hover:      var(--color-green-forest);
+
+    --color-toggle-content-track:          var(--color-neutral-75);
+    --color-toggle-content-segment-active: var(--color-green-forest);
+    --color-toggle-content-text:           var(--color-brand-white);
+
+    --color-toggle-track-on: var(--color-green-lime);
+    --color-toggle-knob:     var(--color-brand-ocean);
+
+    --color-menu-item-bg:            var(--color-neutral-75);
+    --color-menu-item-bg-hover:      var(--color-green-forest);
+    --color-menu-item-text-hover:    var(--color-brand-white);
+    --color-menu-item-bg-selected:   var(--color-green-lime);
+    --color-menu-item-text-selected: var(--color-brand-black);
+
+    --color-select-item-bg:          var(--color-brand-black);
+    --color-select-item-border:      var(--color-brand-white);
+    --color-select-item-bg-selected: var(--color-green-pastel);
+    --color-select-item-mark:        var(--color-brand-black);
+
+    --color-slider-track:        var(--color-green-moss);
+    --color-slider-thumb:        var(--color-green-lime);
+    --color-slider-track-square: var(--color-green-pear);
+
+    --color-input-placeholder: var(--color-neutral-25);
+
+    --color-dropdown-bg: rgba(2, 39, 31, 0.85);
+
+    --color-shadow-default: rgba(151, 248, 129, 0.55);
   }
 }

@@ -643,7 +643,16 @@ generated file contains:
 1. **Primitives** as literal values in `:root`
 2. **Semantic Light** as `var()` aliases in `:root`
 3. **Semantic Dark** as `var()` aliases in `[data-theme="dark"]` — only for tokens whose alias differs from light
-4. A `@media (prefers-color-scheme: dark)` fallback mirroring the dark block
+4. A `@media (prefers-color-scheme: dark)` fallback mirroring the dark block —
+   this MUST include the **component-level** dark tokens too (button, card,
+   toggle, menu-item, select-item, slider, input, dropdown, shadow…), not just
+   the semantic ones. **If you hand-edit `[data-theme="dark"]`, mirror the same
+   change here.** A consumer that sets no explicit `data-theme` (e.g. the
+   Playbooks prototype) follows the OS via this block; if a component token is
+   missing, that consumer renders a broken half-dark UI on a dark OS (dark
+   surfaces, light components) while Storybook looks fine (it always forces
+   `data-theme="light"`). Storybook can't catch this — verify OS-dark via a
+   no-`data-theme` consumer or emulated `prefers-color-scheme`.
 5. A **COMPAT** section that forwards legacy kebab-cased names (`--bg-default`, `--button-primary-bg`, …) to the new `--color-…` authoritative names
 
 The compat layer is hand-curated in `scripts/sync-tokens.mjs` (`COMPAT` + `TYPO`
