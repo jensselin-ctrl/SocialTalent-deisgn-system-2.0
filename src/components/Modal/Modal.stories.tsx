@@ -32,11 +32,11 @@ export const CompanyGuidelinesPopup: Story = {
         <Modal
           open={open}
           onClose={() => setOpen(false)}
-          aria-label="Preview of your markdown file"
+          aria-label="Preview of your company guidelines"
           contentWidth={642}
           header={
             <PreviewHeader
-              title="Preview of your markdown file"
+              title="Preview of your company guidelines"
               onClose={() => setOpen(false)}
               action={
                 <Button variant="primary" size="md" startIcon="check">
@@ -72,11 +72,11 @@ export const WithContent: Story = {
         <Modal
           open={open}
           onClose={() => setOpen(false)}
-          aria-label="Preview of your markdown file"
+          aria-label="Preview of your company guidelines"
           contentWidth={642}
           header={
             <PreviewHeader
-              title="Preview of your markdown file"
+              title="Preview of your company guidelines"
               onClose={() => setOpen(false)}
               action={
                 <Button variant="primary" size="md" startIcon="check">
