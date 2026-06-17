@@ -29,8 +29,8 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 /**
  * The job-description preview panel — Figma "Jobdiscription window" (501:2962).
  * A white, rounded (radius/2xl) surface with three states:
- * - `ready`: a `ScrollArea` (thin scrollbar) wrapping the title + subtitle and
- *   a prose body.
+ * - `ready`: a `ScrollArea` (4px scrollbar, inset 8px from the edge per Figma)
+ *   wrapping the title + subtitle and a prose body.
  * - `thinking`: a centred `LogoLoop` (animated) while the description generates.
  * - `empty`: a centred prompt ("Please select role to see preview").
  *
@@ -54,7 +54,7 @@ export const JobDescriptionWindow = forwardRef<HTMLElement, JobDescriptionWindow
     return (
       <section ref={ref} className={clsx(styles.root, className)} {...rest}>
         {state === "ready" && (
-          <ScrollArea size="thin" className={styles.scroll}>
+          <ScrollArea size="default" className={styles.scroll}>
             <article className={styles.content}>
               {(title != null || subtitle != null) && (
                 <header className={styles.head}>

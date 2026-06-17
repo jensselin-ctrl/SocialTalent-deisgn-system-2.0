@@ -11,7 +11,8 @@
   appearance: none;
   font: inherit;
   cursor: pointer;
-  background-color: transparent;
+  /* fill is color/bg/default (#FFFFFF) per Figma 182:299 — all trigger states */
+  background-color: var(--color-bg-default);
   margin: 0;
 
   /* layout */
@@ -23,8 +24,8 @@
   min-width: 120px;
   padding: var(--space-3) var(--space-5); /* 8px / 16px */
 
-  /* surface */
-  border: 0.5px solid var(--color-border-subtle);
+  /* surface — stroke is color/border/default (#E2E2E2) per Figma 182:299 */
+  border: 0.5px solid var(--color-border-default);
   border-radius: var(--radius-md); /* 4px */
   color: var(--color-text-primary);
 
@@ -48,7 +49,9 @@
 }
 
 .trigger.open {
-  background-color: var(--color-bg-brand-subtle);
+  /* Figma 182:299 keeps the open trigger white (bg/default) — only the chevron
+     flips. Inherits the default fill; no separate open colour. */
+  background-color: var(--color-bg-default);
 }
 
 .trigger:disabled {

@@ -15,6 +15,9 @@
 .scroll {
   flex: 1;
   min-height: 0;
+  /* Pull the scrollbar 8px in from the rounded panel edge — matches Figma
+     501:2961, where the forest thumb sits in the right gutter, not flush. */
+  --scrollarea-inset: var(--space-3); /* 8px */
 }
 
 .content {

@@ -19,11 +19,13 @@
 }
 
 /* ---------- Vertical track + thumb ---------- */
+/* `--scrollarea-inset` (default 0) pulls the bar in from the edge so it can
+   sit in a gutter rather than flush against a rounded panel edge. */
 .trackY {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  top: var(--scrollarea-inset, 0);
+  right: var(--scrollarea-inset, 0);
+  bottom: var(--scrollarea-inset, 0);
   background-color: var(--scrollbar-track);
   border-radius: var(--radius-full);
   pointer-events: none;
@@ -42,9 +44,9 @@
 /* ---------- Horizontal track + thumb ---------- */
 .trackX {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: var(--scrollarea-inset, 0);
+  right: var(--scrollarea-inset, 0);
+  bottom: var(--scrollarea-inset, 0);
   background-color: var(--scrollbar-track);
   border-radius: var(--radius-full);
   pointer-events: none;

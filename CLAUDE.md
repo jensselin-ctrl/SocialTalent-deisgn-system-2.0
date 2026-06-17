@@ -252,6 +252,12 @@ npm run format            # prettier --write
   is shown), so keyboard users can scroll with arrow keys — clears axe's
   `scrollable-region-focusable`. Non-scrolling instances add no tab stop.
   Applies to every `ScrollArea` consumer (Dropdown scrolling, JobDescriptionWindow…).
+  **Gutter inset:** the track/thumb can be pulled in from the edge via the
+  `--scrollarea-inset` CSS var (default `0` = flush, unchanged for existing
+  consumers). `JobDescriptionWindow` sets it to `8px` (`space/3`) and uses
+  `size="default"` (4px) so the forest thumb sits in the right gutter rather
+  than flush + too thin against the rounded panel edge — matches Figma
+  `501:2961` (verified: 4px thumb `#124035`, 8px inset, axe clean).
 
 - **`AgentBlock` — collapsible config card (Figma "Agent blocks" `488:1325`).**
   Borderless/transparent shell (24px padding, 20px header→body gap per Figma —
@@ -323,6 +329,17 @@ npm run format            # prettier --write
   reuses `check`.
   All colours are existing mode-aware tokens, so dark mode resolves with no new
   values (verified: header bg → ocean `#02271F`, title → white).
+
+- **`Dropdown` — trigger fill + stroke aligned to Figma `182:299` (2026-06-17).**
+  The trigger surface now matches the canonical trigger frame: **stroke** is
+  `color/border/default` `#E2E2E2` (was `border/subtle` `#EDEDED`) and **fill** is
+  `color/bg/default` white in *all* states (was `transparent` default +
+  `bg/brand/subtle` pale-green when open). Figma `182:299` shows every trigger
+  state — closed, open, with count badge, typing — as white with only the
+  chevron flipping; the previous green-on-open was a code-only behaviour and was
+  removed. Verified in Storybook (border `rgb(226,226,226)`, fill
+  `rgb(255,255,255)` open + closed). The dropdown **window** (`215:243`) keeps
+  its own `border/subtle` stroke — unchanged.
 
 - **`Dropdown` — action-dropdown additions for "Change role" (`501:2915`).**
   Three changes let the existing single-select `Dropdown` cover the header's
