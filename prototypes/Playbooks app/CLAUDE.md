@@ -28,6 +28,8 @@ src/
   PlaybooksPage.module.css    Layout (content max-width 1090, 48px block gaps, responsive stack <900px)
   PlaybookEditorPage.tsx      The editor — opened by clicking a playbook card
   PlaybookEditorPage.module.css  Two-pane layout (445px config panel + fluid preview)
+  JobDescriptionDoc.tsx       The generated job post — full Figma prose, word/block reveal
+  JobDescriptionDoc.module.css  Shimmer word-reveal animation
   playbooks.data.ts           FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
   index.css                   Resets + base font/colour from design-system tokens
 ```
@@ -54,14 +56,20 @@ card (it's the only detailed page in the design).
   flat wrapping grid (`.featuredGrid`, 3-up).
 
 The **editor page** (`PlaybookEditorPage`) composes: `Sidebar` (edit-pencil
-selected); a 445px config panel = `PreviewHeader` (agent variant, "Job Post
-Playbook" + Saved status) + three `AgentBlock`s — Model & Data Choice
-(collapsed), Job Post Blocks (open → 4px-gap `ToggleOptionChat` list), Make It
-Yours (open → `ChatInput`) — divided by hairlines; and a fluid preview pane =
-`PreviewHeader` (preview variant: eye + title + "Select role" `Dropdown` +
-"Updated 15 min ago" + Deploy `Button`) over a `JobDescriptionWindow`. The
-window is `empty` ("Please select role to see preview") until a role is picked,
-then `ready`.
+selected); a **445px config panel** (white, right border) = `PreviewHeader`
+(agent variant, "Job Post Playbook" + Saved status) + three hairline-divided
+`AgentBlock`s:
+- **Model & Data Choice** — collapsed by default; opening it reveals the
+  `SearchBar` ("Search for models") + a grouped model `OptionList` (SocialTalent
+  OpenAI/Anthropic + Connect-your-own).
+- **Job Post Blocks** — open; a 4px-gap `ToggleOptionChat` list (Preferred
+  qualifications off, rest on).
+- **Make It Yours** — open; a `ChatInput` (prompt mode).
+
+The **preview pane** uses `bg/subtle` (the `PreviewHeader` there is forced
+transparent so the whole right side reads subtle) and holds a `PreviewHeader`
+(preview variant: eye + title + 8-role "Select role" `Dropdown` + "Updated 15
+min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
 
 ## Behaviour beyond the static Figma frame
 
@@ -71,6 +79,22 @@ then `ready`.
   entirely (e.g. "Select" has no owned agents, so it disappears). "All" shows
   everything. This is prototype data — the real app would scope by the signed-in
   user.
+
+- **Editor preview generation.** Picking a role in the "Select role" `Dropdown`
+  runs a phase machine: the `JobDescriptionWindow` **dissolves** out (320ms),
+  shows the **`thinking`** state (LogoLoop) for **4s**, dissolves again, then
+  shows the **`ready`** job post. The window's white surface is a persistent
+  wrapper (`.cardSurface`); only the content layer (`.dissolve`) crossfades, so
+  the background never disappears. The title mirrors the selected role; the body
+  is the fixed Figma "Engagement Manager / Stripe" content (`404:2687`) so any
+  role generates the same post (prototype).
+- **Job-post reveal (`JobDescriptionDoc`).** The full prose (h3/h4/p/ul·li) is
+  mounted at once and revealed by CSS only — each word (and each whole list item,
+  so the bullet never precedes its text) fades in from the brand colour and
+  settles to the text colour, the leading edge sweeping like ThinkingAgent's
+  shimmer. Pure CSS `animation-delay` (8ms × index) — no per-tick React, so the
+  ScrollArea never recomputes mid-reveal (a char-by-char JS version thrashed it
+  to ~12 chars/sec). Respects `prefers-reduced-motion` (shows everything).
 
 ## Notes / fidelity
 

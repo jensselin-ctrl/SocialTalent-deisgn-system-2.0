@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background-color: var(--color-bg-default);
+  background-color: var(--color-bg-subtle);
 }
 
 .previewBody {
@@ -47,12 +47,36 @@
   padding: 0 var(--space-7) var(--space-7); /* 0 24 24 */
 }
 
-/* JobDescriptionWindow fills the body; give it a visible edge on the
-   same-coloured panel. */
-.previewBody > * {
+/* Persistent window surface — white card with the edge. This does NOT fade, so
+   the window background stays put while only the content dissolves. */
+.cardSurface {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  background-color: var(--color-bg-default);
   border: 0.5px solid var(--color-border-default);
+  border-radius: var(--radius-2xl); /* 16px */
+  overflow: hidden;
+}
+
+/* Dissolve wrapper — opacity crossfade of the CONTENT only (the JobDescription
+   window inside shares the same bg, so the surface appears to stay). */
+.dissolve {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  transition: opacity var(--dissolve-ms, 320ms) ease;
+}
+
+.dissolve > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dissolve {
+    transition: none;
+  }
 }
 
 @media (max-width: 900px) {

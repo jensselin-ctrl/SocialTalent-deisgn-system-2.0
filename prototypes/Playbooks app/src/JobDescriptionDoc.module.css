@@ -1,0 +1,45 @@
+/* Word reveal — each word fades in from the brand shimmer colour and settles to
+   the inherited text colour. The per-word --i drives a staggered delay, so the
+   emerald (lime in dark) leading edge sweeps through like ThinkingAgent. */
+/* Words (prose) and blocks (list items) share the same reveal: fade in from the
+   brand shimmer colour, settling to the inherited text colour. The per-element
+   --i drives a staggered delay so the emerald (lime in dark) edge sweeps
+   through like ThinkingAgent. List items reveal as a whole block so the bullet
+   and its text appear together. */
+.word,
+.block {
+  --jd-shimmer: var(--color-brand-emerald);
+  opacity: 0;
+  animation: jd-word 420ms ease forwards;
+  animation-delay: calc(var(--i, 0) * 8ms);
+}
+
+@keyframes jd-word {
+  from {
+    opacity: 0;
+    color: var(--jd-shimmer);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global([data-theme="dark"]) .word,
+:global([data-theme="dark"]) .block {
+  --jd-shimmer: var(--color-green-lime);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .word,
+  :global(:root:not([data-theme="light"])) .block {
+    --jd-shimmer: var(--color-green-lime);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .block {
+    opacity: 1;
+    animation: none;
+  }
+}
