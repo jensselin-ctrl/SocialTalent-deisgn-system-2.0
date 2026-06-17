@@ -35,6 +35,7 @@
 
 /* ---------- Small ---------- */
 .small {
+  position: relative; /* anchors the hover arrow in the right padding zone */
   flex-direction: row;
   align-items: flex-start;
   gap: var(--space-7); /* 24px */
@@ -88,6 +89,24 @@
 
 .featured:hover .arrow,
 .featured:focus-visible .arrow {
+  opacity: 1;
+}
+
+/* Small-block hover arrow (Figma 523:719) — 12px arrow-right revealed top-right.
+   Absolutely positioned in the right padding zone, so it adds no layout shift
+   and never overlaps the text. */
+.arrowSmall {
+  position: absolute;
+  top: var(--space-4); /* 12px — aligns with the content top (items-start) */
+  right: var(--space-4); /* 12px */
+  flex-shrink: 0;
+  color: var(--card-small-text);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.small:hover .arrowSmall,
+.small:focus-visible .arrowSmall {
   opacity: 1;
 }
 

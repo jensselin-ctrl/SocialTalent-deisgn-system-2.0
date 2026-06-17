@@ -82,7 +82,10 @@
 }
 
 .dot-success {
-  background-color: var(--color-bg-brand); /* emerald #147D5C */
+  /* Figma authors the status dot with color/button/primary/bg — emerald in
+     light, Lime in dark. (bg/brand stays emerald in dark and is near-invisible
+     on the ocean bg, which is why the dot disappeared in dark mode.) */
+  background-color: var(--color-button-primary-bg);
 }
 
 .statusLabel {

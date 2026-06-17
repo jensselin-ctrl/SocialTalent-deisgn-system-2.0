@@ -158,7 +158,7 @@ export const MakeItYoursSaved: Story = {
               }}
             >
               <span
-                style={{ width: 8, height: 8, borderRadius: 9999, backgroundColor: "var(--color-bg-brand)" }}
+                style={{ width: 8, height: 8, borderRadius: 9999, backgroundColor: "var(--color-button-primary-bg)" }}
                 aria-hidden
               />
               Customisation saved

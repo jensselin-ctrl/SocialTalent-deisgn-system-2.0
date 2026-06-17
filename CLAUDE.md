@@ -195,11 +195,12 @@ npm run format            # prettier --write
   Root is `inline-flex` (hugs content); segments are `flex: 0 0 auto` so the
   fixed width holds — note that dropping it into a **flex column** parent
   blockifies + stretches it, so set `align-items: flex-start` on such a parent
-  (the Variants story does). **Light-only** — Figma has no dark frame; the three
-  new `--color-toggle-content-*` tokens live in `:root` only. The text token
-  pins to the `brand-ocean` primitive (NOT the mode-flipping `button/ghost/text`)
-  so it stays readable on the light track if rendered in dark mode. Verified:
-  204×28px, all tokens match Figma, axe 0 violations.
+  (the Variants story does). **Changes in dark mode** (Figma `532:2625` has a
+  dark resolution): the `[data-theme=dark]` block re-points the three
+  `--color-toggle-content-*` tokens — track → `neutral-75`, active segment →
+  `green-forest`, text → `brand-white`. Light is track `neutral-2-5` / segment
+  `green-pistache` / text `brand-ocean`. Verified in both modes (computed +
+  screenshot): 204×28px, all tokens match Figma, axe 0 violations.
 
 - **`Modal` — centred dialog (Figma "Company guidelines popup" `550:2277`).**
   Portals a scrim + rounded (`radius/2xl`) white panel (default 900×810,
@@ -306,8 +307,11 @@ npm run format            # prettier --write
   `accent/sm` title + optional `control` slot) and a right region that is
   *either* `meta` text + an `action` slot (the "Preview" `497:561` / "tt"
   `509:607` variants — "Updated 15 min ago" + a primary Deploy/Approve `Button`)
-  *or* a `status` dot + label (the "Header agent" `496:1034` variant — emerald
-  dot + "Saved"). `status`, when set, replaces `meta`/`action`. `icon` defaults
+  *or* a `status` dot + label (the "Header agent" `496:1034` variant — a
+  success dot + "Saved"). The dot uses `color/button/primary/bg` (per Figma) —
+  emerald in light, **Lime in dark**; do NOT use `bg/brand` (it stays emerald in
+  dark and is near-invisible on the ocean header). `status`, when set, replaces
+  `meta`/`action`. `icon` defaults
   to the `show` glyph; pass `null` to omit (the agent header has no icon). Root
   is a `<header>` (no banner-landmark conflict inside the story's `<main>`).
   Padding: Figma's left-block variants add 80px right padding (`space/12`) to
@@ -357,13 +361,26 @@ npm run format            # prettier --write
   Mirrors Figma "Playbook option blocks" (`512:2130`/`523:720`). Renders a
   `<button>` with a circular icon badge + title + description. `featured` =
   grey card (`card/bg`), leaf-green badge, h6 title; on hover the bg → frost,
-  badge → emerald, and an `arrow-right` reveals top-right (always in the DOM,
+  badge → emerald, and a 24px `arrow-right` reveals top-right (always in the DOM,
   `opacity` toggled to avoid layout shift). `small` = white horizontal row,
   frost badge (dark glyph), accent/sm title; on hover bg → snow, badge →
-  pastel. The badge glyph is **20px on `featured` (44px circle), 16px on
+  pastel, and (per Figma `523:719`) a **12px `arrow-right` reveals at the
+  top-right** — `--card-small-text` (`#1d1d1b`), **absolutely positioned inside
+  the right padding (12/12)** so it adds no layout shift and never overlaps the
+  text (the text content box ends exactly where the arrow begins). The badge
+  glyph is **20px on `featured` (44px circle), 16px on
   `small` (40px circle)** — both with 12px (`space/4`) badge padding. Introduced the first `card/*` tokens — all map to existing
   primitives (`#f3f3f2` = `neutral-2-5`, `#ebf5eb` = `green-frost`, `#c2f4c4`
-  = `green-pastel`, `#f2f6f2` = `green-snow`), light-only (no dark frame yet).
+  = `green-pastel`, `#f2f6f2` = `green-snow`).
+  **The component DOES change in dark mode** (Figma `512:2131` has a dark
+  resolution — confirmed by resolving that node in dark via `get_variable_defs`).
+  The `[data-theme=dark]` block re-points every `--color-card-*` to a different
+  primitive: featured → `neutral-75` card / `green-lime` badge (`green-lime-hover`
+  on hover) / `brand-white` text / `brand-ocean` glyph, card-hover → `green-forest`;
+  small → `brand-black` card / `green-moss` badge (moss on hover too) /
+  `brand-white` text + glyph, card-hover → `green-forest`. The kebab COMPAT
+  forwards (`--card-*`) resolve to these automatically under `[data-theme=dark]`.
+  Verified via computed styles + screenshots in both modes.
   `accent/sm` has no font token, so the small title is composed from
   primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
 
@@ -725,10 +742,12 @@ without credentials.
 
 
 - **Designer task:** add dark-mode preview frames for tooltip, dropdown,
-  menuItem, slider, selectItem, sidebar, toggle — useful for spot-checking
+  menuItem, slider, selectItem, sidebar — useful for spot-checking
   visually, though the variable system now resolves dark values regardless.
-  Toggle currently has no dark frame, so `--color-toggle-{track-on,track-off,knob}`
-  intentionally inherit their light values (emerald / neutral-50 / white).
+  **Toggle now HAS a dark resolution** (`470:526` in dark): ON track → Lime,
+  knob → Ocean, OFF track unchanged (neutral-50) — added to the
+  `[data-theme=dark]` block. Likewise `card/*` (`512:2131`) and
+  `toggle/content/*` (`532:2625`) now have verified dark resolutions.
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.

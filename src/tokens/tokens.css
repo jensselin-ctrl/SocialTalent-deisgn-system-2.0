@@ -511,6 +511,38 @@
   --color-button-sleep-bg:   var(--color-neutral-75);
   --color-button-sleep-text: var(--color-neutral-10);
 
+  /* ---------- Component: Card / Playbook option (dark) ----------
+     Verified against the dark-mode "Playbook option blocks" frame (512:2131
+     resolved in dark). The card DOES change in dark mode — featured goes
+     neutral-75 card / lime badge / white text; small goes black card / moss
+     badge / white text. */
+  --color-card-icon-fg:             var(--color-brand-ocean);
+  --color-card-icon-bg:             var(--color-green-lime);
+  --color-card-icon-bg-hover:       var(--color-green-lime-hover);
+  --color-card-text:                var(--color-brand-white);
+  --color-card-bg:                  var(--color-neutral-75);
+  --color-card-bg-hover:            var(--color-green-forest);
+
+  --color-card-small-icon-fg:       var(--color-brand-white);
+  --color-card-small-icon-bg:       var(--color-green-moss);
+  --color-card-small-icon-bg-hover: var(--color-green-moss);
+  --color-card-small-text:          var(--color-brand-white);
+  --color-card-small-bg:            var(--color-brand-black);
+  --color-card-small-bg-hover:      var(--color-green-forest);
+
+  /* ---------- Component: Segmented toggle (dark) ----------
+     Verified against "Toggle of content" (532:2625) resolved in dark: track
+     → neutral-75, active segment → forest, text → white (ghost-text). */
+  --color-toggle-content-track:          var(--color-neutral-75);
+  --color-toggle-content-segment-active: var(--color-green-forest);
+  --color-toggle-content-text:           var(--color-brand-white);
+
+  /* ---------- Component: Toggle (dark) ----------
+     Verified against 470:526 in dark: the ON track goes Lime and the knob goes
+     Ocean (dark knob on the bright track). track-off (neutral-50) is unchanged. */
+  --color-toggle-track-on: var(--color-green-lime);
+  --color-toggle-knob:     var(--color-brand-ocean);
+
   /* ---------- Component: Tooltip (dark — INVERTED per Figma) ---------- */
   --color-tooltip-bg:   var(--color-green-snow);
   --color-tooltip-text: var(--color-brand-ocean);

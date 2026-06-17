@@ -55,6 +55,9 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
           <p className={styles.title}>{title}</p>
           {description != null && <p className={styles.desc}>{description}</p>}
         </div>
+        {variant === "small" && (
+          <Icon name="arrow-right" size={12} className={styles.arrowSmall} decorative />
+        )}
       </button>
     );
   },

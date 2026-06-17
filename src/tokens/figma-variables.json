@@ -52,6 +52,11 @@
         "nodeId": "470:526",
         "name": "Toggle / main frame",
         "mode": "light"
+      },
+      {
+        "nodeId": "512:2131",
+        "name": "Playbook option blocks / main frame",
+        "mode": "light"
       }
     ],
     "method": "get_variable_defs per node \u2014 values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
@@ -195,7 +200,8 @@
         },
         "subtle": {
           "light": "#EDEDED",
-          "dark": "???"
+          "dark": "#124035",
+          "_dark_note": "Confirmed via the dark-mode Buttons frame (305:488) — Forest."
         },
         "strong": {
           "light": "#545452",
@@ -408,19 +414,69 @@
     "toggle": {
       "trackOn": {
         "light": "#147D5C",
-        "dark": "???",
+        "dark": "#97F881",
         "_figmaName": "color/toggle/track/on"
       },
       "trackOff": {
         "light": "#8A8A89",
-        "dark": "???",
+        "dark": "#8A8A89",
         "_figmaName": "color/toggle/track/off"
       },
       "knob": {
         "light": "#FFFFFF",
-        "dark": "???",
+        "dark": "#02271F",
         "_figmaName": "color/toggle/knob"
-      }
+      },
+      "_note": "Dark resolutions verified by resolving 470:526 in dark — ON track → Lime, knob → Ocean, OFF track unchanged (neutral-50)."
+    },
+    "toggleContent": {
+      "track": {
+        "light": "#F3F3F2",
+        "dark": "#545452",
+        "_figmaName": "color/toggle/content/track"
+      },
+      "segmentActive": {
+        "light": "#CBE8C5",
+        "dark": "#124035",
+        "_figmaName": "color/toggle/content/segment/active"
+      },
+      "text": {
+        "light": "#02271F",
+        "dark": "#FFFFFF",
+        "_figmaName": "color/button/ghost/text — the segment label colour"
+      },
+      "_note": "Toggle of content (532:2625, SegmentedToggle). DOES change in dark mode: track → neutral-75, active segment → forest, text → white. Dark resolutions verified by resolving 532:2625 in dark."
+    },
+    "card": {
+      "iconFg": {
+        "light": "#FFFFFF",
+        "dark": "#02271F"
+      },
+      "iconBg": {
+        "default": { "light": "#00A75D", "dark": "#97F881" },
+        "hover": { "light": "#147D5C", "dark": "#88FF00" }
+      },
+      "bg": {
+        "default": { "light": "#F3F3F2", "dark": "#545452" },
+        "hover": { "light": "#EBF5EB", "dark": "#124035" }
+      },
+      "text": {
+        "light": "#02271F",
+        "dark": "#FFFFFF"
+      },
+      "small": {
+        "iconFg": { "light": "#1D1D1B", "dark": "#FFFFFF" },
+        "iconBg": {
+          "default": { "light": "#EBF5EB", "dark": "#659A7E" },
+          "hover": { "light": "#C2F4C4", "dark": "#659A7E" }
+        },
+        "bg": {
+          "default": { "light": "#FFFFFF", "dark": "#1D1D1B" },
+          "hover": { "light": "#F2F6F2", "dark": "#124035" }
+        },
+        "text": { "light": "#1D1D1B", "dark": "#FFFFFF" }
+      },
+      "_note": "Playbook option blocks (512:2131, PlaybookOption). The component DOES change in dark mode — featured: neutral-75 card / lime badge (lime-hover on hover) / white text / ocean glyph; small: black card / moss badge / white text + glyph; both hover to a forest card. Dark resolutions verified by resolving 512:2131 in dark mode."
     }
   },
   "typography": {
