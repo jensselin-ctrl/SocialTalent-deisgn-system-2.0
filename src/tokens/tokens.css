@@ -527,7 +527,7 @@
   --color-card-small-icon-bg:       var(--color-green-moss);
   --color-card-small-icon-bg-hover: var(--color-green-moss);
   --color-card-small-text:          var(--color-brand-white);
-  --color-card-small-bg:            var(--color-brand-black);
+  --color-card-small-bg:            var(--color-brand-ocean);
   --color-card-small-bg-hover:      var(--color-green-forest);
 
   /* ---------- Component: Segmented toggle (dark) ----------
@@ -656,7 +656,7 @@
     --color-card-small-icon-bg:       var(--color-green-moss);
     --color-card-small-icon-bg-hover: var(--color-green-moss);
     --color-card-small-text:          var(--color-brand-white);
-    --color-card-small-bg:            var(--color-brand-black);
+    --color-card-small-bg:            var(--color-brand-ocean);
     --color-card-small-bg-hover:      var(--color-green-forest);
 
     --color-toggle-content-track:          var(--color-neutral-75);

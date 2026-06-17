@@ -377,7 +377,7 @@ npm run format            # prettier --write
   The `[data-theme=dark]` block re-points every `--color-card-*` to a different
   primitive: featured → `neutral-75` card / `green-lime` badge (`green-lime-hover`
   on hover) / `brand-white` text / `brand-ocean` glyph, card-hover → `green-forest`;
-  small → `brand-black` card / `green-moss` badge (moss on hover too) /
+  small → `brand-ocean` card / `green-moss` badge (moss on hover too) /
   `brand-white` text + glyph, card-hover → `green-forest`. The kebab COMPAT
   forwards (`--card-*`) resolve to these automatically under `[data-theme=dark]`.
   Verified via computed styles + screenshots in both modes.

@@ -471,7 +471,7 @@
           "hover": { "light": "#C2F4C4", "dark": "#659A7E" }
         },
         "bg": {
-          "default": { "light": "#FFFFFF", "dark": "#1D1D1B" },
+          "default": { "light": "#FFFFFF", "dark": "#02271F" },
           "hover": { "light": "#F2F6F2", "dark": "#124035" }
         },
         "text": { "light": "#1D1D1B", "dark": "#FFFFFF" }
