@@ -262,6 +262,14 @@
   --color-toggle-track-off: var(--color-neutral-50);
   --color-toggle-knob:      var(--color-brand-white);
 
+  /* ---------- Component: Segmented toggle (Figma "Toggle of content" 532:2625) ----------
+     Light-only — no dark frame yet. Text pins to the ocean primitive (NOT the
+     mode-flipping ghost-text token) so it stays readable on the light track in
+     dark mode, where the track/active tokens inherit their light values. */
+  --color-toggle-content-track:          var(--color-neutral-2-5);
+  --color-toggle-content-segment-active: var(--color-green-pistache);
+  --color-toggle-content-text:           var(--color-brand-ocean);
+
   /* ---------- Component: Card / Playbook option ---------- */
   --color-card-icon-fg:             var(--color-brand-white);
   --color-card-icon-bg:             var(--color-green-leaf);
@@ -372,6 +380,10 @@
   --card-small-text:          var(--color-card-small-text);
   --card-small-bg:            var(--color-card-small-bg);
   --card-small-bg-hover:      var(--color-card-small-bg-hover);
+
+  --toggle-content-track:          var(--color-toggle-content-track);
+  --toggle-content-segment-active: var(--color-toggle-content-segment-active);
+  --toggle-content-text:           var(--color-toggle-content-text);
 
   --tooltip-bg:    var(--color-tooltip-bg);
   --tooltip-text:  var(--color-tooltip-text);

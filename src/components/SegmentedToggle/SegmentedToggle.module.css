@@ -1,0 +1,32 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: var(--space-1); /* 2px */
+  border-radius: var(--radius-md); /* 4px */
+  background-color: var(--toggle-content-track);
+}
+
+.segment {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4); /* 4px 12px */
+  border: none;
+  border-radius: var(--radius-md); /* 4px */
+  background-color: transparent;
+  color: var(--toggle-content-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-label-sm-size); /* 12px */
+  line-height: var(--font-label-sm-lh); /* 16px */
+  font-weight: var(--font-label-sm-weight); /* 500 */
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.segmentActive {
+  background-color: var(--toggle-content-segment-active);
+  cursor: default;
+}

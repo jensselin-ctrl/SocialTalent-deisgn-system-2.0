@@ -94,6 +94,12 @@ export type { SidebarProps, SidebarItemProps } from "./components/Sidebar";
 export { ToggleOptionChat } from "./components/ToggleOptionChat";
 export type { ToggleOptionChatProps } from "./components/ToggleOptionChat";
 
+export { SegmentedToggle } from "./components/SegmentedToggle";
+export type {
+  SegmentedToggleProps,
+  SegmentedToggleOption,
+} from "./components/SegmentedToggle";
+
 export { PlaybookOption } from "./components/PlaybookOption";
 export type { PlaybookOptionProps, PlaybookOptionVariant } from "./components/PlaybookOption";
 

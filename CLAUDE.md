@@ -181,8 +181,25 @@ npm run format            # prettier --write
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
+| `SegmentedToggle` | ✓ | `Components/SegmentedToggle/Variants`, `…/Uncontrolled`, `…/ThreeSegmentsHug` | `532:2625` ("Toggle of content" — "All active" `532:2624` + "My playbooks active" `532:2623`) |
 
 ### Behaviour beyond Figma
+
+- **`SegmentedToggle` — segmented single-select control (Figma "Toggle of
+  content" `532:2625`).** A pistache-filled active segment on a neutral
+  (`neutral-2-5`) track, 2px track padding, 4px radius, segments 100px wide by
+  default (`segmentWidth` prop; pass `null` to hug content). Built generically
+  (2+ `options`), controlled (`value`) or uncontrolled (`defaultValue`, defaults
+  to the first option). Implemented as a `radiogroup` with roving focus
+  (Arrow/Home/End move + select, click selects) — same pattern as `OptionList`.
+  Root is `inline-flex` (hugs content); segments are `flex: 0 0 auto` so the
+  fixed width holds — note that dropping it into a **flex column** parent
+  blockifies + stretches it, so set `align-items: flex-start` on such a parent
+  (the Variants story does). **Light-only** — Figma has no dark frame; the three
+  new `--color-toggle-content-*` tokens live in `:root` only. The text token
+  pins to the `brand-ocean` primitive (NOT the mode-flipping `button/ghost/text`)
+  so it stays readable on the light track if rendered in dark mode. Verified:
+  204×28px, all tokens match Figma, axe 0 violations.
 
 - **`Modal` — centred dialog (Figma "Company guidelines popup" `550:2277`).**
   Portals a scrim + rounded (`radius/2xl`) white panel (default 900×810,
