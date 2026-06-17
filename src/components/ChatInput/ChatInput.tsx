@@ -276,7 +276,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
 
   return (
     <div className={clsx(styles.wrap, className)} {...rest}>
-      <div className={styles.box}>
+      <div className={clsx(styles.box, (hasText || recording || hasAttachments) && styles.active)}>
         <div className={styles.inner}>
           {attachments && attachments.length > 0 && (
             <div className={styles.attachments}>

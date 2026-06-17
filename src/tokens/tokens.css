@@ -161,7 +161,7 @@
   --color-border-default:          var(--color-neutral-10);
   --color-border-subtle:           var(--color-neutral-5);
   --color-border-strong:           var(--color-neutral-75);
-  --color-border-focus:            var(--color-brand-emerald);
+  --color-border-focus:            var(--color-green-moss);
   --color-border-brand:            var(--color-brand-emerald);
   --color-border-interactive:      var(--color-neutral-75);
   --color-border-interactive-hover:var(--color-brand-black);

@@ -1,6 +1,8 @@
 import {
   forwardRef,
   useId,
+  useState,
+  type ChangeEvent,
   type TextareaHTMLAttributes,
 } from "react";
 import { ScrollArea } from "../ScrollArea";
@@ -35,18 +37,43 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * ScrollArea overlaying the native scrollbar.
  */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, hint, size = "default", error = false, id, className, disabled, ...rest },
+  {
+    label,
+    hint,
+    size = "default",
+    error = false,
+    id,
+    className,
+    disabled,
+    value,
+    defaultValue,
+    onChange,
+    ...rest
+  },
   ref,
 ) {
   const reactId = useId();
   const taId = id ?? reactId;
   const hintId = hint ? `${taId}-hint` : undefined;
 
+  // Track content so the border switches to the focus (moss) stroke when filled
+  // — even unfocused — per Figma 266:1116 ("Filled"). Observes value only.
+  const isControlled = value !== undefined;
+  const [internalFilled, setInternalFilled] = useState<boolean>(Boolean(defaultValue));
+  const filled = isControlled ? String(value ?? "").length > 0 : internalFilled;
+  const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    if (!isControlled) setInternalFilled(e.target.value.length > 0);
+    onChange?.(e);
+  };
+
   const inner = (
     <textarea
       ref={ref}
       id={taId}
       disabled={disabled}
+      value={value}
+      defaultValue={defaultValue}
+      onChange={handleChange}
       aria-describedby={hintId}
       aria-invalid={error || undefined}
       className={styles.textarea}
@@ -61,7 +88,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           {label}
         </label>
       )}
-      <div className={clsx(styles.field, styles[size], disabled && styles.disabled)}>
+      <div className={clsx(styles.field, styles[size], filled && styles.filled, disabled && styles.disabled)}>
         {size === "extended" ? (
           <ScrollArea size="thin" style={{ flex: "1 1 0", height: "100%", width: "100%" }}>
             {inner}

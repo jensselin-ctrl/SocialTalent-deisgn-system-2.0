@@ -17,6 +17,14 @@
   box-sizing: border-box;
 }
 
+/* Stroke turns to the focus (moss) colour while focused or active (has text,
+   recording, or an attachment) — matches Figma 330:1503 where Default/Variant4
+   are border/default and Send/Record/Variant5 are border/focus. */
+.box:focus-within,
+.box.active {
+  border-color: var(--color-border-focus);
+}
+
 .inner {
   display: flex;
   flex: 1 0 0;

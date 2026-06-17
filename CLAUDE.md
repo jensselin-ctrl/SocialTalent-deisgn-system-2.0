@@ -259,6 +259,37 @@ npm run format            # prettier --write
   than flush + too thin against the rounded panel edge — matches Figma
   `501:2961` (verified: 4px thumb `#124035`, 8px inset, axe clean).
 
+- **Text-field strokes — resting `border/default` + focus/filled `border/focus`
+  (moss) (2026-06-17).** `SearchBar` (`431:1045`), `Input`/`Textarea`
+  (`266:1116`) and `ChatInput` (`330:1503`) all share one stroke rule in Figma:
+  **resting/empty = `border/default` `#E2E2E2`; focused OR has-content =
+  `border/focus` (moss `#659A7E`); disabled = `border/subtle` `#EDEDED`.**
+  Previously these used the darker `border/strong` `#545452` at rest and had **no
+  focus stroke at all** (the focus-state border was missed on the first pass —
+  it lives on the component, it is NOT the planned global focus *ring*). Now:
+  - The bordered element gets `:focus-within → border/focus` (CSS-only, covers
+    live focus), **plus** a content class so the stroke also turns moss when
+    **filled but unfocused** (this is what makes the static "has value" story
+    states match Figma): `SearchBar.filled` (from its `hasValue`),
+    `Input`/`Textarea` `.filled` (a non-invasive value observer — tracks
+    content without seizing control of the native input; preserves the
+    error=hint-only + disabled behaviours), `ChatInput.active`
+    (`hasText || recording || hasAttachments`).
+  - Disabled is guarded (`.filled:not(.disabled)`; disabled inputs can't be
+    `:focus-within`) so it keeps the muted subtle border.
+  - `SearchBar` typed-text colour stays `border/strong` `#545452` (that's text,
+    not stroke). Verified all four in Storybook (empty grey / focused MOSS /
+    filled MOSS / disabled subtle), typecheck clean.
+
+- **`SearchBar` — `fullWidth` prop + search-input hygiene.** `fullWidth` makes
+  the bar fill its container (`display:flex; width:100%`) instead of the
+  standalone 320px — used in the "Model & data" `AgentBlock` body so it aligns
+  with the `OptionList` below it (Figma `494:928` is `w-full`); default off, so
+  the standalone 320px is unchanged. Also: search queries aren't prose, so the
+  `<input>` defaults to `spellCheck={false}` + `autoComplete`/`autoCorrect`/
+  `autoCapitalize="off"` (set before `{...rest}`, so consumers can override) —
+  kills the browser's red spell-check squiggle on typed search text.
+
 - **`AgentBlock` — collapsible config card (Figma "Agent blocks" `488:1325`).**
   Borderless/transparent shell (24px padding, 20px header→body gap per Figma —
   the body's direct children are also 20px apart) with a header (title `accent/sm`
@@ -618,6 +649,10 @@ the next pull from Figma doesn't blow them away.
 - `--text-primary` light: `#1D1D1B`, dark: `#FFFFFF`
 - `--bg-default` light: `#FFFFFF`, dark: `#02271F` (Ocean)
 - `--surface-action` light + dark: `#147D5C` (Emerald — same per Figma)
+- `--color-border-focus` light: `#659A7E` (**Moss** — changed from Emerald
+  `#147D5C` on 2026-06-17, confirmed via input + login frames), dark: `#00A75D`
+  (Leaf). This is the active-stroke colour for text fields (see the input
+  focus-stroke note below).
 - `--button-primary-bg` light: `#147D5C` Emerald, dark: `#97F881` **Lime**
 - `--button-primary-text` light: `#FFFFFF`, dark: `#02271F` (dark text on light bg)
 - `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
@@ -774,6 +809,14 @@ without credentials.
   knob → Ocean, OFF track unchanged (neutral-50) — added to the
   `[data-theme=dark]` block. Likewise `card/*` (`512:2131`) and
   `toggle/content/*` (`532:2625`) now have verified dark resolutions.
+  **2026-06-17 MCP sync:** frame `142:1638` (small components) was in dark mode,
+  so the previously-`???` dark resolutions for `tooltip/*`, `scrollbar/*`,
+  `slider/*`, `bg/brandSubtle`, `border/default`, `button/ghost/bgHover`,
+  `icon/default`, `icon/brand`, `shadow/default` are now filled in
+  `figma-variables.json` (tokens.css already rendered them correctly — these
+  were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
+  dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
+  the REST sync to confirm).
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.

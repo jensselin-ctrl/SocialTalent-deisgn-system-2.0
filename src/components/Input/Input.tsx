@@ -2,6 +2,7 @@ import {
   forwardRef,
   useId,
   useState,
+  type ChangeEvent,
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
@@ -48,7 +49,20 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * dropdown-trigger styling pass `endIcon={<Icon name="dropdown-arrow-down" />}`.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, type = "text", endIcon, error = false, id, className, disabled, ...rest },
+  {
+    label,
+    hint,
+    type = "text",
+    endIcon,
+    error = false,
+    id,
+    className,
+    disabled,
+    value,
+    defaultValue,
+    onChange,
+    ...rest
+  },
   ref,
 ) {
   const reactId = useId();
@@ -59,6 +73,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const isPassword = type === "password";
   const renderedType = isPassword ? (revealed ? "text" : "password") : type;
 
+  // Track whether the field has content so the border can switch to the focus
+  // (moss) stroke when filled — even unfocused — per Figma 266:1116 ("Filled").
+  // Observes the value without taking over control of the input.
+  const isControlled = value !== undefined;
+  const [internalFilled, setInternalFilled] = useState<boolean>(Boolean(defaultValue));
+  const filled = isControlled ? String(value ?? "").length > 0 : internalFilled;
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (!isControlled) setInternalFilled(e.target.value.length > 0);
+    onChange?.(e);
+  };
+
   return (
     <div className={clsx(styles.root, className)}>
       {label && (
@@ -66,12 +91,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {label}
         </label>
       )}
-      <div className={clsx(styles.field, disabled && styles.disabled)}>
+      <div className={clsx(styles.field, filled && styles.filled, disabled && styles.disabled)}>
         <input
           ref={ref}
           id={inputId}
           type={renderedType}
           disabled={disabled}
+          value={value}
+          defaultValue={defaultValue}
+          onChange={handleChange}
           aria-describedby={hintId}
           aria-invalid={error || undefined}
           className={styles.input}

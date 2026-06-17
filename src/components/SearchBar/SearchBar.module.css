@@ -7,9 +7,25 @@
   width: 320px;
   padding: var(--space-3) var(--space-5); /* 8 / 16 */
   background-color: var(--color-bg-default);
-  border: 0.5px solid var(--color-border-strong);
+  border: 0.5px solid var(--color-border-default);
   border-radius: 5px; /* Figma authored 5px — not on the radius scale */
   font-family: var(--font-sans);
+}
+
+/* Stroke turns to the focus colour (moss) while focused OR filled — matches
+   Figma 431:1045 (Ready-to-type / Typing / TApplied states are border/focus,
+   only the empty resting "start" state is border/default). */
+.root:focus-within,
+.root.filled:not(.disabled) {
+  border-color: var(--color-border-focus);
+}
+
+/* Fill the container instead of the standalone 320px — used when the search
+   bar sits in a sized column (e.g. the "Model & data" AgentBlock body, Figma
+   494:928 is `w-full`) so it aligns with the OptionList below it. */
+.fullWidth {
+  display: flex;
+  width: 100%;
 }
 
 .icon {
@@ -41,6 +57,11 @@
 .input::placeholder {
   color: var(--color-input-placeholder);
   opacity: 1;
+}
+
+/* Disabled search bar keeps the resting (default) stroke — never the focus colour. */
+.disabled {
+  cursor: not-allowed;
 }
 
 /* Suppress the native ::-webkit-search-cancel-button — we render our own X. */

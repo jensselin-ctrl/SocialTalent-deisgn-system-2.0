@@ -17,6 +17,9 @@ export interface SearchBarProps
   /** Called when the X clear button is clicked. If you control `value`,
    *  reset it in the handler; otherwise the internal state clears. */
   onClear?: () => void;
+  /** Stretch to fill the container instead of the standalone 320px. Use when
+   *  the bar sits in a sized column (e.g. the "Model & data" AgentBlock body). */
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -45,6 +48,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
     onChange,
     placeholder = "Search",
     disabled,
+    fullWidth,
     className,
     ...rest
   },
@@ -75,10 +79,20 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
   }, [isControlled, onClear]);
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div
+      className={clsx(
+        styles.root,
+        fullWidth && styles.fullWidth,
+        hasValue && styles.filled,
+        disabled && styles.disabled,
+        className,
+      )}
+    >
       <span className={styles.icon} aria-hidden>
         <Icon name="search" size={16} />
       </span>
+      {/* Search queries aren't prose — suppress the browser's spell-check
+          squiggle, autocorrect, autocapitalise and autofill. Overridable via rest. */}
       <input
         ref={inputRef}
         type="search"
@@ -87,6 +101,10 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
         placeholder={placeholder}
         disabled={disabled}
         className={styles.input}
+        spellCheck={false}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
         {...rest}
       />
       {clearable && hasValue && !disabled && (

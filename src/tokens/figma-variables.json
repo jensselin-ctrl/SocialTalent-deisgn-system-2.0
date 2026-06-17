@@ -152,7 +152,7 @@
         },
         "brandSubtle": {
           "light": "#EBF5EB",
-          "dark": "???"
+          "dark": "#124035"
         }
       },
       "text": {
@@ -185,18 +185,18 @@
       "icon": {
         "default": {
           "light": "#1D1D1B",
-          "dark": "???"
+          "dark": "#FFFFFF"
         },
         "brand": {
           "light": "#00A75D",
-          "dark": "???",
+          "dark": "#00A75D",
           "_note": "Light value matches dark brand text \u2014 may be intentionally identical in both modes."
         }
       },
       "border": {
         "default": {
           "light": "#E2E2E2",
-          "dark": "???"
+          "dark": "#545452"
         },
         "subtle": {
           "light": "#EDEDED",
@@ -212,8 +212,9 @@
           "dark": "#C1C1C1"
         },
         "focus": {
-          "light": "#147D5C",
-          "dark": "#00A75D"
+          "light": "#659A7E",
+          "dark": "#00A75D",
+          "_note": "Light changed Emerald #147D5C -> Moss #659A7E (Figma 2026-06-17, frames 265:1052 + 401:694). Dark unconfirmed — no dark frame exposes border/focus."
         }
       },
       "action": {
@@ -237,8 +238,8 @@
       "shadow": {
         "default": {
           "light": "#1D1D1B4D",
-          "dark": "???",
-          "_note": "30% alpha black."
+          "dark": "#97F8818C",
+          "_note": "30% alpha black (light). Dark = 55% alpha Lime, verified via dark frame 142:1638."
         }
       }
     }
@@ -290,7 +291,7 @@
         },
         "bgHover": {
           "light": "#E2FFDC",
-          "dark": "???"
+          "dark": "#124035"
         },
         "text": {
           "light": "#02271F",
@@ -325,11 +326,11 @@
     "tooltip": {
       "bg": {
         "light": "#02271F",
-        "dark": "???"
+        "dark": "#F2F6F2"
       },
       "text": {
         "light": "#F2F6F2",
-        "dark": "???"
+        "dark": "#02271F"
       }
     },
     "menuItem": {
@@ -365,11 +366,11 @@
     "scrollbar": {
       "track": {
         "light": "#F2F6F2",
-        "dark": "???"
+        "dark": "#124035"
       },
       "thumb": {
         "light": "#124035",
-        "dark": "???"
+        "dark": "#F2F6F2"
       }
     },
     "selectItem": {
@@ -393,11 +394,11 @@
     "slider": {
       "thumb": {
         "light": "#124035",
-        "dark": "???"
+        "dark": "#97F881"
       },
       "track": {
         "light": "#F2F6F2",
-        "dark": "???"
+        "dark": "#659A7E"
       },
       "trackSquare": {
         "light": "#97F881",

@@ -90,7 +90,7 @@ export const ModelAndData: Story = {
         info="Choose which model processes your data, and where."
         defaultOpen
       >
-        <SearchBar placeholder="Search for models" />
+        <SearchBar placeholder="Search for models" fullWidth />
         <OptionList
           aria-label="Model & data choice"
           sections={MODEL_SECTIONS}

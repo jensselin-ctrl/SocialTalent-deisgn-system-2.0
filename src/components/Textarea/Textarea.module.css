@@ -36,7 +36,7 @@
   box-sizing: border-box;
   padding: var(--space-3) var(--space-4); /* 8 / 12 */
   background-color: var(--color-bg-default);
-  border: 0.5px solid var(--color-border-strong);
+  border: 0.5px solid var(--color-border-default);
   border-radius: var(--radius-lg); /* 8px — Large area uses radius/lg per Figma */
   box-shadow: var(--shadow-xs);
 }
@@ -50,6 +50,13 @@
 .field.extended  {
   height: 300px;
   padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); /* reserve right gutter for the scrollbar */
+}
+
+/* Focus / filled → focus (moss) stroke; disabled keeps the muted subtle border.
+   Figma 266:1116: "Focus editing" + "Filled" large-area states are border/focus. */
+.field:focus-within,
+.field.filled:not(.disabled) {
+  border-color: var(--color-border-focus);
 }
 
 .field.disabled {

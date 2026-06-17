@@ -40,9 +40,16 @@
   box-sizing: border-box;
   padding: var(--space-3) var(--space-4); /* 8 / 12 */
   background-color: var(--color-bg-default);
-  border: 0.5px solid var(--color-border-strong);
+  border: 0.5px solid var(--color-border-default);
   border-radius: var(--radius-md); /* 4px */
   box-shadow: var(--shadow-xs);
+}
+
+/* Focus / filled → focus (moss) stroke; disabled keeps the muted subtle border.
+   Figma 266:1116: "Focus editing" + "Filled" states are border/focus. */
+.field:focus-within,
+.field.filled:not(.disabled) {
+  border-color: var(--color-border-focus);
 }
 
 .field.disabled {
