@@ -22,13 +22,23 @@ node `423:9305` ("Desktop - 32").
 
 ```
 src/
-  main.tsx                 StrictMode root, mounts <App />; imports fonts + tokens css
-  App.tsx                  Renders <PlaybooksPage />
-  PlaybooksPage.tsx        The landing page — sidebar rail + content column
-  PlaybooksPage.module.css Layout (content max-width 1090, 48px block gaps, responsive stack <900px)
-  playbooks.data.ts        FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
-  index.css                Resets + base font/colour from design-system tokens
+  main.tsx                    StrictMode root, mounts <App />; imports fonts + tokens css
+  App.tsx                     View switch — landing (PlaybooksPage) ↔ editor (PlaybookEditorPage)
+  PlaybooksPage.tsx           The landing page — sidebar rail + content column
+  PlaybooksPage.module.css    Layout (content max-width 1090, 48px block gaps, responsive stack <900px)
+  PlaybookEditorPage.tsx      The editor — opened by clicking a playbook card
+  PlaybookEditorPage.module.css  Two-pane layout (445px config panel + fluid preview)
+  playbooks.data.ts           FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
+  index.css                   Resets + base font/colour from design-system tokens
 ```
+
+## Navigation
+
+No router — `App.tsx` holds a `useState<Playbook | null>`. Clicking a card on
+the landing (`onOpenPlaybook`) sets it → `PlaybookEditorPage` renders; the
+editor's sidebar **home** item calls `onBack` → back to the landing. The
+editor is the Job-Post design (Figma `411:3909`) and currently opens for any
+card (it's the only detailed page in the design).
 
 ## Composition (which DS components build the page)
 
@@ -40,7 +50,18 @@ src/
   `filter` state.
 - **`PlaybookOption`** — `featured` variant for the "Most popular agents" row
   (3 cards, `flex: 1`), `small` variant for the grouped Plan / Attract / Engage /
-  Select sections (3-up grids, `flex: 1`).
+  Select sections (3-up grids, `flex: 1`). "My playbooks" reuses `featured` in a
+  flat wrapping grid (`.featuredGrid`, 3-up).
+
+The **editor page** (`PlaybookEditorPage`) composes: `Sidebar` (edit-pencil
+selected); a 445px config panel = `PreviewHeader` (agent variant, "Job Post
+Playbook" + Saved status) + three `AgentBlock`s — Model & Data Choice
+(collapsed), Job Post Blocks (open → 4px-gap `ToggleOptionChat` list), Make It
+Yours (open → `ChatInput`) — divided by hairlines; and a fluid preview pane =
+`PreviewHeader` (preview variant: eye + title + "Select role" `Dropdown` +
+"Updated 15 min ago" + Deploy `Button`) over a `JobDescriptionWindow`. The
+window is `empty` ("Please select role to see preview") until a role is picked,
+then `ready`.
 
 ## Behaviour beyond the static Figma frame
 

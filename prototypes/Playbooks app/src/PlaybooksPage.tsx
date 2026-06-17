@@ -33,7 +33,12 @@ const STEP = 80; // per-column offset within a row
 const CARD_OFFSET = 60; // cards start just after their section label
 const clsx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(" ");
 
-export function PlaybooksPage() {
+export interface PlaybooksPageProps {
+  /** Navigate to a playbook's editor when its card is clicked. */
+  onOpenPlaybook?: (playbook: Playbook) => void;
+}
+
+export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
   const [activeNav, setActiveNav] = useState("home");
   const [filter, setFilter] = useState("all");
 
@@ -68,8 +73,7 @@ export function PlaybooksPage() {
   );
 
   const open = (p: Playbook) => {
-    // Prototype: agents aren't wired up yet — landing page only.
-    console.log(`open playbook: ${p.title}`);
+    onOpenPlaybook?.(p);
   };
 
   // Delay helpers + class composition for the intro cascade.
