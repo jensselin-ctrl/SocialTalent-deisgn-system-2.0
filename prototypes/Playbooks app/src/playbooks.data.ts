@@ -36,6 +36,7 @@ export const FEATURED: Playbook[] = [
     icon: "calendar",
     title: "Smart scheduler",
     description: "Coordinate interview loops, rooms and reschedules without the back-and-forth.",
+    mine: true,
   },
 ];
 
@@ -55,7 +56,6 @@ export const SECTIONS: PlaybookSection[] = [
         icon: "podcast",
         title: "Intake meeting record",
         description: "Turn hiring-manager intake calls into a structured, signed-off brief automatically.",
-        mine: true,
       },
       {
         id: "pipeline-status-reporter",
@@ -73,13 +73,13 @@ export const SECTIONS: PlaybookSection[] = [
         icon: "edit-pencil",
         title: "Job post generator",
         description: "Instantly produce market-ready job posts for any new intake or req raised.",
-        mine: true,
       },
       {
         id: "personalised-outreach-writer",
         icon: "hiring-helper",
         title: "Personalised outreach writer",
         description: "Write targeted, role-specific outreach that passive candidates actually respond to.",
+        mine: true,
       },
       {
         id: "day-one-sourcing-assistant",
@@ -109,7 +109,6 @@ export const SECTIONS: PlaybookSection[] = [
         icon: "preparing",
         title: "ATS note taker",
         description: "Log candidate calls and meetings directly into the ATS — no manual write-up.",
-        mine: true,
       },
     ],
   },

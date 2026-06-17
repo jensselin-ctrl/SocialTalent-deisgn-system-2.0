@@ -60,6 +60,13 @@ export function PlaybooksPage() {
     [mineOnly],
   );
 
+  // "My playbooks" view: a flat grid of every activated agent, shown as
+  // featured cards (Figma 456:12451) — no featured-row / section split.
+  const myPlaybooks = useMemo(
+    () => [...FEATURED, ...SECTIONS.flatMap((s) => s.items)].filter((p) => p.mine),
+    [],
+  );
+
   const open = (p: Playbook) => {
     // Prototype: agents aren't wired up yet — landing page only.
     console.log(`open playbook: ${p.title}`);
@@ -114,22 +121,13 @@ export function PlaybooksPage() {
             </div>
           </header>
 
-          {featured.length > 0 && (
-            <section className={styles.featuredBlock} aria-labelledby="featured-label">
-              <h2
-                id="featured-label"
-                className={clsx(
-                  styles.sectionLabel,
-                  styles.featuredLabel,
-                  animating && styles.reveal,
-                  animating && styles.labelShimmer,
-                )}
-                style={delayStyle(labelDelay(0))}
-              >
-                Most popular agents
+          {mineOnly ? (
+            <section className={styles.featuredBlock} aria-labelledby="mine-label">
+              <h2 id="mine-label" className={clsx(styles.sectionLabel, styles.featuredLabel)}>
+                Playbooks activated in my org.
               </h2>
-              <div className={styles.featuredRow}>
-                {featured.map((p, col) => (
+              <div className={styles.featuredGrid}>
+                {myPlaybooks.map((p) => (
                   <PlaybookOption
                     key={p.id}
                     variant="featured"
@@ -137,52 +135,83 @@ export function PlaybooksPage() {
                     title={p.title}
                     description={p.description}
                     onClick={() => open(p)}
-                    className={clsx(animating && styles.card, animating && styles.reveal)}
-                    style={delayStyle(cardDelay(0, col))}
                   />
                 ))}
               </div>
             </section>
-          )}
-
-          <div className={styles.sections}>
-            {sections.map((section, si) => {
-              const row = si + 1; // featured is row 0
-              return (
-                <section
-                  key={section.label}
-                  className={styles.section}
-                  aria-labelledby={`section-${section.label}`}
-                >
+          ) : (
+            <>
+              {featured.length > 0 && (
+                <section className={styles.featuredBlock} aria-labelledby="featured-label">
                   <h2
-                    id={`section-${section.label}`}
+                    id="featured-label"
                     className={clsx(
                       styles.sectionLabel,
+                      styles.featuredLabel,
                       animating && styles.reveal,
                       animating && styles.labelShimmer,
                     )}
-                    style={delayStyle(labelDelay(row))}
+                    style={delayStyle(labelDelay(0))}
                   >
-                    {section.label}
+                    Most popular agents
                   </h2>
-                  <div className={styles.grid}>
-                    {section.items.map((p, col) => (
+                  <div className={styles.featuredRow}>
+                    {featured.map((p, col) => (
                       <PlaybookOption
                         key={p.id}
-                        variant="small"
+                        variant="featured"
                         icon={p.icon}
                         title={p.title}
                         description={p.description}
                         onClick={() => open(p)}
                         className={clsx(animating && styles.card, animating && styles.reveal)}
-                        style={delayStyle(cardDelay(row, col))}
+                        style={delayStyle(cardDelay(0, col))}
                       />
                     ))}
                   </div>
                 </section>
-              );
-            })}
-          </div>
+              )}
+
+              <div className={styles.sections}>
+                {sections.map((section, si) => {
+                  const row = si + 1; // featured is row 0
+                  return (
+                    <section
+                      key={section.label}
+                      className={styles.section}
+                      aria-labelledby={`section-${section.label}`}
+                    >
+                      <h2
+                        id={`section-${section.label}`}
+                        className={clsx(
+                          styles.sectionLabel,
+                          animating && styles.reveal,
+                          animating && styles.labelShimmer,
+                        )}
+                        style={delayStyle(labelDelay(row))}
+                      >
+                        {section.label}
+                      </h2>
+                      <div className={styles.grid}>
+                        {section.items.map((p, col) => (
+                          <PlaybookOption
+                            key={p.id}
+                            variant="small"
+                            icon={p.icon}
+                            title={p.title}
+                            description={p.description}
+                            onClick={() => open(p)}
+                            className={clsx(animating && styles.card, animating && styles.reveal)}
+                            style={delayStyle(cardDelay(row, col))}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       </main>
     </div>

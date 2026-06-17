@@ -75,6 +75,14 @@
   min-width: 0;
 }
 
+/* My-playbooks view: flat wrapping grid of featured cards (3 per row). */
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7); /* 24px */
+  align-items: start;
+}
+
 /* ---------- Grouped sections ---------- */
 .sections {
   display: flex;
@@ -107,6 +115,9 @@
   .featuredRow,
   .grid {
     flex-direction: column;
+  }
+  .featuredGrid {
+    grid-template-columns: 1fr;
   }
 }
 
