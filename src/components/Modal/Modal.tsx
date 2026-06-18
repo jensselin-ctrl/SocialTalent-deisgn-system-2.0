@@ -147,7 +147,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         {...rest}
       >
         {header != null && <div className={styles.header}>{header}</div>}
-        <ScrollArea size="thin" className={styles.body}>
+        <ScrollArea size="default" className={styles.body}>
           <div className={styles.bodyInner} style={innerStyle}>
             {children}
           </div>

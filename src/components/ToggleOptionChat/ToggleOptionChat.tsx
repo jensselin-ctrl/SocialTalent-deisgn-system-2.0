@@ -23,7 +23,10 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
   id?: string;
   /** Hide the drag handle. Defaults to `false`. */
   hideDragHandle?: boolean;
-  /** Props spread onto the drag handle — wire a DnD library's listeners here. */
+  /** Props spread onto the drag handle — wire a DnD library's listeners here.
+   *  The handle defaults to `aria-hidden` (decorative); pass interactive
+   *  semantics (`role`, `tabIndex`, `aria-label`, `aria-hidden={undefined}`,
+   *  pointer/key handlers) here to make it an operable reorder control. */
   dragHandleProps?: HTMLAttributes<HTMLSpanElement>;
 }
 
@@ -61,9 +64,9 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
           <div className={styles.left}>
             {!hideDragHandle && (
               <span
+                aria-hidden="true"
                 {...dragHandleProps}
                 className={clsx(styles.dragHandle, dragHandleProps?.className)}
-                aria-hidden="true"
               >
                 <Icon name="drag" size={20} decorative />
               </span>

@@ -203,9 +203,14 @@ npm run format            # prettier --write
   screenshot): 204×28px, all tokens match Figma, axe 0 violations.
 
 - **`Modal` — centred dialog (Figma "Company guidelines popup" `550:2277`).**
-  Portals a scrim + rounded (`radius/2xl`) white panel (default 900×810,
+  Portals a scrim (`color-mix(var(--color-bg-inverse) 45%, transparent)` — ocean
+  `#02271F` @45% in light, white @45% in dark; semantic + mode-aware, replaced a
+  hardcoded `rgba(2,39,31,.45)`) + rounded (`radius/2xl`) white panel (default 900×810,
   `width`/`height` props) with a fixed `header`, a scrollable body (`children`
-  in a `ScrollArea`), and a fixed `footer`. `contentWidth` centres the
+  in a `ScrollArea` — `size="default"` 4px **forest** thumb, `--scrollarea-inset:
+  space/3` 8px so the bar sits in a gutter rather than flush + clipped by the
+  panel radius; matches Figma `478:7193`. Was `size="thin"` flush, which read as
+  hidden), and a fixed `footer`. `contentWidth` centres the
   body/footer columns (the popup uses 642 → ~128px gutters on the 900px panel;
   the header spans full width). Contents are **composed**: the popup is
   `PreviewHeader` (with `onClose` → Approve + X) + `GeneratedSection`
@@ -297,7 +302,8 @@ npm run format            # prettier --write
   is `dropdown-arrow-right` when closed, `dropdown-arrow-up` when open. Both the
   title and the chevron are toggle `<button>`s (whole heading clickable); the
   `info` icon is its own tooltip button kept *outside* the toggle buttons (no
-  nested interactives). Controlled (`open`/`onOpenChange`) or uncontrolled
+  nested interactives); its tooltip is `size="md"` (normal — 14/18, was `sm`) so
+  longer help copy reads comfortably. Controlled (`open`/`onOpenChange`) or uncontrolled
   (`defaultOpen`). When open, the body (`children`) and/or `footer` render inside
   one region carrying the `bodyId` the toggles control — so a footer-only variant
   (no `children`) keeps `aria-controls` valid and adds no empty body box. The
@@ -438,11 +444,29 @@ npm run format            # prettier --write
   (20px), a `label/default` label, and the existing `Toggle` on the right.
   The `Toggle` renders its own label *after* the switch, so here the label is
   positioned on the left and linked to the toggle input via `htmlFor`/`id`
-  (auto-generated with `useId`). The drag handle is a visual affordance only
-  (cursor grab/grabbing) — wire real DnD at the app level via
-  `dragHandleProps` (spread onto the handle for dnd-kit etc.). Card is
-  `width:100%` (Figma shows a fixed 400px example); `hideDragHandle` drops the
-  grip.
+  (auto-generated with `useId`). The drag handle defaults to a visual affordance
+  (cursor grab/grabbing, `aria-hidden`) — wire real DnD at the app level via
+  `dragHandleProps`. **The handle's default `aria-hidden="true"` is now spread
+  *first*, so `dragHandleProps` can override it** (pass `role`/`tabIndex`/
+  `aria-label`/`aria-hidden={undefined}` + pointer/key handlers) to turn the
+  grip into an operable reorder control — this is required because an
+  `aria-hidden` element can't be focusable without tripping axe's
+  `aria-hidden-focus`. Card is `width:100%` (Figma shows a fixed 400px example);
+  `hideDragHandle` drops the grip.
+
+- **Job-post drag-to-reorder lives in the consumer, not the components (Figma
+  "Agent blocks → Job post" `488:1332`).** The Figma frame is a static list;
+  reorder is wired in the `AgentBlock` story `JobPost (draggable)`
+  (`components-agentblock--job-post-draggable`) via the `dragHandleProps`
+  contract above — **dependency-free** (no dnd-kit; the repo still ships only
+  `lottie-react`). A self-contained `DraggableJobPost` controller owns the
+  option array and supports both **pointer drag** (handle grabs a row, moves it
+  by clientY against row rects) and **keyboard** reorder (Space/Enter lifts,
+  ↑/↓ move, Space/Enter drops, **Escape reverts** to the start index), with an
+  `aria-live="polite"` status region announcing each move and focus retained on
+  the handle across reorders. Per-row `Toggle` state is preserved through
+  reorders (keyed by id). Verified: pointer + keyboard reorder, Escape revert,
+  axe 0 violations.
 
 - **`Sidebar` + `SidebarItem` — 64px icon rail.** `Sidebar` is the container
   (`<nav>`, white `bg/default`, 0.5px `sidebar/border` (pistache) on the right,

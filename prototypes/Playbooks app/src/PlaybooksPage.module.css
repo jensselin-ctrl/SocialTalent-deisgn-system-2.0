@@ -135,18 +135,23 @@
   --shimmer-highlight: var(--color-green-lime);
 }
 
-/* Fade + slide-in from the left — the "appearing from left to right" reveal. */
+/* Fade + slide-in from the left with a really soft bounce — overshoots a hair
+   past its resting spot then settles (gentle back-out easing). */
 .reveal {
-  animation: pb-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pb-reveal 520ms cubic-bezier(0.22, 1.09, 0.36, 1) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
 @keyframes pb-reveal {
-  from {
+  0% {
     opacity: 0;
     transform: translateX(-16px);
   }
-  to {
+  70% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+  100% {
     opacity: 1;
     transform: translateX(0);
   }
@@ -157,7 +162,7 @@
 .titleShimmer,
 .labelShimmer {
   /* Muted highlight — a soft blend toward the base so the sweep is gentle. */
-  --shimmer-soft: color-mix(in srgb, var(--shimmer-highlight) 45%, var(--shimmer-base));
+  --shimmer-soft: color-mix(in srgb, var(--shimmer-highlight) 30%, var(--shimmer-base));
   background-image: linear-gradient(
     100deg,
     var(--shimmer-base) 0%,
@@ -207,7 +212,7 @@
   background-image: linear-gradient(
     100deg,
     transparent 40%,
-    color-mix(in srgb, var(--shimmer-highlight) 10%, transparent) 50%,
+    color-mix(in srgb, var(--shimmer-highlight) 6%, transparent) 50%,
     transparent 60%
   );
   background-size: 250% 100%;
@@ -223,7 +228,7 @@
     background-position: 100% 0;
   }
   25% {
-    opacity: 0.55;
+    opacity: 0.4;
   }
   100% {
     opacity: 0;

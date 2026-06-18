@@ -42,16 +42,24 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
   const [activeNav, setActiveNav] = useState("home");
   const [filter, setFilter] = useState("all");
 
-  // Run the entrance cascade only on the very first render, then settle to the
-  // plain static styles (so filter toggles never re-animate).
+  // Header (title + toggle) reveals once, on first load.
   const firstLoad = useRef(true);
-  const [introDone, setIntroDone] = useState(false);
-  const animating = firstLoad.current && !introDone;
+  const [headerDone, setHeaderDone] = useState(false);
+  const headerAnimating = firstLoad.current && !headerDone;
   useEffect(() => {
     firstLoad.current = false;
-    const t = setTimeout(() => setIntroDone(true), 2400);
+    const t = setTimeout(() => setHeaderDone(true), 2400);
     return () => clearTimeout(t);
   }, []);
+
+  // Content cascade (labels + cards) replays whenever the view changes, so
+  // "My playbooks" animates in just like the home view.
+  const [contentAnimating, setContentAnimating] = useState(true);
+  useEffect(() => {
+    setContentAnimating(true);
+    const t = setTimeout(() => setContentAnimating(false), 2400);
+    return () => clearTimeout(t);
+  }, [filter]);
 
   const mineOnly = filter === "mine";
   const keep = (p: Playbook) => !mineOnly || p.mine;
@@ -77,8 +85,8 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
   };
 
   // Delay helpers + class composition for the intro cascade.
-  const delayStyle = (ms: number): CSSProperties | undefined =>
-    animating ? ({ "--reveal-delay": `${ms}ms` } as CSSProperties) : undefined;
+  const delayStyle = (ms: number, active: boolean): CSSProperties | undefined =>
+    active ? ({ "--reveal-delay": `${ms}ms` } as CSSProperties) : undefined;
   const labelDelay = (row: number) => HEAD + row * ROW;
   const cardDelay = (row: number, col: number) => HEAD + row * ROW + CARD_OFFSET + col * STEP;
 
@@ -107,15 +115,15 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
       </Sidebar>
 
       <main className={styles.main}>
-        <div className={clsx(styles.content, animating && styles.shimmerScope)}>
+        <div className={clsx(styles.content, (headerAnimating || contentAnimating) && styles.shimmerScope)}>
           <header className={styles.header}>
             <h1
-              className={clsx(styles.title, animating && styles.reveal, animating && styles.titleShimmer)}
-              style={delayStyle(0)}
+              className={clsx(styles.title, headerAnimating && styles.reveal, headerAnimating && styles.titleShimmer)}
+              style={delayStyle(0, headerAnimating)}
             >
               SocialTalent AI Playbooks
             </h1>
-            <div className={clsx(animating && styles.reveal)} style={delayStyle(60)}>
+            <div className={clsx(headerAnimating && styles.reveal)} style={delayStyle(60, headerAnimating)}>
               <SegmentedToggle
                 aria-label="Filter playbooks"
                 options={FILTER_OPTIONS}
@@ -127,11 +135,20 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
 
           {mineOnly ? (
             <section className={styles.featuredBlock} aria-labelledby="mine-label">
-              <h2 id="mine-label" className={clsx(styles.sectionLabel, styles.featuredLabel)}>
+              <h2
+                id="mine-label"
+                className={clsx(
+                  styles.sectionLabel,
+                  styles.featuredLabel,
+                  contentAnimating && styles.reveal,
+                  contentAnimating && styles.labelShimmer,
+                )}
+                style={delayStyle(labelDelay(0), contentAnimating)}
+              >
                 Playbooks activated in my org.
               </h2>
               <div className={styles.featuredGrid}>
-                {myPlaybooks.map((p) => (
+                {myPlaybooks.map((p, i) => (
                   <PlaybookOption
                     key={p.id}
                     variant="featured"
@@ -139,6 +156,8 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                     title={p.title}
                     description={p.description}
                     onClick={() => open(p)}
+                    className={clsx(contentAnimating && styles.card, contentAnimating && styles.reveal)}
+                    style={delayStyle(cardDelay(Math.floor(i / 3), i % 3), contentAnimating)}
                   />
                 ))}
               </div>
@@ -152,10 +171,10 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                     className={clsx(
                       styles.sectionLabel,
                       styles.featuredLabel,
-                      animating && styles.reveal,
-                      animating && styles.labelShimmer,
+                      contentAnimating && styles.reveal,
+                      contentAnimating && styles.labelShimmer,
                     )}
-                    style={delayStyle(labelDelay(0))}
+                    style={delayStyle(labelDelay(0), contentAnimating)}
                   >
                     Most popular agents
                   </h2>
@@ -168,8 +187,8 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                         title={p.title}
                         description={p.description}
                         onClick={() => open(p)}
-                        className={clsx(animating && styles.card, animating && styles.reveal)}
-                        style={delayStyle(cardDelay(0, col))}
+                        className={clsx(contentAnimating && styles.card, contentAnimating && styles.reveal)}
+                        style={delayStyle(cardDelay(0, col), contentAnimating)}
                       />
                     ))}
                   </div>
@@ -189,10 +208,10 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                         id={`section-${section.label}`}
                         className={clsx(
                           styles.sectionLabel,
-                          animating && styles.reveal,
-                          animating && styles.labelShimmer,
+                          contentAnimating && styles.reveal,
+                          contentAnimating && styles.labelShimmer,
                         )}
-                        style={delayStyle(labelDelay(row))}
+                        style={delayStyle(labelDelay(row), contentAnimating)}
                       >
                         {section.label}
                       </h2>
@@ -205,8 +224,8 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                             title={p.title}
                             description={p.description}
                             onClick={() => open(p)}
-                            className={clsx(animating && styles.card, animating && styles.reveal)}
-                            style={delayStyle(cardDelay(row, col))}
+                            className={clsx(contentAnimating && styles.card, contentAnimating && styles.reveal)}
+                            style={delayStyle(cardDelay(row, col), contentAnimating)}
                           />
                         ))}
                       </div>

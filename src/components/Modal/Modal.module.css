@@ -6,7 +6,9 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-7); /* 24px breathing room on small viewports */
-  background-color: rgba(2, 39, 31, 0.45); /* brand-ocean scrim */
+  /* Semantic, mode-aware scrim: bg-inverse is ocean in light (matches the
+     original #02271F) and flips to white in dark. */
+  background-color: color-mix(in srgb, var(--color-bg-inverse) 45%, transparent);
   animation: modalOverlayIn 120ms ease-out;
 }
 
@@ -31,6 +33,9 @@
 .body {
   flex: 1;
   min-height: 0;
+  /* Forest scrollbar inset 8px from the rounded panel edge (Figma 478:7193) —
+     flush + thin gets clipped by the panel's radius and reads as hidden. */
+  --scrollarea-inset: var(--space-3); /* 8px */
 }
 
 .bodyInner {

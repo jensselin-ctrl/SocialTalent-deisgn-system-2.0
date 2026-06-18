@@ -28,17 +28,36 @@ src/
   PlaybooksPage.module.css    Layout (content max-width 1090, 48px block gaps, responsive stack <900px)
   PlaybookEditorPage.tsx      The editor — opened by clicking a playbook card
   PlaybookEditorPage.module.css  Two-pane layout (445px config panel + fluid preview)
+  CompanyGuidelinesModal.tsx  The "Preview of your company guidelines" popup (Send from Make It Yours)
+  CompanyGuidelinesModal.module.css  Per-word reveal + fade-in for the generating sequence
+  DraggableToggleList.tsx     Drag-to-reorder Job Post Blocks (pointer + keyboard, dependency-free)
+  LoginPage.tsx               Login ↔ forgot two-column page (ported from login-flow)
+  LoginPage.module.css        Login layout + waterfall cascade (shared by CreatePasswordPage)
+  CreatePasswordPage.tsx      Reset/create-password view (reuses LoginPage layout)
+  LoadingPage.tsx             Centred LogoLoop shown between login and the app
+  LoadingPage.module.css
   JobDescriptionDoc.tsx       The generated job post — full Figma prose, word/block reveal
   JobDescriptionDoc.module.css  Shimmer word-reveal animation
   playbooks.data.ts           FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
-  index.css                   Resets + base font/colour from design-system tokens
+  index.css                   Resets + base font/colour + ::view-transition rules
 ```
 
 ## Navigation
 
-No router — `App.tsx` holds a `useState<Playbook | null>`. Clicking a card on
-the landing (`onOpenPlaybook`) sets it → `PlaybookEditorPage` renders; the
-editor's sidebar **home** item calls `onBack` → back to the landing. The
+No router — `App.tsx` is a view state machine: `login → create-password →
+loading → app`. The app boots at **login** (the experience ported from the
+`login-flow` prototype). Submitting a valid email + any password, or Continue
+with Google/Microsoft, → `loading`; "Forgot your password?" → `create-password`
+→ `loading`. The `loading` view plays a `LogoLoop` for `LOADING_MS` (1800ms),
+then transitions into the **app**. View changes route through
+`document.startViewTransition` (sequential fade via the `::view-transition`
+rules in `index.css`), with an instant fallback + `prefers-reduced-motion`
+guard. The login heading is overridden to **"Welcome to SocialTalent AI
+Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
+
+Inside the app, `App.tsx` also holds a `useState<Playbook | null>`. Clicking a
+card on the landing (`onOpenPlaybook`) sets it → `PlaybookEditorPage` renders;
+the editor's sidebar **home** item calls `onBack` → back to the landing. The
 editor is the Job-Post design (Figma `411:3909`) and currently opens for any
 card (it's the only detailed page in the design).
 
@@ -62,9 +81,16 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
 - **Model & Data Choice** — collapsed by default; opening it reveals the
   `SearchBar` ("Search for models") + a grouped model `OptionList` (SocialTalent
   OpenAI/Anthropic + Connect-your-own).
-- **Job Post Blocks** — open; a 4px-gap `ToggleOptionChat` list (Preferred
-  qualifications off, rest on).
-- **Make It Yours** — open; a `ChatInput` (prompt mode).
+- **Job Post Blocks** — open; a 4px-gap **drag-to-reorder** `ToggleOptionChat`
+  list (Preferred qualifications off, rest on). Reorder is owned by
+  `DraggableToggleList.tsx` (dependency-free; pointer drag + keyboard
+  Space/↑↓/Space/Escape with an `aria-live` announcer), wiring the design-system
+  handle via `dragHandleProps`. Mirrors the Storybook `AgentBlock`
+  "JobPost (draggable)" story.
+- **Make It Yours** — open; a `ChatInput` (prompt mode). Clicking **Add (+)**
+  drops a `Company guidelines.docx` `FileUploadCard` that animates loading →
+  ready (see Behaviour below). Clicking **Send** opens the company-guidelines
+  preview popup (`CompanyGuidelinesModal`).
 
 The **preview pane** uses `bg/subtle` (the `PreviewHeader` there is forced
 transparent so the whole right side reads subtle) and holds a `PreviewHeader`
@@ -79,6 +105,15 @@ min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
   entirely (e.g. "Select" has no owned agents, so it disappears). "All" shows
   everything. This is prototype data — the real app would scope by the signed-in
   user.
+
+- **Landing intro cascade (`PlaybooksPage`).** Section labels + cards reveal
+  with a staggered fade/slide + emerald→lime shimmer (the `reveal` / `labelShimmer`
+  / `card`-sheen classes, ThinkingAgent-style). Two flags drive it: `headerAnimating`
+  (title + toggle) plays **once on first load**; `contentAnimating` (labels + cards)
+  **replays on every `filter` change**, so the "My playbooks" grid cascades in just
+  like the home/All view (was previously static — no animation on toggle). Cards
+  stagger by row/col via `--reveal-delay`; the My-playbooks flat grid derives
+  row/col from a 3-up layout. Respects `prefers-reduced-motion`.
 
 - **Editor preview generation.** Picking a role in the "Select role" `Dropdown`
   runs a phase machine: the `JobDescriptionWindow` **dissolves** out (320ms),
@@ -95,6 +130,42 @@ min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
   shimmer. Pure CSS `animation-delay` (8ms × index) — no per-tick React, so the
   ScrollArea never recomputes mid-reveal (a char-by-char JS version thrashed it
   to ~12 chars/sec). Respects `prefers-reduced-motion` (shows everything).
+
+- **Make It Yours file upload (`onAddFile` in `PlaybookEditorPage`).** Clicking
+  Add (+) pushes a `Company guidelines.docx` attachment in `loading` state and
+  animates `progress` 0→100 over ~2s (an interval, cleaned up on unmount/remove),
+  then flips it to `ready` (Figma 503:2385). The X removes it and cancels the
+  timer. One upload at a time.
+
+- **Company-guidelines preview popup (`CompanyGuidelinesModal.tsx`).** Sending
+  from Make It Yours opens this `Modal` (Figma Agent 2.0 477:10555 → 478:7065) —
+  `PreviewHeader` (eye + "Preview of your company guidelines" + Approve + close)
+  over a scrollable `GeneratedSection` stack, `ChatInput` footer ("Feel free to
+  suggest any changes…."). A `thinking → writing` state machine generates each
+  section in turn: the `ThinkingAgent` logo dissolves in (`.fadeIn`) and runs
+  `THINK_MS` (2s) showing "Generating rules for about <section>…", then the
+  section title + body type out word-by-word (CSS per-word reveal, the 26ms
+  stagger = `WORD_MS`, mirroring `JobDescriptionDoc`), then the next section
+  begins — until all five (About the Role, Responsibilities, Minimum
+  Requirements, Preferred Qualifications, Legal/data/privacy/compliance) are
+  visible. The body auto-scrolls to keep the active edge in view. Sequence
+  resets on each open. Respects `prefers-reduced-motion` (shows everything).
+  The `animate` prop gates all this: `true` (from Send) runs the sequence;
+  `false` (from Edit) jumps straight to the fully-generated state — index =
+  section count, every section static, no thinking/typewriter, scrolled to top —
+  since the content was already generated on the first Send.
+  **Approve** (`onApproveGuidelines`) closes the popup, flips Make It Yours to
+  its **saved** state, and re-runs the preview generation so the same job
+  description loads again (defaults the role to the first option if none was
+  picked).
+
+- **Make It Yours saved state (Figma 503:2475).** Once approved, the
+  `guidelinesSaved` flag swaps the `ChatInput` for the `AgentBlock` footer-only
+  variant: a "● Customisation saved" status + ghost **Edit** (`ai-edit`) and
+  **Remove** (`erase`) icon buttons. **Edit** reopens the guidelines popup;
+  **Remove** (`onRemoveGuidelines`) clears the attachment, returns the block to
+  its empty start state (the `ChatInput` prompt), and re-runs the preview
+  generation so the job description loads again (now without the custom guides).
 
 ## Notes / fidelity
 

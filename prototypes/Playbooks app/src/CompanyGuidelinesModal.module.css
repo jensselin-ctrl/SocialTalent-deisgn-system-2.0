@@ -1,0 +1,56 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7); /* 24px between sections */
+}
+
+/* The generating section (logo + label) dissolves in. */
+.fadeIn {
+  animation: cg-fade 320ms ease forwards;
+}
+@keyframes cg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Per-word reveal — each word fades in from the brand shimmer colour and settles
+   to the inherited text colour, the leading edge sweeping like ThinkingAgent.
+   The 26ms stagger MUST match WORD_MS in CompanyGuidelinesModal.tsx. */
+.word {
+  --cg-shimmer: var(--color-brand-emerald);
+  opacity: 0;
+  animation: cg-word 420ms ease forwards;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+@keyframes cg-word {
+  from {
+    opacity: 0;
+    color: var(--cg-shimmer);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global([data-theme="dark"]) .word {
+  --cg-shimmer: var(--color-green-lime);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .word {
+    --cg-shimmer: var(--color-green-lime);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    opacity: 1;
+    animation: none;
+  }
+  .fadeIn {
+    animation: none;
+  }
+}

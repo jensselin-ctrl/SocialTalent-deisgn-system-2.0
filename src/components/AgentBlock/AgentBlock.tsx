@@ -74,7 +74,7 @@ export const AgentBlock = forwardRef<HTMLElement, AgentBlockProps>(function Agen
             {title}
           </button>
           {info != null && (
-            <TooltipTrigger content={info} placement="top" size="sm">
+            <TooltipTrigger content={info} placement="top" size="md">
               <button type="button" className={styles.infoButton} aria-label={`About ${title}`}>
                 <Icon name="info" size={16} decorative />
               </button>

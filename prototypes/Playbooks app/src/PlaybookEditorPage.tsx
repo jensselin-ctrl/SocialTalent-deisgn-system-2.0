@@ -6,7 +6,6 @@ import {
   TooltipTrigger,
   PreviewHeader,
   AgentBlock,
-  ToggleOptionChat,
   ChatInput,
   SearchBar,
   OptionList,
@@ -14,8 +13,11 @@ import {
   Button,
   JobDescriptionWindow,
   type IconName,
+  type ChatAttachment,
 } from "@design-system";
 import type { Playbook } from "./playbooks.data";
+import { DraggableToggleList } from "./DraggableToggleList";
+import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
 import { JobDescriptionDoc } from "./JobDescriptionDoc";
 import styles from "./PlaybookEditorPage.module.css";
 
@@ -90,17 +92,62 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   const [visible, setVisible] = useState(true);
   const timers = useRef<number[]>([]);
 
+  // "Make It Yours" file upload — clicking Add (+) drops a document card that
+  // animates through the loading state, then settles to ready (Figma 503:2385).
+  const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
+  const uploadTimer = useRef<number | null>(null);
+
+  // Sending from "Make It Yours" opens the company-guidelines preview popup;
+  // approving it flips the block to the saved state (Figma 503:2475).
+  const [guidelinesOpen, setGuidelinesOpen] = useState(false);
+  const [guidelinesSaved, setGuidelinesSaved] = useState(false);
+  // Send animates the generation; Edit reopens with the content already shown.
+  const [guidelinesAnimate, setGuidelinesAnimate] = useState(true);
+
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
   };
-  useEffect(() => () => clearTimers(), []);
+  const clearUpload = () => {
+    if (uploadTimer.current !== null) {
+      window.clearInterval(uploadTimer.current);
+      uploadTimer.current = null;
+    }
+  };
+  useEffect(() => () => { clearTimers(); clearUpload(); }, []);
+
+  const FILE_ID = "company-guidelines";
+  const onAddFile = () => {
+    // One upload at a time — ignore while a card is already present.
+    if (attachments.length > 0) return;
+    clearUpload();
+    setAttachments([
+      { id: FILE_ID, fileName: "Company guidelines.docx", fileType: "Document", state: "loading", progress: 0 },
+    ]);
+    let progress = 0;
+    uploadTimer.current = window.setInterval(() => {
+      progress = Math.min(100, progress + 12);
+      if (progress >= 100) {
+        clearUpload();
+        setAttachments((prev) =>
+          prev.map((a) => (a.id === FILE_ID ? { ...a, state: "ready", progress: 100 } : a)),
+        );
+      } else {
+        setAttachments((prev) =>
+          prev.map((a) => (a.id === FILE_ID ? { ...a, progress } : a)),
+        );
+      }
+    }, 250);
+  };
+  const onRemoveAttachment = (id: ChatAttachment["id"]) => {
+    if (id === FILE_ID) clearUpload();
+    setAttachments((prev) => prev.filter((a) => a.id !== id));
+  };
 
   const roleLabel = role ? ROLE_OPTIONS.find((r) => r.value === role)?.label : undefined;
 
-  // Dissolve to the thinking state, hold 4s, then dissolve to the generated output.
-  const onSelectRole = (value: string) => {
-    setRole(value);
+  // Dissolve out, show the thinking state 4s, then dissolve to the generated output.
+  const runGeneration = () => {
     clearTimers();
     setVisible(false); // dissolve out current
     timers.current.push(
@@ -118,6 +165,29 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         setVisible(true);
       }, FADE_MS + LOADING_MS + FADE_MS),
     );
+  };
+
+  const onSelectRole = (value: string) => {
+    setRole(value);
+    runGeneration();
+  };
+
+  // Approving the guidelines saves the customisation and re-loads the same
+  // job description in the preview pane.
+  const onApproveGuidelines = () => {
+    setGuidelinesOpen(false);
+    setGuidelinesSaved(true);
+    if (!role) setRole(ROLE_OPTIONS[0].value);
+    runGeneration();
+  };
+
+  // "Remove guides" returns Make It Yours to its empty start state and
+  // re-loads the job description (now without the custom guidelines).
+  const onRemoveGuidelines = () => {
+    setGuidelinesSaved(false);
+    clearUpload();
+    setAttachments([]);
+    runGeneration();
   };
 
   const onNav = (id: string) => {
@@ -162,30 +232,95 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         <div className={styles.section}>
           <AgentBlock
             title="Model & Data Choice"
-            info="Choose which model processes your data, and where."
+            info="Run the Playbook with a SocialTalent model, or connect your own to keep your data within your environment."
           >
-            <SearchBar placeholder="Search for models" />
+            <SearchBar placeholder="Search for models" fullWidth />
             <OptionList aria-label="Model & data choice" sections={MODEL_SECTIONS} defaultValue="st-openai" />
           </AgentBlock>
         </div>
 
         <div className={styles.section}>
-          <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." defaultOpen>
-            <div className={styles.toggleList}>
-              {JOB_POST_BLOCKS.map((b) => (
-                <ToggleOptionChat key={b.label} label={b.label} defaultChecked={b.on} />
-              ))}
-            </div>
+          <AgentBlock
+            title="Job Post Blocks"
+            info="Pick the blocks the Playbook should generate and reorder them as needed. Everything else stays unchanged in your ATS."
+            defaultOpen
+          >
+            <DraggableToggleList
+              className={styles.toggleList}
+              initial={JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label }))}
+            />
           </AgentBlock>
         </div>
 
         <div className={styles.sectionLast}>
           <AgentBlock
             title="Make It Yours"
-            info="Add your own instructions and reference material."
+            info="Tune the AI Playbook to your company. Your rules, our method."
             defaultOpen
+            footer={
+              guidelinesSaved ? (
+                <>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      font: "var(--font-body-xs-size)/var(--font-body-xs-lh) var(--font-sans)",
+                      color: "var(--color-text-primary)",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 9999,
+                        backgroundColor: "var(--color-button-primary-bg)",
+                      }}
+                      aria-hidden
+                    />
+                    Customisation saved
+                  </span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <TooltipTrigger content="Edit" placement="top" size="sm">
+                      <Button
+                        variant="ghost"
+                        size="md"
+                        iconOnly="ai-edit"
+                        aria-label="Edit customisation"
+                        onClick={() => {
+                          setGuidelinesAnimate(false);
+                          setGuidelinesOpen(true);
+                        }}
+                      />
+                    </TooltipTrigger>
+                    <TooltipTrigger content="Remove guides" placement="top" size="sm">
+                      <Button
+                        variant="ghost"
+                        size="md"
+                        iconOnly="erase"
+                        aria-label="Remove guides"
+                        onClick={onRemoveGuidelines}
+                      />
+                    </TooltipTrigger>
+                  </span>
+                </>
+              ) : undefined
+            }
           >
-            <ChatInput hideRecord placeholder={MAKE_IT_YOURS_PLACEHOLDER} tooltips={{ add: "Add files" }} />
+            {guidelinesSaved ? undefined : (
+              <ChatInput
+                hideRecord
+                placeholder={MAKE_IT_YOURS_PLACEHOLDER}
+                tooltips={{ add: "Add files" }}
+                attachments={attachments}
+                onAdd={onAddFile}
+                onRemoveAttachment={onRemoveAttachment}
+                onSend={() => {
+                  setGuidelinesAnimate(true);
+                  setGuidelinesOpen(true);
+                }}
+              />
+            )}
           </AgentBlock>
         </div>
       </aside>
@@ -231,6 +366,13 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
           </div>
         </div>
       </main>
+
+      <CompanyGuidelinesModal
+        open={guidelinesOpen}
+        onClose={() => setGuidelinesOpen(false)}
+        onApprove={onApproveGuidelines}
+        animate={guidelinesAnimate}
+      />
     </div>
   );
 }
