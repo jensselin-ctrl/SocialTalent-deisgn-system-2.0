@@ -143,8 +143,8 @@ min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
   over a scrollable `GeneratedSection` stack, `ChatInput` footer ("Feel free to
   suggest any changes…."). A `thinking → writing` state machine generates each
   section in turn: the `ThinkingAgent` logo dissolves in (`.fadeIn`) and runs
-  `THINK_MS` (2s) showing "Generating rules for about <section>…", then the
-  section title + body type out word-by-word (CSS per-word reveal, the 26ms
+  `THINK_MS` (1200ms) showing "Generating rules for about <section>…", then the
+  section title + body type out word-by-word (CSS per-word reveal, the 13ms
   stagger = `WORD_MS`, mirroring `JobDescriptionDoc`), then the next section
   begins — until all five (About the Role, Responsibilities, Minimum
   Requirements, Preferred Qualifications, Legal/data/privacy/compliance) are

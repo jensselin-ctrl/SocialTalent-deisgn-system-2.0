@@ -38,10 +38,10 @@ const SECTIONS: Section[] = [
   },
 ];
 
-const THINK_MS = 2000; // logo runs ~2s before the section resolves
-const WORD_MS = 26; // per-word reveal stagger — MUST match .word in the CSS module
-const REVEAL_TAIL_MS = 420; // last word's fade duration
-const HOLD_MS = 300; // beat after a section finishes before the next begins
+const THINK_MS = 1200; // logo runs briefly before the section resolves
+const WORD_MS = 13; // per-word reveal stagger — MUST match .word in the CSS module
+const REVEAL_TAIL_MS = 300; // last word's fade duration
+const HOLD_MS = 120; // beat after a section finishes before the next begins
 
 const wordCount = (t: string): number => t.split(/\s+/).filter(Boolean).length;
 
