@@ -691,8 +691,8 @@ the next pull from Figma doesn't blow them away.
   Ocean `#02271F` on 2026-06-19; read directly from `512:2131` in dark)
 - `--dropdown-bg` light: `#FFFFFF` (solid white), dark: `#343432` (Neutral-90,
   solid). **Fully opaque in both modes** as of 2026-06-19 (node `215:243`) — was
-  85% translucent white (`#FFFFFFD9`) + backdrop-blur; the blur effect is still
-  defined on the component but is now moot since the fill is opaque.
+  85% translucent white (`#FFFFFFD9`) + backdrop-blur; the component's
+  `backdrop-filter` was removed 2026-06-19 (no effect on an opaque fill).
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
 - **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`

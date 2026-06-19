@@ -363,7 +363,7 @@
         "dark": "#343432",
         "_note": "Fully opaque in BOTH modes (user 2026-06-19, node 215:243): light = solid white #FFFFFF (was 85% alpha #FFFFFFD9), dark = neutral/90 #343432 (solid). The earlier translucency is gone in both modes — the backdrop-blur effect below is now moot (solid fill hides it)."
       },
-      "_extra": "Background blur effect (radius: 20px) still defined on the component, but has no visible effect now that bg is fully opaque in both modes."
+      "_extra": "Dropdown bg is fully opaque in both modes; the component's backdrop-blur was removed 2026-06-19 (it had no effect on an opaque fill). Figma still authors a Background blur effect (radius: 20px) on the window, but it's not reproduced in code."
     },
     "scrollbar": {
       "track": {
