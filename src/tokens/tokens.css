@@ -37,7 +37,7 @@
 
   /* Neutrals */
   --color-neutral-black:       #1D1D1B;
-  --color-neutral-85:          #343432;   /* dark-mode page surface (bg/default dark) */
+  --color-neutral-90:          #343432;   /* dark-mode surface — bg/default, button/ghost/bg, card/small/bg, dropdown/bg (dark) */
   --color-neutral-75:          #545452;
   --color-neutral-50:          #8A8A89;
   --color-neutral-25:          #C1C1C1;
@@ -433,7 +433,7 @@
    ========================================================= */
 [data-theme="dark"] {
   /* Backgrounds */
-  --color-bg-default:      var(--color-neutral-85);
+  --color-bg-default:      var(--color-neutral-90);
   --color-bg-subtle:       var(--color-brand-black);
   --color-bg-muted:        var(--color-green-forest);
   --color-bg-inverse:      var(--color-brand-white);
@@ -511,7 +511,7 @@
   --color-button-secondary-text:       var(--color-green-lime);
   --color-button-secondary-text-hover: var(--color-green-lime);
 
-  --color-button-ghost-bg:       var(--color-neutral-85);
+  --color-button-ghost-bg:       var(--color-neutral-90);
   --color-button-ghost-bg-hover: var(--color-green-forest);
   --color-button-ghost-text:     var(--color-brand-white);
 
@@ -536,7 +536,7 @@
   --color-card-small-icon-bg:       var(--color-green-moss);
   --color-card-small-icon-bg-hover: var(--color-green-moss);
   --color-card-small-text:          var(--color-brand-white);
-  --color-card-small-bg:            var(--color-brand-ocean);
+  --color-card-small-bg:            var(--color-neutral-90);
   --color-card-small-bg-hover:      var(--color-green-forest);
 
   /* ---------- Component: Segmented toggle (dark) ----------
@@ -586,7 +586,7 @@
   --color-input-placeholder: var(--color-neutral-25);
 
   /* ---------- Component: Dropdown (dark — literal rgba per Figma) ---------- */
-  --color-dropdown-bg: rgba(2, 39, 31, 0.85);
+  --color-dropdown-bg: var(--color-neutral-90);
 
   /* ---------- Shadow (dark — different literal rgba per Figma) ---------- */
   --color-shadow-default: rgba(151, 248, 129, 0.55);
@@ -596,7 +596,7 @@
    Mirrors the dark block above. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg-default:      var(--color-neutral-85);
+    --color-bg-default:      var(--color-neutral-90);
     --color-bg-subtle:       var(--color-brand-black);
     --color-bg-muted:        var(--color-green-forest);
     --color-bg-inverse:      var(--color-brand-white);
@@ -654,7 +654,7 @@
     --color-button-secondary-border:     var(--color-green-lime);
     --color-button-secondary-text:       var(--color-green-lime);
     --color-button-secondary-text-hover: var(--color-green-lime);
-    --color-button-ghost-bg:             var(--color-neutral-85);
+    --color-button-ghost-bg:             var(--color-neutral-90);
     --color-button-ghost-bg-hover:       var(--color-green-forest);
     --color-button-ghost-text:           var(--color-brand-white);
     --color-button-sleep-bg:             var(--color-neutral-75);
@@ -670,7 +670,7 @@
     --color-card-small-icon-bg:       var(--color-green-moss);
     --color-card-small-icon-bg-hover: var(--color-green-moss);
     --color-card-small-text:          var(--color-brand-white);
-    --color-card-small-bg:            var(--color-brand-ocean);
+    --color-card-small-bg:            var(--color-neutral-90);
     --color-card-small-bg-hover:      var(--color-green-forest);
 
     --color-toggle-content-track:          var(--color-neutral-75);
@@ -697,7 +697,7 @@
 
     --color-input-placeholder: var(--color-neutral-25);
 
-    --color-dropdown-bg: rgba(2, 39, 31, 0.85);
+    --color-dropdown-bg: var(--color-neutral-90);
 
     --color-shadow-default: rgba(151, 248, 129, 0.55);
   }

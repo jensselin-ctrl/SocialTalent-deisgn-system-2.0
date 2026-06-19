@@ -84,7 +84,7 @@
       },
       "neutral": {
         "black": "#1D1D1B",
-        "85": "#343432",
+        "90": "#343432",
         "75": "#545452",
         "50": "#8A8A89",
         "25": "#C1C1C1",
@@ -142,7 +142,7 @@
         "default": {
           "light": "#FFFFFF",
           "dark": "#343432",
-          "_dark_note": "Changed Ocean #02271F -> charcoal #343432 (2026-06-19 MCP sync; verified in dark frames 305:488 + 142:1638 + screenshot). New primitive neutral/85; confirm canonical Figma name on next REST sync."
+          "_dark_note": "Changed Ocean #02271F -> charcoal #343432 (2026-06-19 MCP sync; verified in dark frames 305:488 + 142:1638 + screenshot). Primitive is neutral/90 (canonical Figma name confirmed by user 2026-06-19; the value #343432 read back from ghost/bg + card/small/bg dark)."
         },
         "subtle": {
           "light": "#F3F3F2",
@@ -289,7 +289,7 @@
         "bg": {
           "light": "#FFFFFF",
           "dark": "#343432",
-          "_note": "Figma stores a non-transparent color for ghost-bg; visually it matches the page bg. Tracked bg/default: dark changed Ocean #02271F -> charcoal #343432 (2026-06-19), so ghost/bg dark followed to #343432 (verified in dark frames 305:488 + 142:1638). Aliases neutral/85."
+          "_note": "Figma stores a non-transparent color for ghost-bg; visually it matches the page bg. Aliases neutral/90 #343432 in dark (verified in dark frames 305:488 + 142:1638), matching bg/default."
         },
         "bgHover": {
           "light": "#E2FFDC",
@@ -360,8 +360,8 @@
     "dropdown": {
       "bg": {
         "light": "#FFFFFFD9",
-        "dark": "???",
-        "_note": "85% alpha white."
+        "dark": "#343432",
+        "_note": "Light = 85% alpha white. Dark swapped to alias neutral/90 #343432 (user 2026-06-19), which is solid — the old 85% translucency is dropped in dark since it now aliases a solid primitive. No dark dropdown frame exists to read directly; value derived from the confirmed neutral/90 = #343432. Re-confirm solid-vs-translucent if a dark dropdown frame is added."
       },
       "_extra": "Uses Background blur effect (radius: 20px)."
     },
@@ -474,12 +474,12 @@
           "hover": { "light": "#C2F4C4", "dark": "#659A7E" }
         },
         "bg": {
-          "default": { "light": "#FFFFFF", "dark": "#02271F" },
+          "default": { "light": "#FFFFFF", "dark": "#343432" },
           "hover": { "light": "#F2F6F2", "dark": "#124035" }
         },
         "text": { "light": "#1D1D1B", "dark": "#FFFFFF" }
       },
-      "_note": "Playbook option blocks (512:2131, PlaybookOption). The component DOES change in dark mode — featured: neutral-75 card / lime badge (lime-hover on hover) / white text / ocean glyph; small: black card / moss badge / white text + glyph; both hover to a forest card. Dark resolutions verified by resolving 512:2131 in dark mode."
+      "_note": "Playbook option blocks (512:2131, PlaybookOption). The component DOES change in dark mode — featured: neutral-75 card / lime badge (lime-hover on hover) / white text / ocean glyph; small: neutral-90 #343432 card (changed from Ocean #02271F 2026-06-19, read from 512:2131 in dark) / moss badge / white text + glyph; both hover to a forest card. Dark resolutions verified by resolving 512:2131 in dark mode."
     }
   },
   "typography": {

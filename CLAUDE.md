@@ -502,7 +502,7 @@ npm run format            # prettier --write
   (`placement="right"`, `size="sm"` — which already matches Figma: ocean bg,
   snow text, body/xs, 4/8 padding, 4px radius). 12×12 ghost box (8px `x` icon
   + 2px padding), all colours from the **mode-aware** ghost-button tokens
-  (`--button-ghost-bg` white/charcoal — dark is `neutral-85` `#343432`, matching
+  (`--button-ghost-bg` white/charcoal — dark is `neutral-90` `#343432`, matching
   `bg/default`; changed from Ocean on 2026-06-19, `--button-ghost-bg-hover` pear/forest,
   `--button-ghost-text` ocean/white) — so unlike the lime components, the X
   correctly flips for dark mode. Note the X glyph uses `button/ghost/text`
@@ -672,10 +672,11 @@ the next pull from Figma doesn't blow them away.
 ## Token map of note
 
 - `--text-primary` light: `#1D1D1B`, dark: `#FFFFFF`
-- `--bg-default` light: `#FFFFFF`, dark: `#343432` (Neutral-85 charcoal —
+- `--bg-default` light: `#FFFFFF`, dark: `#343432` (Neutral-90 charcoal —
   changed from Ocean `#02271F` on 2026-06-19 via MCP sync; verified in dark
-  frames `305:488` + `142:1638` + screenshot. Introduced the `--color-neutral-85`
-  `#343432` primitive — confirm its canonical Figma name on the next REST sync.)
+  frames `305:488` + `142:1638` + screenshot. Backed by the `--color-neutral-90`
+  `#343432` primitive — canonical Figma name `neutral/90`, confirmed by the user
+  2026-06-19. Also backs `button/ghost/bg`, `card/small/bg`, `dropdown/bg` in dark.)
 - `--surface-action` light + dark: `#147D5C` (Emerald — same per Figma)
 - `--color-border-focus` light: `#659A7E` (**Moss** — changed from Emerald
   `#147D5C` on 2026-06-17, confirmed via input + login frames), dark: `#00A75D`
@@ -684,8 +685,15 @@ the next pull from Figma doesn't blow them away.
 - `--button-primary-bg` light: `#147D5C` Emerald, dark: `#97F881` **Lime**
 - `--button-primary-text` light: `#FFFFFF`, dark: `#02271F` (dark text on light bg)
 - `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
-- `--button-ghost-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-85 — authored to
+- `--button-ghost-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — authored to
   match `bg/default`; followed it Ocean → charcoal on 2026-06-19)
+- `--card-small-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — swapped from
+  Ocean `#02271F` on 2026-06-19; read directly from `512:2131` in dark)
+- `--dropdown-bg` light: `#FFFFFFD9` (85% white, frosted + backdrop-blur), dark:
+  `#343432` (Neutral-90, **solid**). Dark was swapped to alias the solid
+  `neutral/90` primitive on 2026-06-19, which drops the prior 85% translucency in
+  dark (light keeps it). No dark dropdown frame exists to read directly — if the
+  designer intends it translucent in dark too, set dark to `#343432D9`.
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
 - **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`
@@ -846,9 +854,8 @@ without credentials.
   AA (4.5:1)**, and stop-dark `#F87171` (5.78 → 4.51) is right at the edge — the
   whole reason it replaced `#D91919` was to clear 4.5 on the old Ocean bg.
   Re-verify these two dark pairings; if real, they need darker dark-mode
-  resolutions in Figma. Also confirm the canonical Figma name for the new
-  `#343432` primitive (code provisionally calls it `--color-neutral-85`) on the
-  next REST sync.
+  resolutions in Figma. (The `#343432` primitive's canonical Figma name is
+  `neutral/90`, confirmed 2026-06-19.)
 - **Designer task:** add `color/status/stop-dark` to the Figma variable library.
   Code currently ships `--color-status-stop-dark: #F87171` as a primitive because
   `#D91919` only gives 3.12:1 contrast on the dark `brand-ocean` background
