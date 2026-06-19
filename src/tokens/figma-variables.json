@@ -84,6 +84,7 @@
       },
       "neutral": {
         "black": "#1D1D1B",
+        "85": "#343432",
         "75": "#545452",
         "50": "#8A8A89",
         "25": "#C1C1C1",
@@ -96,7 +97,7 @@
         "stop": "#D91919",
         "stop-dark": "#F87171",
         "link": "#0038FF",
-        "link-dark": "#6B8AFF",
+        "link-dark": "#87A0FF",
         "_note": "stop-dark is a code-side addition (not yet in Figma). 5.70:1 on brand-ocean \u2014 see CLAUDE.md \u2192 Open TODOs for the designer ask."
       }
     },
@@ -140,7 +141,8 @@
       "bg": {
         "default": {
           "light": "#FFFFFF",
-          "dark": "#02271F"
+          "dark": "#343432",
+          "_dark_note": "Changed Ocean #02271F -> charcoal #343432 (2026-06-19 MCP sync; verified in dark frames 305:488 + 142:1638 + screenshot). New primitive neutral/85; confirm canonical Figma name on next REST sync."
         },
         "subtle": {
           "light": "#F3F3F2",
@@ -179,7 +181,7 @@
         },
         "link": {
           "light": "#0038FF",
-          "dark": "#6B8AFF"
+          "dark": "#87A0FF"
         }
       },
       "icon": {

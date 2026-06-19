@@ -37,6 +37,7 @@
 
   /* Neutrals */
   --color-neutral-black:       #1D1D1B;
+  --color-neutral-85:          #343432;   /* dark-mode page surface (bg/default dark) */
   --color-neutral-75:          #545452;
   --color-neutral-50:          #8A8A89;
   --color-neutral-25:          #C1C1C1;
@@ -51,7 +52,7 @@
   --color-status-stop-hover:   #A91B1B;
   --color-status-stop-dark:    #F87171; /* Dark-mode pair — 5.70:1 on brand-ocean (#02271F) */
   --color-status-link:         #0038FF;
-  --color-status-link-dark:    #6B8AFF;
+  --color-status-link-dark:    #87A0FF;
 
   /* Overlay */
   --color-overlay-35:          #1D1D1B59;   /* 35% alpha brand/black */
@@ -432,7 +433,7 @@
    ========================================================= */
 [data-theme="dark"] {
   /* Backgrounds */
-  --color-bg-default:      var(--color-brand-ocean);
+  --color-bg-default:      var(--color-neutral-85);
   --color-bg-subtle:       var(--color-brand-black);
   --color-bg-muted:        var(--color-green-forest);
   --color-bg-inverse:      var(--color-brand-white);
@@ -474,7 +475,15 @@
   --color-success-subtle:  var(--color-green-forest);
   --color-success-text:    var(--color-green-leaf);
 
-  /* Warning / Info — Figma keeps these identical across modes; light values inherit. */
+  /* Warning — Figma keeps these identical across modes; light values inherit. */
+
+  /* Info (dark) — the info/link family resolves to status/link-dark in dark,
+     matching --color-text-link + --color-icon-info above. The light #0038FF is
+     near-illegible on the dark surface; link-dark #87A0FF = 5.05:1 on
+     bg/default (#343432), WCAG AA. */
+  --color-info-default: var(--color-status-link-dark);
+  --color-info-subtle:  var(--color-status-link-dark);
+  --color-info-text:    var(--color-status-link-dark);
 
   /* Danger (dark) — Figma's #D91919 only hits 3.12:1 on brand-ocean, so the
      text + icon surfaces switch to status/stop-dark (#F87171 = 5.70:1, WCAG AA).
@@ -587,7 +596,7 @@
    Mirrors the dark block above. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg-default:      var(--color-brand-ocean);
+    --color-bg-default:      var(--color-neutral-85);
     --color-bg-subtle:       var(--color-brand-black);
     --color-bg-muted:        var(--color-green-forest);
     --color-bg-inverse:      var(--color-brand-white);
@@ -617,6 +626,11 @@
 
     --color-success-subtle: var(--color-green-forest);
     --color-success-text:   var(--color-green-leaf);
+
+    /* Info (dark) — see [data-theme="dark"] block; link-dark for AA contrast. */
+    --color-info-default: var(--color-status-link-dark);
+    --color-info-subtle:  var(--color-status-link-dark);
+    --color-info-text:    var(--color-status-link-dark);
 
     --color-icon-default: var(--color-brand-white);
     --color-icon-subtle:  var(--color-neutral-50);

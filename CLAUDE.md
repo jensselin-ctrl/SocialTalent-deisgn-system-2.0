@@ -671,7 +671,10 @@ the next pull from Figma doesn't blow them away.
 ## Token map of note
 
 - `--text-primary` light: `#1D1D1B`, dark: `#FFFFFF`
-- `--bg-default` light: `#FFFFFF`, dark: `#02271F` (Ocean)
+- `--bg-default` light: `#FFFFFF`, dark: `#343432` (Neutral-85 charcoal —
+  changed from Ocean `#02271F` on 2026-06-19 via MCP sync; verified in dark
+  frames `305:488` + `142:1638` + screenshot. Introduced the `--color-neutral-85`
+  `#343432` primitive — confirm its canonical Figma name on the next REST sync.)
 - `--surface-action` light + dark: `#147D5C` (Emerald — same per Figma)
 - `--color-border-focus` light: `#659A7E` (**Moss** — changed from Emerald
   `#147D5C` on 2026-06-17, confirmed via input + login frames), dark: `#00A75D`
@@ -682,6 +685,19 @@ the next pull from Figma doesn't blow them away.
 - `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
+- **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`
+  (`status/link-dark`). `link-dark` was retuned `#6B8AFF` → `#87A0FF` on
+  2026-06-19 to clear AA (5.05:1) on the new `#343432` bg. **The whole info/link
+  family resolves to `link-dark` in dark mode** — `--color-text-link`,
+  `--color-icon-info`, AND `--color-info-default/subtle/text`. The three
+  `--color-info-*` tokens were previously left inheriting the light `#0038FF` in
+  dark (a stale "Warning/Info identical across modes" assumption) — that scored
+  1.79:1 on the dark surface (illegible) and was fixed 2026-06-19. **Caveat:**
+  `--color-info-*` are code-side semantic tokens (no `color/info/*` variable
+  seen in the Figma frame extracts — only `status/link` + `status/link-dark`),
+  so after a `tokens:sync` (REST) confirm the info dark resolutions survived
+  regeneration; if not, they belong in the hand-curated section of
+  `scripts/sync-tokens.mjs`.
 - Spacing scale `--space-0`..`--space-13` = `0, 2, 4, 8, 12, 16, 20, 24, 32,
   40, 48, 64, 80, 96 px`
 - Radius scale `--radius-{none, sm, md, lg, xl, 2xl, full}` = `0, 2, 4, 8, 12,
@@ -818,6 +834,18 @@ without credentials.
 
 ## Open TODOs (handed off to the user)
 
+- **Designer task / WCAG re-check (2026-06-19):** dark `color/bg/default` changed
+  from Ocean `#02271F` to charcoal `#343432` (pulled via MCP sync, verified in
+  dark frames `305:488` + `142:1638`). The lighter surface drops contrast for
+  anything sitting *directly* on the page default. **link-dark was fixed in Figma
+  → `#87A0FF` (5.05:1 on `#343432`, passes AA) and pulled in here (2026-06-19).**
+  Still outstanding on the new bg: **text/tertiary `#8A8A89` (4.63 → 3.61) fails
+  AA (4.5:1)**, and stop-dark `#F87171` (5.78 → 4.51) is right at the edge — the
+  whole reason it replaced `#D91919` was to clear 4.5 on the old Ocean bg.
+  Re-verify these two dark pairings; if real, they need darker dark-mode
+  resolutions in Figma. Also confirm the canonical Figma name for the new
+  `#343432` primitive (code provisionally calls it `--color-neutral-85`) on the
+  next REST sync.
 - **Designer task:** add `color/status/stop-dark` to the Figma variable library.
   Code currently ships `--color-status-stop-dark: #F87171` as a primitive because
   `#D91919` only gives 3.12:1 contrast on the dark `brand-ocean` background
