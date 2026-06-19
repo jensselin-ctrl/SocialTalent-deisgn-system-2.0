@@ -291,7 +291,7 @@
 
   /* ---------- Component: Dropdown ----------
      Figma uses a literal rgba (85% alpha) for both modes — no alias possible. */
-  --color-dropdown-bg: rgba(255, 255, 255, 0.85);
+  --color-dropdown-bg: var(--color-brand-white);
 
   /* ---------- Shadow (literal rgba per mode) ---------- */
   --color-shadow-default: rgba(29, 29, 27, 0.3);

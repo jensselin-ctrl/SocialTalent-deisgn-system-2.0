@@ -689,11 +689,10 @@ the next pull from Figma doesn't blow them away.
   match `bg/default`; followed it Ocean → charcoal on 2026-06-19)
 - `--card-small-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — swapped from
   Ocean `#02271F` on 2026-06-19; read directly from `512:2131` in dark)
-- `--dropdown-bg` light: `#FFFFFFD9` (85% white, frosted + backdrop-blur), dark:
-  `#343432` (Neutral-90, **solid**). Dark was swapped to alias the solid
-  `neutral/90` primitive on 2026-06-19, which drops the prior 85% translucency in
-  dark (light keeps it). No dark dropdown frame exists to read directly — if the
-  designer intends it translucent in dark too, set dark to `#343432D9`.
+- `--dropdown-bg` light: `#FFFFFF` (solid white), dark: `#343432` (Neutral-90,
+  solid). **Fully opaque in both modes** as of 2026-06-19 (node `215:243`) — was
+  85% translucent white (`#FFFFFFD9`) + backdrop-blur; the blur effect is still
+  defined on the component but is now moot since the fill is opaque.
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
 - **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`
