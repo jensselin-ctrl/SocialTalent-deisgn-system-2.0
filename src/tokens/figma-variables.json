@@ -288,8 +288,8 @@
       "ghost": {
         "bg": {
           "light": "#FFFFFF",
-          "dark": "#02271F",
-          "_note": "Figma stores a non-transparent color for ghost-bg; visually it matches the page bg. Implementations typically use `transparent`."
+          "dark": "#343432",
+          "_note": "Figma stores a non-transparent color for ghost-bg; visually it matches the page bg. Tracked bg/default: dark changed Ocean #02271F -> charcoal #343432 (2026-06-19), so ghost/bg dark followed to #343432 (verified in dark frames 305:488 + 142:1638). Aliases neutral/85."
         },
         "bgHover": {
           "light": "#E2FFDC",

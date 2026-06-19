@@ -502,7 +502,8 @@ npm run format            # prettier --write
   (`placement="right"`, `size="sm"` — which already matches Figma: ocean bg,
   snow text, body/xs, 4/8 padding, 4px radius). 12×12 ghost box (8px `x` icon
   + 2px padding), all colours from the **mode-aware** ghost-button tokens
-  (`--button-ghost-bg` white/ocean, `--button-ghost-bg-hover` pear/forest,
+  (`--button-ghost-bg` white/charcoal — dark is `neutral-85` `#343432`, matching
+  `bg/default`; changed from Ocean on 2026-06-19, `--button-ghost-bg-hover` pear/forest,
   `--button-ghost-text` ocean/white) — so unlike the lime components, the X
   correctly flips for dark mode. Note the X glyph uses `button/ghost/text`
   (`#02271F`), **not** `icon/default`. `tooltip={null}` suppresses the tooltip.
@@ -683,6 +684,8 @@ the next pull from Figma doesn't blow them away.
 - `--button-primary-bg` light: `#147D5C` Emerald, dark: `#97F881` **Lime**
 - `--button-primary-text` light: `#FFFFFF`, dark: `#02271F` (dark text on light bg)
 - `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
+- `--button-ghost-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-85 — authored to
+  match `bg/default`; followed it Ocean → charcoal on 2026-06-19)
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
 - **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`

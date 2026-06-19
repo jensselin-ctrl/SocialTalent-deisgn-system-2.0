@@ -511,7 +511,7 @@
   --color-button-secondary-text:       var(--color-green-lime);
   --color-button-secondary-text-hover: var(--color-green-lime);
 
-  --color-button-ghost-bg:       var(--color-brand-ocean);
+  --color-button-ghost-bg:       var(--color-neutral-85);
   --color-button-ghost-bg-hover: var(--color-green-forest);
   --color-button-ghost-text:     var(--color-brand-white);
 
@@ -654,7 +654,7 @@
     --color-button-secondary-border:     var(--color-green-lime);
     --color-button-secondary-text:       var(--color-green-lime);
     --color-button-secondary-text-hover: var(--color-green-lime);
-    --color-button-ghost-bg:             var(--color-brand-ocean);
+    --color-button-ghost-bg:             var(--color-neutral-85);
     --color-button-ghost-bg-hover:       var(--color-green-forest);
     --color-button-ghost-text:           var(--color-brand-white);
     --color-button-sleep-bg:             var(--color-neutral-75);
