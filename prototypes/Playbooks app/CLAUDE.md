@@ -95,7 +95,8 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
 The **preview pane** uses `bg/subtle` (the `PreviewHeader` there is forced
 transparent so the whole right side reads subtle) and holds a `PreviewHeader`
 (preview variant: eye + title + 8-role "Select role" `Dropdown` + "Updated 15
-min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
+min ago" + Deploy `Button`) over the `JobDescriptionWindow`. Clicking **Deploy**
+shows the `PopupMessage` success toast (see Behaviour below).
 
 ## Behaviour beyond the static Figma frame
 
@@ -166,6 +167,16 @@ min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
   **Remove** (`onRemoveGuidelines`) clears the attachment, returns the block to
   its empty start state (the `ChatInput` prompt), and re-runs the preview
   generation so the job description loads again (now without the custom guides).
+
+- **Deploy success toast (`PopupMessage`).** Clicking **Deploy** in the preview
+  header shows the design-system `PopupMessage` card (Figma "Popup message"
+  `590:2722`) — a success badge + "Success!" + message + close X. The prototype
+  positions it as a fixed bottom-centre toast (`.toast` in
+  `PlaybookEditorPage.module.css`: slide-up + fade-in entrance, soft drop-shadow,
+  `z-index` above the Modal scrim) and auto-dismisses it after 5s (the X closes
+  it sooner). Message copy: "Your Job Post Playbook is now live. New job
+  requisitions will automatically generate market-ready posts." Respects
+  `prefers-reduced-motion` (no entrance animation).
 
 ## Notes / fidelity
 

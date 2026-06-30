@@ -401,6 +401,43 @@ for (const [name, value] of TYPO) {
 lines.push("}");
 lines.push("");
 
+// 4g — EXTRAS: hand-curated, MODE-FLIPPING tokens not (yet) in the Figma
+//      variable library. Emitted into :root (light), [data-theme="dark"], AND
+//      the prefers-color-scheme fallback so OS-dark consumers (e.g. the
+//      Playbooks prototype) flip too. Move into Figma when adopted, then drop
+//      the entry here.
+const EXTRAS = [
+  {
+    name: "--color-shadow-glyph",
+    comment:
+      "Soft glyph drop-shadow colour — brand-black (light) / brand-white (dark) at very low opacity. Used by SuccessBadge's check. Not yet a Figma variable.",
+    light: "color-mix(in srgb, var(--color-brand-black) 16%, transparent)",
+    dark: "color-mix(in srgb, var(--color-brand-white) 16%, transparent)",
+  },
+];
+if (EXTRAS.length > 0) {
+  lines.push("/* =========================================================");
+  lines.push("   EXTRAS — hand-curated, mode-flipping tokens not yet in Figma.");
+  lines.push("   ========================================================= */");
+  lines.push(":root {");
+  for (const e of EXTRAS) {
+    if (e.comment) lines.push(`  /* ${e.comment} */`);
+    lines.push(`  ${e.name}: ${e.light};`);
+  }
+  lines.push("}");
+  lines.push("");
+  lines.push('[data-theme="dark"] {');
+  for (const e of EXTRAS) lines.push(`  ${e.name}: ${e.dark};`);
+  lines.push("}");
+  lines.push("");
+  lines.push("@media (prefers-color-scheme: dark) {");
+  lines.push('  :root:not([data-theme="light"]) {');
+  for (const e of EXTRAS) lines.push(`    ${e.name}: ${e.dark};`);
+  lines.push("  }");
+  lines.push("}");
+  lines.push("");
+}
+
 const css = lines.join("\n");
 
 // ----------- 5. Write outputs ----------------------------------------------

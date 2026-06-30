@@ -702,3 +702,21 @@
     --color-shadow-default: rgba(151, 248, 129, 0.55);
   }
 }
+
+/* =========================================================
+   EXTRAS — hand-curated, mode-flipping tokens not yet in Figma.
+   ========================================================= */
+:root {
+  /* Soft glyph drop-shadow colour — brand-black (light) / brand-white (dark) at very low opacity. Used by SuccessBadge's check. Not yet a Figma variable. */
+  --color-shadow-glyph: color-mix(in srgb, var(--color-brand-black) 16%, transparent);
+}
+
+[data-theme="dark"] {
+  --color-shadow-glyph: color-mix(in srgb, var(--color-brand-white) 16%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-shadow-glyph: color-mix(in srgb, var(--color-brand-white) 16%, transparent);
+  }
+}

@@ -1,0 +1,19 @@
+/* Primary-green badge (emerald light / lime dark) with a check glyph that
+   inherits the on-button text colour via currentColor. 14px glyph + 8px
+   padding → 30px circle. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--space-3); /* 8 */
+  border-radius: var(--radius-full);
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+
+/* Soft drop-shadow via a mode-flipping token: brand-black-based in light,
+   brand-white-based in dark (both very low opacity). */
+.check {
+  filter: drop-shadow(0 4px 2px var(--color-shadow-glyph));
+}

@@ -182,8 +182,38 @@ npm run format            # prettier --write
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
 | `SegmentedToggle` | ✓ | `Components/SegmentedToggle/Variants`, `…/Uncontrolled`, `…/ThreeSegmentsHug` | `532:2625` ("Toggle of content" — "All active" `532:2624` + "My playbooks active" `532:2623`) |
+| `SuccessBadge` | ✓ | `Components/SuccessBadge/Default`, `…/CustomGlyph` | `590:1938` ("Cuccess component" — circle + check `590:1935`) |
+| `PopupMessage` | ✓ | `Components/PopupMessage/Default`, `…/WithoutClose`, `…/CustomCopy` | `590:2722` ("Popup message" — composes `SuccessBadge` `590:2714` + text + close `590:1154`) |
 
 ### Behaviour beyond Figma
+
+- **`SuccessBadge` — circular success badge (Figma "Cuccess component"
+  `590:1938`; typo for "Success" corrected in the code).** A `button/primary/bg`
+  circle (emerald → lime in dark) with `space/3` (8px) padding around a 14px
+  glyph (`icon` prop, defaults to `check`) that inherits `button/primary/text`
+  via currentColor (white → dark) plus a subtle `0 4px 2px` drop-shadow whose
+  colour is the mode-flipping `--color-shadow-glyph` token (brand-black-based in
+  light, brand-white-based in dark, 16% opacity — so in dark it reads as a soft
+  white glow rather than an invisible black shadow) → 30×30. Decorative by
+  default (`aria-hidden`); override for standalone use. **Mode-aware.** Composed
+  by `PopupMessage` (the Figma popup's badge is an instance of this component).
+
+- **`PopupMessage` — success notification card (Figma "Popup message"
+  `590:2722`).** A horizontal card (`bg/default`, 1px `border/default`,
+  `radius/lg` 8px, padding `space/7`/`space/9` **24/40**, `inline-flex`):
+  a `SuccessBadge` (composed), then a text column (fixed 360px, `space/2` 4px
+  gap) — a `title` (`heading/h5` DemiBold 18/26, defaults to "Success!") + a
+  message line (`children`; `body/sm` = **14/20 Regular**). When `onClose` is
+  set, a trailing transparent `x` icon button (24px, `icon/default`, `closeLabel`
+  defaults to "Dismiss") renders 40px (`space/9`) to the right. Root is
+  `role="status"` so the message is announced. **Mode-aware with no new tokens**
+  — verified in both modes (light: bg #fff / border #e2e2e2 / emerald badge /
+  #1d1d1b text; dark: bg #343432 / border #545452 / lime badge / white text) +
+  axe 0 violations. The card draws itself; positioning (inline vs fixed toast)
+  is the consumer's job — the Playbooks prototype floats it as a bottom-centre
+  deploy toast. **2026-06-30 update** (`590:750`): vertical padding tightened
+  32→24, message restyled 16/20 Medium → `body/sm` 14/20 Regular, and the badge
+  extracted into the standalone `SuccessBadge`.
 
 - **`SegmentedToggle` — segmented single-select control (Figma "Toggle of
   content" `532:2625`).** A pistache-filled active segment on a neutral
@@ -695,6 +725,14 @@ the next pull from Figma doesn't blow them away.
   `backdrop-filter` was removed 2026-06-19 (no effect on an opaque fill).
 - `--tooltip-bg` light: `#02271F`, dark: `#F2F6F2` (Snow — inverted; Figma has no
   explicit dark resolution yet)
+- `--color-shadow-glyph` light: `color-mix(brand-black 16%, transparent)`, dark:
+  `color-mix(brand-white 16%, transparent)` — a soft, mode-flipping drop-shadow
+  *colour* for glyphs sitting on a coloured chip (used by `SuccessBadge`'s
+  check). **Not a Figma variable** — hand-curated in the `EXTRAS` section of
+  `scripts/sync-tokens.mjs` (emitted into `:root` + `[data-theme=dark]` + the
+  `@media` fallback) so a REST `tokens:sync` reproduces it. Geometry
+  (`0 4px 2px`) stays in the component; only the colour flips. See the designer
+  task below to promote it into Figma.
 - **Info / link family** light: `#0038FF` (`status/link`), dark: `#87A0FF`
   (`status/link-dark`). `link-dark` was retuned `#6B8AFF` → `#87A0FF` on
   2026-06-19 to clear AA (5.05:1) on the new `#343432` bg. **The whole info/link
@@ -756,6 +794,13 @@ generated file contains:
    `data-theme="light"`). Storybook can't catch this — verify OS-dark via a
    no-`data-theme` consumer or emulated `prefers-color-scheme`.
 5. A **COMPAT** section that forwards legacy kebab-cased names (`--bg-default`, `--button-primary-bg`, …) to the new `--color-…` authoritative names
+6. An **EXTRAS** section — hand-curated, mode-flipping tokens that don't yet
+   exist as Figma variables. Defined in the `EXTRAS` array near the bottom of
+   `scripts/sync-tokens.mjs` (`{name, light, dark}`), emitted into `:root`,
+   `[data-theme="dark"]`, AND the `@media (prefers-color-scheme: dark)` fallback
+   so OS-dark consumers flip too. Currently holds `--color-shadow-glyph`. When a
+   token here is added to Figma, delete its `EXTRAS` entry so the generated
+   value takes over.
 
 The compat layer is hand-curated in `scripts/sync-tokens.mjs` (`COMPAT` + `TYPO`
 arrays near the bottom). If a token is renamed in Figma, also update the compat
@@ -855,6 +900,12 @@ without credentials.
   Re-verify these two dark pairings; if real, they need darker dark-mode
   resolutions in Figma. (The `#343432` primitive's canonical Figma name is
   `neutral/90`, confirmed 2026-06-19.)
+- **Designer task:** add a `color/shadow/glyph` variable to Figma — a soft,
+  mode-flipping drop-shadow colour (brand-black @ ~16% in light, brand-white @
+  ~16% in dark) for glyphs on coloured chips (the `SuccessBadge` check). Code
+  currently ships it via the hand-curated `EXTRAS` block in
+  `scripts/sync-tokens.mjs` (mirrored into `tokens.css`). Once Figma adopts it,
+  delete the `EXTRAS` entry and re-sync. Mirrors the `status-stop-dark` pattern.
 - **Designer task:** add `color/status/stop-dark` to the Figma variable library.
   Code currently ships `--color-status-stop-dark: #F87171` as a primitive because
   `#D91919` only gives 3.12:1 contrast on the dark `brand-ocean` background

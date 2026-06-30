@@ -85,3 +85,42 @@
     width: 360px;
   }
 }
+
+/* Deploy success toast — a fixed full-viewport layer that centres the card on
+   the page (both axes). The backdrop is click-through (pointer-events: none) so
+   it never blocks the page; only the card itself is interactive. */
+.toast {
+  position: fixed;
+  inset: 0;
+  z-index: 1100; /* above the Modal scrim (1000) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7); /* 24 — keep the card off the edges on small screens */
+  pointer-events: none;
+}
+
+/* The PopupMessage card draws itself; this only adds the floating elevation +
+   entrance animation and re-enables pointer events on the card. */
+.toastCard {
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 24px rgba(2, 39, 31, 0.18));
+  animation: toastIn 220ms ease-out;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toastCard {
+    animation: none;
+  }
+}

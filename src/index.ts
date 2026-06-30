@@ -135,6 +135,12 @@ export type {
 export { Modal } from "./components/Modal";
 export type { ModalProps } from "./components/Modal";
 
+export { SuccessBadge } from "./components/SuccessBadge";
+export type { SuccessBadgeProps } from "./components/SuccessBadge";
+
+export { PopupMessage } from "./components/PopupMessage";
+export type { PopupMessageProps } from "./components/PopupMessage";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

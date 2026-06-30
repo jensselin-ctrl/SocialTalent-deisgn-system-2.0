@@ -12,6 +12,7 @@ import {
   Dropdown,
   Button,
   JobDescriptionWindow,
+  PopupMessage,
   type IconName,
   type ChatAttachment,
 } from "@design-system";
@@ -103,6 +104,15 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   const [guidelinesSaved, setGuidelinesSaved] = useState(false);
   // Send animates the generation; Edit reopens with the content already shown.
   const [guidelinesAnimate, setGuidelinesAnimate] = useState(true);
+
+  // Clicking Deploy shows the success toast; it auto-dismisses after 5s (the
+  // X closes it sooner).
+  const [deployedOpen, setDeployedOpen] = useState(false);
+  useEffect(() => {
+    if (!deployedOpen) return;
+    const t = window.setTimeout(() => setDeployedOpen(false), 5000);
+    return () => window.clearTimeout(t);
+  }, [deployedOpen]);
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -343,7 +353,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
           }
           meta="Updated 15 min ago"
           action={
-            <Button variant="primary" size="md" startIcon="deploy">
+            <Button variant="primary" size="md" startIcon="deploy" onClick={() => setDeployedOpen(true)}>
               Deploy
             </Button>
           }
@@ -373,6 +383,15 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         onApprove={onApproveGuidelines}
         animate={guidelinesAnimate}
       />
+
+      {deployedOpen && (
+        <div className={styles.toast} role="region" aria-label="Notifications">
+          <PopupMessage className={styles.toastCard} onClose={() => setDeployedOpen(false)}>
+            Your Job Post Playbook is now live. New job requisitions will
+            automatically generate market-ready posts.
+          </PopupMessage>
+        </div>
+      )}
     </div>
   );
 }
