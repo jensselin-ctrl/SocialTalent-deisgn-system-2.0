@@ -20,6 +20,7 @@ import {
 import type { Playbook } from "./playbooks.data";
 import { DraggableToggleList } from "./DraggableToggleList";
 import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
+import { Confetti } from "./Confetti";
 import { JobDescriptionDoc } from "./JobDescriptionDoc";
 import styles from "./PlaybookEditorPage.module.css";
 
@@ -412,6 +413,8 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
           <LogoLoop size="3xl" aria-label="Deploying" />
         </div>
       )}
+
+      {deployedOpen && <Confetti />}
 
       {deployedOpen && (
         <div className={styles.toast} role="region" aria-label="Notifications">

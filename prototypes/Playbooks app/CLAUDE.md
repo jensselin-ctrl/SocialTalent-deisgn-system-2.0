@@ -31,6 +31,7 @@ src/
   CompanyGuidelinesModal.tsx  The "Preview of your company guidelines" popup (Send from Make It Yours)
   CompanyGuidelinesModal.module.css  Per-word reveal + fade-in for the generating sequence
   DraggableToggleList.tsx     Drag-to-reorder Job Post Blocks (pointer + keyboard, dependency-free)
+  Confetti.tsx                Canvas confetti burst (brand-green palette) for the deploy success
   LoginPage.tsx               Login ↔ forgot two-column page (ported from login-flow)
   LoginPage.module.css        Login layout + waterfall cascade (shared by CreatePasswordPage)
   CreatePasswordPage.tsx      Reset/create-password view (reuses LoginPage layout)
@@ -180,10 +181,17 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
   simulate the deploy, then it swaps to the success toast. Driven by a `deploying`
   flag + a cleanup-able timer (`onDeploy`); re-clicking is ignored while in
   progress.
-- **Deploy success toast (`PopupMessage`).** After the overlay, the prototype
-  shows the design-system `PopupMessage` card (Figma "Popup message"
-  `590:2722`) — a success badge + "Success!" + message + close X — positioned as
-  a fixed centred toast (`.toast` in
+- **Deploy success toast (`PopupMessage`) + confetti.** After the overlay, the
+  prototype shows the design-system `PopupMessage` card (Figma "Popup message"
+  `590:2722`) — a success badge + "Success!" + message + close X — together with
+  a `Confetti` burst (`Confetti.tsx`). The confetti is a dependency-free
+  `<canvas>` overlay (`z-index` 1090 — BEHIND the toast (1100) so the card stays
+  readable; click-through) that reads the brand-green palette from the design
+  tokens at runtime (Emerald, Ocean, Forest, Leaf, Moss, Lime, Pistache, Pastel,
+  Pear, Frost, Snow), fires one centre burst of rounded pieces with gravity +
+  flutter for ~1.9s, then clears. Decorative (`aria-hidden`); skipped under
+  `prefers-reduced-motion`. The toast is
+  positioned as a fixed centred element (`.toast` in
   `PlaybookEditorPage.module.css`: slide-up + fade-in entrance, soft drop-shadow,
   `z-index` above the Modal scrim) and auto-dismisses it after 5s (the X closes
   it sooner). Message copy: "Your Job Post Playbook is now live. New job
