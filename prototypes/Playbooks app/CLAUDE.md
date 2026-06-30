@@ -100,7 +100,8 @@ The **preview pane** uses `bg/subtle` (the `PreviewHeader` there is forced
 transparent so the whole right side reads subtle) and holds a `PreviewHeader`
 (preview variant: eye + title + 8-role "Select role" `Dropdown` + "Updated 15
 min ago" + Deploy `Button`) over the `JobDescriptionWindow`. Clicking **Deploy**
-shows the `PopupMessage` success toast (see Behaviour below).
+plays a short deploy sequence — a soft logo-animation overlay, then the
+`PopupMessage` success toast (see Behaviour below).
 
 ## Behaviour beyond the static Figma frame
 
@@ -172,10 +173,17 @@ shows the `PopupMessage` success toast (see Behaviour below).
   its empty start state (the `ChatInput` prompt), and re-runs the preview
   generation so the job description loads again (now without the custom guides).
 
-- **Deploy success toast (`PopupMessage`).** Clicking **Deploy** in the preview
-  header shows the design-system `PopupMessage` card (Figma "Popup message"
-  `590:2722`) — a success badge + "Success!" + message + close X. The prototype
-  positions it as a fixed bottom-centre toast (`.toast` in
+- **Deploy sequence (overlay → success toast).** Clicking **Deploy** in the
+  preview header first shows a soft "working" overlay (`.deployOverlay`) — a
+  mode-aware translucent veil of the page bg with a 2px blur, holding a centred
+  `LogoLoop` (`size="3xl"`, `role="status"`) — for `DEPLOY_MS` (2200ms) to
+  simulate the deploy, then it swaps to the success toast. Driven by a `deploying`
+  flag + a cleanup-able timer (`onDeploy`); re-clicking is ignored while in
+  progress.
+- **Deploy success toast (`PopupMessage`).** After the overlay, the prototype
+  shows the design-system `PopupMessage` card (Figma "Popup message"
+  `590:2722`) — a success badge + "Success!" + message + close X — positioned as
+  a fixed centred toast (`.toast` in
   `PlaybookEditorPage.module.css`: slide-up + fade-in entrance, soft drop-shadow,
   `z-index` above the Modal scrim) and auto-dismisses it after 5s (the X closes
   it sooner). Message copy: "Your Job Post Playbook is now live. New job

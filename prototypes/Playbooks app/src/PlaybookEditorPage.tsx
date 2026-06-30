@@ -13,6 +13,7 @@ import {
   Button,
   JobDescriptionWindow,
   PopupMessage,
+  LogoLoop,
   type IconName,
   type ChatAttachment,
 } from "@design-system";
@@ -26,6 +27,8 @@ import styles from "./PlaybookEditorPage.module.css";
 type PreviewPhase = "empty" | "loading" | "ready";
 const FADE_MS = 320;
 const LOADING_MS = 4000;
+// Deploy simulates work: a soft logo-animation overlay before the success toast.
+const DEPLOY_MS = 2200;
 
 const USER_NAME = "Gavin Fogarty";
 
@@ -105,14 +108,34 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   // Send animates the generation; Edit reopens with the content already shown.
   const [guidelinesAnimate, setGuidelinesAnimate] = useState(true);
 
-  // Clicking Deploy shows the success toast; it auto-dismisses after 5s (the
+  // Clicking Deploy plays a soft "deploying" overlay (logo animation) to
+  // simulate work, then shows the success toast (auto-dismisses after 5s; the
   // X closes it sooner).
+  const [deploying, setDeploying] = useState(false);
   const [deployedOpen, setDeployedOpen] = useState(false);
+  const deployTimer = useRef<number | null>(null);
+  const clearDeploy = () => {
+    if (deployTimer.current !== null) {
+      window.clearTimeout(deployTimer.current);
+      deployTimer.current = null;
+    }
+  };
   useEffect(() => {
     if (!deployedOpen) return;
     const t = window.setTimeout(() => setDeployedOpen(false), 5000);
     return () => window.clearTimeout(t);
   }, [deployedOpen]);
+
+  const onDeploy = () => {
+    if (deploying) return;
+    clearDeploy();
+    setDeployedOpen(false);
+    setDeploying(true);
+    deployTimer.current = window.setTimeout(() => {
+      setDeploying(false);
+      setDeployedOpen(true);
+    }, DEPLOY_MS);
+  };
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -124,7 +147,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
       uploadTimer.current = null;
     }
   };
-  useEffect(() => () => { clearTimers(); clearUpload(); }, []);
+  useEffect(() => () => { clearTimers(); clearUpload(); clearDeploy(); }, []);
 
   const FILE_ID = "company-guidelines";
   const onAddFile = () => {
@@ -353,7 +376,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
           }
           meta="Updated 15 min ago"
           action={
-            <Button variant="primary" size="md" startIcon="deploy" onClick={() => setDeployedOpen(true)}>
+            <Button variant="primary" size="md" startIcon="deploy" onClick={onDeploy}>
               Deploy
             </Button>
           }
@@ -383,6 +406,12 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         onApprove={onApproveGuidelines}
         animate={guidelinesAnimate}
       />
+
+      {deploying && (
+        <div className={styles.deployOverlay} role="status" aria-label="Deploying your Playbook">
+          <LogoLoop size="3xl" aria-label="Deploying" />
+        </div>
+      )}
 
       {deployedOpen && (
         <div className={styles.toast} role="region" aria-label="Notifications">

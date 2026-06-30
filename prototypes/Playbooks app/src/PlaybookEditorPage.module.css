@@ -86,6 +86,37 @@
   }
 }
 
+/* Deploy "working" overlay — a soft, mode-aware veil of the page background
+   (with a gentle blur) holding the centred logo animation while we simulate the
+   deploy. Blocks interaction for its short duration, then the success toast
+   takes over. */
+.deployOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--color-bg-default) 72%, transparent);
+  backdrop-filter: blur(2px);
+  animation: deployFadeIn 200ms ease-out;
+}
+
+@keyframes deployFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deployOverlay {
+    animation: none;
+  }
+}
+
 /* Deploy success toast — a fixed full-viewport layer that centres the card on
    the page (both axes). The backdrop is click-through (pointer-events: none) so
    it never blocks the page; only the card itself is interactive. */
