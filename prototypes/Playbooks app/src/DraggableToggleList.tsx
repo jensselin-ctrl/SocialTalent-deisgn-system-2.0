@@ -1,5 +1,6 @@
 import {
   useCallback,
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -35,19 +36,36 @@ const srOnly: CSSProperties = {
 
 /**
  * Drag-to-reorder list of `ToggleOptionChat` rows — dependency-free.
- * Wires the design-system handle (`dragHandleProps`) for both pointer drag and
- * keyboard reorder (Space/Enter lifts, ↑/↓ move, Space/Enter drops, Escape
- * reverts). An `aria-live` region announces each move; per-row toggle state is
- * preserved across reorders (rows keyed by id). Mirrors the Storybook
- * `AgentBlock` "JobPost (draggable)" story.
+ *
+ * Pointer drag is "commit on drop": the array order is NOT changed mid-drag, so
+ * the coordinate system stays stable (no oscillation/stick). The grabbed row
+ * lifts and follows the cursor — freely up AND down within a single drag — while
+ * the other rows slide to open a gap at the live target slot; the reorder is
+ * applied once on release.
+ *
+ * Move/up listeners are bound to `window` for the duration of the drag (not the
+ * handle), so the drag keeps tracking no matter where the cursor goes — it does
+ * not rely on pointer capture staying on the small grip.
+ *
+ * Keyboard: Space/Enter lifts, ↑/↓ move, Space/Enter drops, Escape reverts.
  */
 export function DraggableToggleList({ initial, className }: DraggableToggleListProps) {
   const [items, setItems] = useState<ToggleBlock[]>(initial);
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragY, setDragY] = useState(0); // grabbed row's offset from its origin
+  const [targetIndex, setTargetIndex] = useState(-1); // slot it will drop into
   const [grabbedId, setGrabbedId] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   const grabStartIndex = useRef(0);
+
+  // Pointer-drag bookkeeping, captured at pointer-down (stable during drag).
+  const originIndex = useRef(-1);
+  const startPointerY = useRef(0);
+  const pitch = useRef(0); // row height + gap
+  const midpoints = useRef<number[]>([]); // each row's vertical centre at drag start
+  const targetIndexRef = useRef(-1);
+  const teardown = useRef<(() => void) | null>(null);
 
   const moveTo = useCallback((id: string, toIndex: number) => {
     setItems((prev) => {
@@ -62,29 +80,62 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
     });
   }, []);
 
+  // Clean up window listeners if the component unmounts mid-drag.
+  useEffect(() => () => teardown.current?.(), []);
+
   const onPointerDown = (e: ReactPointerEvent<HTMLSpanElement>, id: string) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !listRef.current) return;
     e.preventDefault();
+    const rows = Array.from(listRef.current.querySelectorAll<HTMLElement>("[data-reorder-row]"));
+    const rects = rows.map((r) => r.getBoundingClientRect());
+    originIndex.current = rows.findIndex((r) => r.dataset.reorderRow === id);
+    midpoints.current = rects.map((r) => r.top + r.height / 2);
+    pitch.current = rects.length > 1 ? rects[1].top - rects[0].top : rects[0]?.height ?? 0;
+    startPointerY.current = e.clientY;
+    targetIndexRef.current = originIndex.current;
     setDraggingId(id);
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-  };
+    setDragY(0);
+    setTargetIndex(originIndex.current);
 
-  const onPointerMove = (e: ReactPointerEvent<HTMLSpanElement>, id: string) => {
-    if (draggingId !== id || !listRef.current) return;
-    const rows = Array.from(
-      listRef.current.querySelectorAll<HTMLElement>("[data-reorder-row]"),
-    );
-    const overIndex = rows.findIndex((row) => {
-      const r = row.getBoundingClientRect();
-      return e.clientY >= r.top && e.clientY <= r.bottom;
-    });
-    if (overIndex !== -1) moveTo(id, overIndex);
-  };
+    const onMove = (ev: PointerEvent) => {
+      ev.preventDefault();
+      setDragY(ev.clientY - startPointerY.current);
+      // Target slot: how many original midpoints the cursor has crossed (in
+      // either direction). Computed against the STABLE start-of-drag layout, so
+      // it tracks freely up and down without oscillating.
+      const origin = originIndex.current;
+      let t = origin;
+      for (let i = origin + 1; i < midpoints.current.length; i++) {
+        if (ev.clientY > midpoints.current[i]) t = i;
+        else break;
+      }
+      for (let i = origin - 1; i >= 0; i--) {
+        if (ev.clientY < midpoints.current[i]) t = i;
+        else break;
+      }
+      targetIndexRef.current = t;
+      setTargetIndex(t);
+    };
 
-  const onPointerUp = (e: ReactPointerEvent<HTMLSpanElement>, id: string) => {
-    if (draggingId !== id) return;
-    e.currentTarget.releasePointerCapture?.(e.pointerId);
-    setDraggingId(null);
+    const finish = () => {
+      const target = targetIndexRef.current;
+      if (target !== -1 && target !== originIndex.current) moveTo(id, target);
+      teardown.current?.();
+    };
+
+    teardown.current = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      teardown.current = null;
+      setDraggingId(null);
+      setDragY(0);
+      setTargetIndex(-1);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
   };
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLSpanElement>, id: string, label: string) => {
@@ -118,14 +169,24 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
     }
   };
 
+  const origin = originIndex.current;
+
   return (
     <div
       ref={listRef}
       className={className}
       style={{ userSelect: draggingId ? "none" : undefined }}
     >
-      {items.map((b) => {
-        const active = draggingId === b.id || grabbedId === b.id;
+      {items.map((b, i) => {
+        const dragging = draggingId === b.id;
+        // While dragging, shift the non-grabbed rows to open a gap at the target.
+        let ty = 0;
+        if (draggingId) {
+          if (dragging) ty = dragY;
+          else if (origin < targetIndex && i > origin && i <= targetIndex) ty = -pitch.current;
+          else if (targetIndex < origin && i >= targetIndex && i < origin) ty = pitch.current;
+        }
+        const active = dragging || grabbedId === b.id;
         return (
           <ToggleOptionChat
             key={b.id}
@@ -136,12 +197,15 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
             }
             data-reorder-row={b.id}
             style={{
-              boxShadow: active ? "0 6px 20px rgba(0, 0, 0, 0.06)" : undefined,
+              boxShadow: active ? "0 6px 20px rgba(0, 0, 0, 0.12)" : undefined,
               outline: grabbedId === b.id ? "2px solid var(--color-border-focus)" : undefined,
               outlineOffset: grabbedId === b.id ? 1 : undefined,
-              cursor: draggingId === b.id ? "grabbing" : undefined,
+              cursor: dragging ? "grabbing" : undefined,
+              transform: ty ? `translateY(${ty}px)` : undefined,
+              transition: dragging ? "none" : "transform 0.16s ease",
               position: active ? "relative" : undefined,
-              zIndex: active ? 1 : undefined,
+              zIndex: dragging ? 2 : active ? 1 : undefined,
+              touchAction: dragging ? "none" : undefined,
             }}
             dragHandleProps={{
               role: "button",
@@ -149,9 +213,8 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
               "aria-hidden": undefined,
               "aria-label": `Reorder ${b.label}`,
               "aria-pressed": grabbedId === b.id,
+              style: { touchAction: "none", cursor: dragging ? "grabbing" : "grab" },
               onPointerDown: (e) => onPointerDown(e, b.id),
-              onPointerMove: (e) => onPointerMove(e, b.id),
-              onPointerUp: (e) => onPointerUp(e, b.id),
               onKeyDown: (e) => onKeyDown(e, b.id, b.label),
             }}
           />

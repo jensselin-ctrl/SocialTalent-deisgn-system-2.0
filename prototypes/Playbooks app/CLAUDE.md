@@ -83,10 +83,14 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
   OpenAI/Anthropic + Connect-your-own).
 - **Job Post Blocks** — open; a 4px-gap **drag-to-reorder** `ToggleOptionChat`
   list (Preferred qualifications off, rest on). Reorder is owned by
-  `DraggableToggleList.tsx` (dependency-free; pointer drag + keyboard
-  Space/↑↓/Space/Escape with an `aria-live` announcer), wiring the design-system
-  handle via `dragHandleProps`. Mirrors the Storybook `AgentBlock`
-  "JobPost (draggable)" story.
+  `DraggableToggleList.tsx` (dependency-free), wiring the design-system handle
+  via `dragHandleProps`. **Pointer drag is "commit on drop":** the array order
+  is not mutated mid-drag (stable coordinate system → no oscillation/stick); the
+  grabbed row lifts and follows the cursor freely up AND down in one drag, the
+  other rows slide to open a gap at the live target, and the reorder commits on
+  release. Move/up listeners bind to `window` for the drag's duration (not the
+  handle), so tracking never depends on pointer capture staying on the small
+  grip. Keyboard: Space/↑↓/Space/Escape with an `aria-live` announcer.
 - **Make It Yours** — open; a `ChatInput` (prompt mode). Clicking **Add (+)**
   drops a `Company guidelines.docx` `FileUploadCard` that animates loading →
   ready (see Behaviour below). Clicking **Send** opens the company-guidelines
