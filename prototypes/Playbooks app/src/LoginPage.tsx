@@ -46,7 +46,7 @@ export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProp
         >
           {block === "login" ? (
             <LoginBlock
-              title="Welcome to SocialTalent AI Playbooks"
+              title="Welcome to Cara's AI Playbooks"
               onSubmit={onSuccess}
               onGoogleLogin={onSuccess}
               onMicrosoftLogin={onSuccess}

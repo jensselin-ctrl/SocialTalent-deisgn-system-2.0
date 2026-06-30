@@ -121,7 +121,7 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
               className={clsx(styles.title, headerAnimating && styles.reveal, headerAnimating && styles.titleShimmer)}
               style={delayStyle(0, headerAnimating)}
             >
-              SocialTalent AI Playbooks
+              Cara's AI Playbooks
             </h1>
             <div className={clsx(headerAnimating && styles.reveal)} style={delayStyle(60, headerAnimating)}>
               <SegmentedToggle

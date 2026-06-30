@@ -52,7 +52,7 @@ with Google/Microsoft, → `loading`; "Forgot your password?" → `create-passwo
 then transitions into the **app**. View changes route through
 `document.startViewTransition` (sequential fade via the `::view-transition`
 rules in `index.css`), with an instant fallback + `prefers-reduced-motion`
-guard. The login heading is overridden to **"Welcome to SocialTalent AI
+guard. The login heading is overridden to **"Welcome to Cara's AI
 Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
 
 Inside the app, `App.tsx` also holds a `useState<Playbook | null>`. Clicking a
@@ -172,8 +172,8 @@ min ago" + Deploy `Button`) over the `JobDescriptionWindow`.
 - The Figma frame is a fixed 1440px canvas; this app is fluid — content column
   caps at 1090px and centres, rows use `flex: 1` cards with a 24px gap, and
   collapse to a single column under 900px.
-- Figma's title is "SocialTalent AI Playbooks" (rendered as the page `<h1>`,
-  heading/h3 24px DemiBold). Section labels are `<h2>` at label/sm (12/16 Medium,
+- The page `<h1>` reads "Cara's AI Playbooks" (heading/h3 24px DemiBold);
+  Figma's original title was "SocialTalent AI Playbooks". Section labels are `<h2>` at label/sm (12/16 Medium,
   `text/secondary`). Note Figma's label typo "Most populare agents" is corrected
   to "Most popular agents" here.
 - Icons are mapped to the closest DS glyph per card. Two were chosen to match the
