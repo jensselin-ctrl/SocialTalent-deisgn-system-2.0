@@ -7,12 +7,15 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { ToggleOptionChat } from "@design-system";
+import { ToggleOptionChat, ChatInput, Button, TooltipTrigger } from "@design-system";
 
 export interface ToggleBlock {
   id: string;
   label: string;
   on: boolean;
+  /** Per-field guidelines typed when the block was added (shown as its section
+   *  copy in the guidelines preview). */
+  guidelines?: string;
 }
 
 export interface DraggableToggleListProps {
@@ -20,7 +23,19 @@ export interface DraggableToggleListProps {
   initial: ToggleBlock[];
   /** Optional className on the list container. */
   className?: string;
+  /** Notified whenever the rows change (reorder / toggle / rename / add), so a
+   *  parent can mirror the live list — e.g. the guidelines preview reflecting
+   *  which blocks are on/off. */
+  onItemsChange?: (items: ToggleBlock[]) => void;
+  /** Fired when a new field's guidelines are submitted (Enter in the per-field
+   *  ChatInput) — the consumer opens the guidelines preview so the new section
+   *  is visible. Passes the new field's label so only that section animates. */
+  onOpenPreview?: (newFieldLabel: string) => void;
 }
+
+// Per-field guidelines placeholder shown while adding a new field (Figma 605:2847).
+const FIELD_GUIDELINES_PLACEHOLDER =
+  "Add guidelines to ensure every job post meets your company's standards on this field…";
 
 const srOnly: CSSProperties = {
   position: "absolute",
@@ -49,8 +64,10 @@ const srOnly: CSSProperties = {
  *
  * Keyboard: Space/Enter lifts, ↑/↓ move, Space/Enter drops, Escape reverts.
  */
-export function DraggableToggleList({ initial, className }: DraggableToggleListProps) {
+export function DraggableToggleList({ initial, className, onItemsChange, onOpenPreview }: DraggableToggleListProps) {
   const [items, setItems] = useState<ToggleBlock[]>(initial);
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const nextId = useRef(0);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragY, setDragY] = useState(0); // grabbed row's offset from its origin
   const [targetIndex, setTargetIndex] = useState(-1); // slot it will drop into
@@ -79,6 +96,21 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
       return next;
     });
   }, []);
+
+  const rename = useCallback((id: string, label: string) => {
+    setItems((prev) => prev.map((b) => (b.id === id ? { ...b, label } : b)));
+  }, []);
+
+  const addField = () => {
+    const id = `new-${nextId.current++}`;
+    setItems((prev) => [...prev, { id, label: "", on: true }]);
+    setAddingId(id);
+  };
+
+  // Mirror the live list up to the parent (guidelines preview reads on/off).
+  useEffect(() => {
+    onItemsChange?.(items);
+  }, [items, onItemsChange]);
 
   // Clean up window listeners if the component unmounts mid-drag.
   useEffect(() => () => teardown.current?.(), []);
@@ -172,6 +204,7 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
   const origin = originIndex.current;
 
   return (
+    <>
     <div
       ref={listRef}
       className={className}
@@ -190,11 +223,14 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
         return (
           <ToggleOptionChat
             key={b.id}
+            editable
+            defaultEditing={b.id === addingId}
             label={b.label}
             checked={b.on}
             onChange={(checked) =>
               setItems((prev) => prev.map((x) => (x.id === b.id ? { ...x, on: checked } : x)))
             }
+            onLabelChange={(label) => rename(b.id, label)}
             data-reorder-row={b.id}
             style={{
               boxShadow: active ? "0 6px 20px rgba(0, 0, 0, 0.12)" : undefined,
@@ -211,7 +247,7 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
               role: "button",
               tabIndex: 0,
               "aria-hidden": undefined,
-              "aria-label": `Reorder ${b.label}`,
+              "aria-label": `Reorder ${b.label || "new field"}`,
               "aria-pressed": grabbedId === b.id,
               style: { touchAction: "none", cursor: dragging ? "grabbing" : "grab" },
               onPointerDown: (e) => onPointerDown(e, b.id),
@@ -220,9 +256,33 @@ export function DraggableToggleList({ initial, className }: DraggableToggleListP
           />
         );
       })}
+      {addingId && (
+        <ChatInput
+          hideRecord
+          placeholder={FIELD_GUIDELINES_PLACEHOLDER}
+          tooltips={{ add: "Add files" }}
+          onSend={(value) => {
+            const id = addingId;
+            const label = items.find((x) => x.id === id)?.label ?? "";
+            setItems((prev) =>
+              prev.map((x) => (x.id === id ? { ...x, guidelines: value } : x)),
+            );
+            setAddingId(null);
+            onOpenPreview?.(label);
+          }}
+        />
+      )}
       <div role="status" aria-live="polite" style={srOnly}>
         {status}
       </div>
     </div>
+    {/* Add field — right-aligned with 16px (space/5) padding inside the card
+        (Figma 605:2861), 20px below the list via the AgentBlock body gap. */}
+    <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)" }}>
+      <TooltipTrigger content="Add field" placement="top" size="sm">
+        <Button variant="ghost" size="md" iconOnly="add" aria-label="Add field" onClick={addField} />
+      </TooltipTrigger>
+    </div>
+    </>
   );
 }

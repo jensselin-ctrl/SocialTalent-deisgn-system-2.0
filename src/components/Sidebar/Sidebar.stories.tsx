@@ -62,6 +62,31 @@ export const Default: Story = {
   },
 };
 
+/**
+ * The ghost icon button on its own, in both sizes with both tooltip placements
+ * (Figma "ghost hover with tooltip" `152:15`). Hover a button to see its tooltip
+ * — "side" places it to the right, "top" above. Normal = 40×34 / 16px glyph;
+ * Small = 30×24 / 14px glyph.
+ */
+export const GhostButtonSizes: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 48, padding: 80, alignItems: "flex-start" }}>
+      {(["normal", "small"] as const).map((size) => (
+        <div key={size} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <span style={{ font: "var(--font-label-sm)", color: "var(--color-text-secondary)" }}>
+            {size}
+          </span>
+          <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
+            <SidebarItem icon="add" label="Add item" size={size} tooltip={null} />
+            <SidebarItem icon="add" label="Add item" size={size} tooltipPlacement="right" />
+            <SidebarItem icon="add" label="Add item" size={size} tooltipPlacement="top" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /** All nav items with the first selected — hover any item to see its tooltip. */
 export const Static: Story = {
   render: () => (

@@ -121,7 +121,7 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
               className={clsx(styles.title, headerAnimating && styles.reveal, headerAnimating && styles.titleShimmer)}
               style={delayStyle(0, headerAnimating)}
             >
-              Cara's AI Playbooks
+              SocialTalent AI Playbooks
             </h1>
             <div className={clsx(headerAnimating && styles.reveal)} style={delayStyle(60, headerAnimating)}>
               <SegmentedToggle
@@ -139,7 +139,6 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                 id="mine-label"
                 className={clsx(
                   styles.sectionLabel,
-                  styles.featuredLabel,
                   contentAnimating && styles.reveal,
                   contentAnimating && styles.labelShimmer,
                 )}
@@ -170,13 +169,12 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                     id="featured-label"
                     className={clsx(
                       styles.sectionLabel,
-                      styles.featuredLabel,
                       contentAnimating && styles.reveal,
                       contentAnimating && styles.labelShimmer,
                     )}
                     style={delayStyle(labelDelay(0), contentAnimating)}
                   >
-                    Most popular agents
+                    Featured
                   </h2>
                   <div className={styles.featuredRow}>
                     {featured.map((p, col) => (

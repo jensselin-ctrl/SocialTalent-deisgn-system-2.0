@@ -4,6 +4,14 @@
   gap: var(--space-7); /* 24px between sections */
 }
 
+/* Muted, italic placeholder note — used for a section whose block is toggled
+   off ("currently turned off") or an active section with no guidelines yet
+   ("No instruction has been given."). */
+.mutedNote {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
 /* The generating section (logo + label) dissolves in. */
 .fadeIn {
   animation: cg-fade 320ms ease forwards;

@@ -102,12 +102,19 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const uploadTimer = useRef<number | null>(null);
 
+  // Live Job Post Blocks (mirrored from DraggableToggleList) so the guidelines
+  // preview reflects which blocks are on/off.
+  const [jobBlocks, setJobBlocks] = useState(() =>
+    JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label })),
+  );
+
   // Sending from "Make It Yours" opens the company-guidelines preview popup;
   // approving it flips the block to the saved state (Figma 503:2475).
   const [guidelinesOpen, setGuidelinesOpen] = useState(false);
   const [guidelinesSaved, setGuidelinesSaved] = useState(false);
-  // Send animates the generation; Edit reopens with the content already shown.
-  const [guidelinesAnimate, setGuidelinesAnimate] = useState(true);
+  // Label of the section to "write out" on open — set when a new field is added
+  // so only that section animates; null shows everything statically.
+  const [guidelinesAnimateLabel, setGuidelinesAnimateLabel] = useState<string | null>(null);
 
   // Clicking Deploy plays a soft "deploying" overlay (logo animation) to
   // simulate work, then shows the success toast (auto-dismisses after 5s; the
@@ -281,7 +288,12 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
           >
             <DraggableToggleList
               className={styles.toggleList}
-              initial={JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label }))}
+              initial={jobBlocks}
+              onItemsChange={setJobBlocks}
+              onOpenPreview={(label) => {
+                setGuidelinesAnimateLabel(label);
+                setGuidelinesOpen(true);
+              }}
             />
           </AgentBlock>
         </div>
@@ -322,7 +334,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
                         iconOnly="ai-edit"
                         aria-label="Edit customisation"
                         onClick={() => {
-                          setGuidelinesAnimate(false);
+                          setGuidelinesAnimateLabel(null);
                           setGuidelinesOpen(true);
                         }}
                       />
@@ -350,7 +362,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
                 onAdd={onAddFile}
                 onRemoveAttachment={onRemoveAttachment}
                 onSend={() => {
-                  setGuidelinesAnimate(true);
+                  setGuidelinesAnimateLabel(null);
                   setGuidelinesOpen(true);
                 }}
               />
@@ -405,7 +417,8 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         open={guidelinesOpen}
         onClose={() => setGuidelinesOpen(false)}
         onApprove={onApproveGuidelines}
-        animate={guidelinesAnimate}
+        animateLabel={guidelinesAnimateLabel}
+        blocks={jobBlocks}
       />
 
       {deploying && (

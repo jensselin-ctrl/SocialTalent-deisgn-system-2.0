@@ -13,6 +13,12 @@
   transition: background-color 120ms ease;
 }
 
+/* Small size (Figma "Size = Small" — 30×24, 8/4 padding, 14px glyph). */
+.small {
+  width: 30px;
+  height: 24px;
+}
+
 .item:hover:not(:disabled),
 .item:focus-visible,
 .item.selected {

@@ -172,12 +172,12 @@ npm run format            # prettier --write
 | `UploadStatus` | ✓ | `Components/UploadStatus/Playground`, `…/States`, `…/ProgressScale` | `503:1496` (Ready) + `503:1495` (Loading) |
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
-| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static` | `153:319` (rail) + `153:119` (item hover/tooltip) + `494:1491` (avatar hover) |
-| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List` | `475:1130` |
+| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
+| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2130` (featured) + `512:2129` (featured hover) + `523:720` (small) + `523:719` (small hover) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
-| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
@@ -339,7 +339,15 @@ npm run format            # prettier --write
   (no `children`) keeps `aria-controls` valid and adds no empty body box. The
   three Figma body types are **composed**, not baked in: Job post = a 4px-gap
   stack of `ToggleOptionChat`; Model & data = `SearchBar` + `OptionList`; Make it
-  yours = `ChatInput` (`hideRecord`). The Make-it-yours **uploaded/saved** state
+  yours = `ChatInput` (`hideRecord`).
+  **Job post → add new field (Figma `605:2847`).** Composed in the `JobPost (add
+  field)` story: the rows are `editable` `ToggleOptionChat` (inline pen-rename);
+  an "Add field" ghost `Button` (`iconOnly="add"`, right-aligned, 20px below the
+  list) appends a new row with `defaultEditing` so it opens straight into the
+  "start typing" state, and reveals a guidelines `ChatInput` (`hideRecord`,
+  placeholder "Add guidelines to ensure every job post meets your company's
+  standards on this field…") 4px below the list; sending closes it. The
+  field-list state lives in the consumer, not the component. The Make-it-yours **uploaded/saved** state
   (Figma "uploaded info" `503:2475`) is footer-only — no input box — a
   "Customisation saved" status + ghost **Edit** (`ai-edit`) and **Remove**
   (`erase`) icon buttons (tooltips). All colours are existing mode-aware tokens.
@@ -483,6 +491,22 @@ npm run format            # prettier --write
   `aria-hidden` element can't be focusable without tripping axe's
   `aria-hidden-focus`. Card is `width:100%` (Figma shows a fixed 400px example);
   `hideDragHandle` drops the grip.
+  **Editable title (Figma `475:1131`).** With `editable`, an edit-pencil ghost
+  button (the small "ghost hover with tooltip" CTA — 30×24, 14px glyph, ghost bg
+  → pear on hover/focus) sits before the toggle inside a 12px-gap `.actions`
+  group. Clicking it swaps the title for a borderless, transparent inline
+  `<input>` (same label/default typography, caret at end on open — the "Typing"
+  state; "start typing" is the empty variant). **Enter or blur commits** (fires
+  `onLabelChange(next)`, trims, ignores empty/unchanged); **Escape reverts** (a
+  `cancelling` ref suppresses the blur-commit the unmount would otherwise
+  trigger). The committed title tracks the `label` prop and re-seeds if `label`
+  changes externally. In editable mode the visible title is a `<span>` (not a
+  `<label htmlFor>`), so the `Toggle` gets an `aria-label` (the title) for its
+  accessible name; non-editable mode keeps the original `<label htmlFor>`.
+  `editLabel` sets the pen's tooltip + aria-label (default "Edit title").
+  `defaultEditing` starts the row in the edit state (for a freshly-added field —
+  the "start typing" row; requires `editable`).
+  Verified: focus/caret, Enter/blur commit, Escape revert, axe 0 violations.
 
 - **Job-post drag-to-reorder lives in the consumer, not the components (Figma
   "Agent blocks → Job post" `488:1332`).** The Figma frame is a static list;
@@ -506,10 +530,14 @@ npm run format            # prettier --write
   `153:26` — added to `src/Icons/svg/` with a baked `#00A75D` fill, so the
   generator leaves it brand-coloured rather than rewriting to currentColor);
   pass any node to override or `null` to omit.
-  `SidebarItem` is the ghost icon button (40×34, radius/md, 16px glyph, ghost
-  bg → pear on hover/focus/`selected`) wrapped in `TooltipTrigger`
-  (`placement="right"`, `size="sm"`) — the item-hover frame `153:119` is just
-  the ghost button + right tooltip. The bottom user avatar is the existing
+  `SidebarItem` is the ghost icon button (ghost bg → pear `#E2FFDC` on
+  hover/focus/`selected`, radius/md) wrapped in `TooltipTrigger` (`size="sm"`).
+  Two **sizes** (Figma "ghost hover with tooltip" `152:15`): `size="normal"`
+  (default — 40×34, 16px glyph) and `size="small"` (30×24, 14px glyph). The
+  tooltip placement is a prop — `tooltipPlacement="right"` (default, Hover side)
+  or `"top"` (Hover top); both documented in the Figma frame and shown in the
+  `Components/Sidebar/GhostButtonSizes` story. The item-hover frame `153:119` is
+  just the normal ghost button + right tooltip. The bottom user avatar is the existing
   `Initials` component (emerald → forest on hover, per `494:1491`) wrapped in a
   right tooltip with the full name — composed in the story, not baked into the
   component. Icons are passed via the `icon` prop, so the component is generic;

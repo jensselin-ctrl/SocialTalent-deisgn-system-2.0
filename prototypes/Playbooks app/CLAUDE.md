@@ -92,6 +92,19 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
   release. Move/up listeners bind to `window` for the drag's duration (not the
   handle), so tracking never depends on pointer capture staying on the small
   grip. Keyboard: Space/↑↓/Space/Escape with an `aria-live` announcer.
+  **Editable titles + add field (Figma `605:2847`).** Each row is an `editable`
+  `ToggleOptionChat` — the edit pen renames the block in place (`onLabelChange`
+  updates the item's label). An "Add field" ghost `Button` (`iconOnly="add"`,
+  right-aligned with 16px right padding, 20px below the list via the AgentBlock
+  body gap) appends a new row with `defaultEditing` so it opens in the "start
+  typing" state, and reveals a per-field guidelines `ChatInput` (`hideRecord`,
+  "Add guidelines to ensure every job post meets your company's standards on
+  this field…") 4px below the list. **Sending that input (Enter)** stores the
+  typed text on the new field (`ToggleBlock.guidelines`), closes the add-chat,
+  and fires `onOpenPreview` → the editor opens the `CompanyGuidelinesModal`,
+  where the new field appears as its own section with the typed instruction as
+  its copy. `DraggableToggleList` owns the field list (order + toggle + label +
+  guidelines + the add/adding state).
 - **Make It Yours** — open; a `ChatInput` (prompt mode). Clicking **Add (+)**
   drops a `Company guidelines.docx` `FileUploadCard` that animates loading →
   ready (see Behaviour below). Clicking **Send** opens the company-guidelines
@@ -144,27 +157,33 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
   then flips it to `ready` (Figma 503:2385). The X removes it and cancels the
   timer. One upload at a time.
 
-- **Company-guidelines preview popup (`CompanyGuidelinesModal.tsx`).** Sending
-  from Make It Yours opens this `Modal` (Figma Agent 2.0 477:10555 → 478:7065) —
-  `PreviewHeader` (eye + "Preview of your company guidelines" + Approve + close)
-  over a scrollable `GeneratedSection` stack, `ChatInput` footer ("Feel free to
-  suggest any changes…."). A `thinking → writing` state machine generates each
-  section in turn: the `ThinkingAgent` logo dissolves in (`.fadeIn`) and runs
-  `THINK_MS` (1200ms) showing "Generating rules for about <section>…", then the
-  section title + body type out word-by-word (CSS per-word reveal, the 13ms
-  stagger = `WORD_MS`, mirroring `JobDescriptionDoc`), then the next section
-  begins — until all five (About the Role, Responsibilities, Minimum
-  Requirements, Preferred Qualifications, Legal/data/privacy/compliance) are
-  visible. The body auto-scrolls to keep the active edge in view. Sequence
-  resets on each open. Respects `prefers-reduced-motion` (shows everything).
-  The `animate` prop gates all this: `true` (from Send) runs the sequence;
-  `false` (from Edit) jumps straight to the fully-generated state — index =
-  section count, every section static, no thinking/typewriter, scrolled to top —
-  since the content was already generated on the first Send.
+- **Company-guidelines preview popup (`CompanyGuidelinesModal.tsx`).** A `Modal`
+  (Figma Agent 2.0 477:10555 → 478:7065) — `PreviewHeader` (eye + "Preview of
+  your company guidelines" + Approve + close) over a scrollable
+  `GeneratedSection` stack, `ChatInput` footer ("Feel free to suggest any
+  changes…."). **Built 1:1 from the live Job Post Blocks** via the `blocks` prop
+  (lifted out of `DraggableToggleList` through its `onItemsChange` callback into
+  the editor's `jobBlocks` state): same set, same order, same on/off. Each
+  section shows **the user's own per-section `guidelines`** — there is NO
+  pre-written sample copy. Content per section:
+  - block **off** → muted-italic "This block is currently turned off."
+  - block **on with guidelines** → the typed instruction text.
+  - block **on without guidelines** → muted-italic "No instruction has been
+    given." (both notes use `.mutedNote`).
+  `SECTION_META` (keyed by normalised title) supplies only the title-cased
+  heading + generating label for the six known blocks; custom/renamed blocks use
+  their own label. Falls back to `DEFAULT_BLOCKS` if no `blocks` prop.
+  **Only the newly-added section writes out.** The `animateLabel` prop names the
+  one section to animate: its `ThinkingAgent` logo dissolves in (`.fadeIn`,
+  `THINK_MS` 1200ms, "Generating rules for …"), then its title + guidelines type
+  out word-by-word (`WORD_MS` 13ms CSS per-word reveal, mirroring
+  `JobDescriptionDoc`); **every other section is already visible (static)**. Set
+  from the add-field flow (`DraggableToggleList.onOpenPreview(label)`); Make It
+  Yours Send and Edit pass `null` → all static. Respects
+  `prefers-reduced-motion`.
   **Approve** (`onApproveGuidelines`) closes the popup, flips Make It Yours to
-  its **saved** state, and re-runs the preview generation so the same job
-  description loads again (defaults the role to the first option if none was
-  picked).
+  its **saved** state, and re-runs the job-description generation in the preview
+  pane (defaults the role to the first option if none was picked).
 
 - **Make It Yours saved state (Figma 503:2475).** Once approved, the
   `guidelinesSaved` flag swaps the `ChatInput` for the `AgentBlock` footer-only

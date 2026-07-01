@@ -51,6 +51,42 @@ export const States: Story = {
   ),
 };
 
+/**
+ * Editable title (Figma "Toggle option chat" `475:1131`). Click the edit pen to
+ * turn the title into an inline text field — Enter or click-away commits,
+ * Escape reverts. The committed value fires `onLabelChange`.
+ */
+export const Editable: Story = {
+  render: () => {
+    function Demo() {
+      const [items, setItems] = useState([
+        { id: "legal", label: "Legal, data privacy and compliance", on: true },
+        { id: "dei", label: "Diversity, equity and inclusion", on: false },
+      ]);
+      return (
+        <main style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <h1 style={headingStyle}>Editable title</h1>
+          {items.map((o) => (
+            <ToggleOptionChat
+              key={o.id}
+              editable
+              label={o.label}
+              checked={o.on}
+              onChange={(next) =>
+                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, on: next } : p)))
+              }
+              onLabelChange={(next) =>
+                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, label: next } : p)))
+              }
+            />
+          ))}
+        </main>
+      );
+    }
+    return <Demo />;
+  },
+};
+
 export const List: Story = {
   render: () => {
     function Demo() {

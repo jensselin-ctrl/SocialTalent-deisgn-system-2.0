@@ -251,6 +251,76 @@ export const JobPostDraggable: Story = {
   ),
 };
 
+/**
+ * Job post — ADD NEW FIELD (Figma `605:2847`). The rows are the editable
+ * `ToggleOptionChat` (click the pen to rename a field in place). The "Add field"
+ * button appends a new row already in edit mode (the "start typing" state) and
+ * reveals a guidelines `ChatInput` for that field; sending the guidelines closes
+ * it. All state lives here in the consumer — AgentBlock just slots the body.
+ */
+const ADD_FIELD_PLACEHOLDER =
+  "Add guidelines to ensure every job post meets your company's standards on this field…";
+
+function JobPostAddFieldDemo() {
+  const [fields, setFields] = useState<JobBlock[]>(
+    JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label })),
+  );
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const nextId = useRef(0);
+
+  const addField = () => {
+    const id = `new-${nextId.current++}`;
+    setFields((prev) => [...prev, { id, label: "", checked: true }]);
+    setAddingId(id);
+  };
+
+  return (
+    <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." defaultOpen>
+      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        {fields.map((f) => (
+          <ToggleOptionChat
+            key={f.id}
+            editable
+            defaultEditing={f.id === addingId}
+            label={f.label}
+            checked={f.checked}
+            onChange={(checked) =>
+              setFields((prev) => prev.map((x) => (x.id === f.id ? { ...x, checked } : x)))
+            }
+            onLabelChange={(label) =>
+              setFields((prev) => prev.map((x) => (x.id === f.id ? { ...x, label } : x)))
+            }
+          />
+        ))}
+        {addingId && (
+          <ChatInput
+            hideRecord
+            placeholder={ADD_FIELD_PLACEHOLDER}
+            tooltips={{ add: "Add files" }}
+            onSend={() => setAddingId(null)}
+          />
+        )}
+      </div>
+      {/* Figma `605:2861`: the + block is right-aligned with an extra 16px
+          (space/5) right padding inside the card's 24px padding. */}
+      <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)" }}>
+        <TooltipTrigger content="Add field" placement="top" size="sm">
+          <Button variant="ghost" size="md" iconOnly="add" aria-label="Add field" onClick={addField} />
+        </TooltipTrigger>
+      </div>
+    </AgentBlock>
+  );
+}
+
+export const JobPostAddField: Story = {
+  name: "JobPost (add field)",
+  render: () => (
+    <Frame>
+      <JobPostAddFieldDemo />
+    </Frame>
+  ),
+};
+
 /** Model & data choice — SearchBar + an inline OptionList of model options. */
 export const ModelAndData: Story = {
   render: () => (

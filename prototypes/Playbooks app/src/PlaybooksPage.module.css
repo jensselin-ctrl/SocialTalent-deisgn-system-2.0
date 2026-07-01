@@ -41,20 +41,18 @@
 }
 
 /* ---------- Section labels ----------
-   Indented per Figma: group labels get 24px (space/7), the featured label
-   48px (space/10). */
+   Indented per Figma: all labels get 24px (space/7) to align with the card
+   content. Typography is accent/sm (14px DemiBold, text/primary) per Figma
+   frames 423:9305 / 456:12451 — accent/sm has no font token, so it's composed
+   from primitives (same as PlaybookOption's small title). */
 .sectionLabel {
   margin: 0;
   padding-left: var(--space-7); /* 24px */
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: var(--font-label-sm-size); /* 12px */
-  line-height: var(--font-label-sm-lh); /* 16px */
-  font-weight: var(--font-label-sm-weight); /* 500 */
-}
-
-.featuredLabel {
-  padding-left: var(--space-10); /* 48px */
+  font-size: var(--font-size-sm); /* 14px */
+  line-height: 18px;
+  font-weight: var(--font-weight-demibold); /* 600 */
 }
 
 /* ---------- Featured row ---------- */
@@ -185,7 +183,7 @@
   --shimmer-base: var(--text-primary);
 }
 .labelShimmer {
-  --shimmer-base: var(--text-secondary);
+  --shimmer-base: var(--text-primary);
 }
 
 @keyframes pb-text-shimmer {
@@ -252,7 +250,7 @@
     color: var(--text-primary);
   }
   .labelShimmer {
-    color: var(--text-secondary);
+    color: var(--text-primary);
   }
   .card::after {
     display: none;
