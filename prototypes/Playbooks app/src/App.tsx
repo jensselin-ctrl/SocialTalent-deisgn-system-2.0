@@ -28,7 +28,15 @@ export function App() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (doc.startViewTransition && !prefersReducedMotion) {
-      doc.startViewTransition(() => flushSync(update));
+      // Guard the transition: if startViewTransition throws synchronously
+      // (Safari quirks, an in-flight transition, etc.), still commit the view
+      // change — otherwise a failed transition strands the app on the current
+      // screen (e.g. stuck on the LoadingPage after login).
+      try {
+        doc.startViewTransition(() => flushSync(update));
+      } catch {
+        update();
+      }
     } else {
       update();
     }

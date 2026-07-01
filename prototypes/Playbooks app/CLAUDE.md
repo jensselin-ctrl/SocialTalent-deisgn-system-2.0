@@ -53,7 +53,11 @@ with Google/Microsoft, → `loading`; "Forgot your password?" → `create-passwo
 then transitions into the **app**. View changes route through
 `document.startViewTransition` (sequential fade via the `::view-transition`
 rules in `index.css`), with an instant fallback + `prefers-reduced-motion`
-guard. The login heading is overridden to **"Welcome to Cara's AI
+guard. **The `startViewTransition` call is wrapped in try/catch** — if the API
+throws synchronously (Safari quirks, an in-flight transition) the view change
+is still committed directly, so a failed transition can't strand the app on a
+screen (previously this could get stuck on the LoadingPage after login). The
+login heading is overridden to **"Welcome to Cara's AI
 Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
 
 Inside the app, `App.tsx` also holds a `useState<Playbook | null>`. Clicking a
