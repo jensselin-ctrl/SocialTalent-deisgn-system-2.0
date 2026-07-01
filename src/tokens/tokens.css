@@ -137,7 +137,7 @@
 
   /* Backgrounds */
   --color-bg-default:      var(--color-brand-white);
-  --color-bg-subtle:       var(--color-green-snow);
+  --color-bg-subtle:       var(--color-neutral-2-5);
   --color-bg-muted:        var(--color-neutral-5);
   --color-bg-inverse:      var(--color-brand-ocean);
   --color-bg-brand:        var(--color-brand-emerald);
@@ -213,13 +213,13 @@
   --color-button-primary-text:      var(--color-brand-white);
 
   --color-button-secondary-bg:         var(--color-brand-white);
-  --color-button-secondary-bg-hover:   var(--color-green-pastel);
+  --color-button-secondary-bg-hover:   var(--color-neutral-2-5);
   --color-button-secondary-border:     var(--color-brand-ocean);
   --color-button-secondary-text:       var(--color-brand-ocean);
   --color-button-secondary-text-hover: var(--color-brand-ocean);
 
   --color-button-ghost-bg:       var(--color-brand-white);
-  --color-button-ghost-bg-hover: var(--color-green-pear);
+  --color-button-ghost-bg-hover: var(--color-neutral-5);
   --color-button-ghost-text:     var(--color-brand-ocean);
 
   --color-button-stop-bg:       var(--color-status-stop);
@@ -238,11 +238,11 @@
   --color-scrollbar-thumb: var(--color-green-forest);
 
   /* ---------- Component: Sidebar ---------- */
-  --color-sidebar-border: var(--color-green-pistache);
+  --color-sidebar-border: var(--color-neutral-10);
 
   /* ---------- Component: Menu item ---------- */
   --color-menu-item-bg:            var(--color-green-snow);
-  --color-menu-item-bg-hover:      var(--color-green-pistache);
+  --color-menu-item-bg-hover:      var(--color-neutral-10);
   --color-menu-item-text-hover:    var(--color-brand-black);
   --color-menu-item-bg-selected:   var(--color-green-forest);
   --color-menu-item-text-selected: var(--color-brand-white);
@@ -268,7 +268,7 @@
      mode-flipping ghost-text token) so it stays readable on the light track in
      dark mode, where the track/active tokens inherit their light values. */
   --color-toggle-content-track:          var(--color-neutral-2-5);
-  --color-toggle-content-segment-active: var(--color-green-pistache);
+  --color-toggle-content-segment-active: var(--color-neutral-10);
   --color-toggle-content-text:           var(--color-brand-ocean);
 
   /* ---------- Component: Card / Playbook option ---------- */
@@ -280,11 +280,11 @@
   --color-card-bg-hover:            var(--color-green-frost);
 
   --color-card-small-icon-fg:       var(--color-brand-black);
-  --color-card-small-icon-bg:       var(--color-green-frost);
-  --color-card-small-icon-bg-hover: var(--color-green-pastel);
+  --color-card-small-icon-bg:       var(--color-neutral-2-5);
+  --color-card-small-icon-bg-hover: var(--color-neutral-10);
   --color-card-small-text:          var(--color-brand-black);
   --color-card-small-bg:            var(--color-brand-white);
-  --color-card-small-bg-hover:      var(--color-green-snow);
+  --color-card-small-bg-hover:      var(--color-neutral-2-5);
 
   /* ---------- Component: Input ---------- */
   --color-input-placeholder: var(--color-neutral-75);

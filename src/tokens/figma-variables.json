@@ -146,7 +146,8 @@
         },
         "subtle": {
           "light": "#F3F3F2",
-          "dark": "#1D1D1B"
+          "dark": "#1D1D1B",
+          "_note": "Light = neutral/2-5 #F3F3F2. tokens.css was aliasing green-snow #F2F6F2 (a green-tinted near-white) until 2026-07-01 — realigned to neutral/2-5 to match this mirror + the de-green pass. Confirm via REST sync (no scanned frame exposes color/bg/subtle)."
         },
         "muted": {
           "light": "#EDEDED",
@@ -269,8 +270,9 @@
           "dark": "#124035"
         },
         "bgHover": {
-          "light": "#C2F4C4",
-          "dark": "???"
+          "light": "#F3F3F2",
+          "dark": "???",
+          "_note": "Changed pastel #C2F4C4 -> neutral/2-5 #F3F3F2 (2026-07-01 MCP sync, node 55:1913). De-green pass."
         },
         "text": {
           "light": "#02271F",
@@ -292,8 +294,9 @@
           "_note": "Figma stores a non-transparent color for ghost-bg; visually it matches the page bg. Aliases neutral/90 #343432 in dark (verified in dark frames 305:488 + 142:1638), matching bg/default."
         },
         "bgHover": {
-          "light": "#E2FFDC",
-          "dark": "#124035"
+          "light": "#EDEDED",
+          "dark": "#124035",
+          "_note": "Light changed pear #E2FFDC -> neutral/5 #EDEDED (2026-07-01 MCP sync, nodes 55:1913 + 265:1052 + 153:119 + 152:15). De-green pass — affects sidebar selected/hover item + all ghost buttons. Dark (forest) unchanged."
         },
         "text": {
           "light": "#02271F",
@@ -341,8 +344,9 @@
         "dark": "???"
       },
       "bgHover": {
-        "light": "#CBE8C5",
-        "dark": "???"
+        "light": "#E2E2E2",
+        "dark": "???",
+        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 182:276). Aliases color/neutral/10."
       },
       "bgSelected": {
         "light": "#124035",
@@ -410,8 +414,9 @@
     },
     "sidebar": {
       "border": {
-        "light": "#CBE8C5",
-        "dark": "???"
+        "light": "#E2E2E2",
+        "dark": "???",
+        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 153:19). Aliases color/neutral/10."
       }
     },
     "toggle": {
@@ -439,9 +444,10 @@
         "_figmaName": "color/toggle/content/track"
       },
       "segmentActive": {
-        "light": "#CBE8C5",
+        "light": "#E2E2E2",
         "dark": "#124035",
-        "_figmaName": "color/toggle/content/segment/active"
+        "_figmaName": "color/toggle/content/segment/active",
+        "_note": "Light changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 142:1638). Dark (forest) unchanged."
       },
       "text": {
         "light": "#02271F",
@@ -470,13 +476,14 @@
       "small": {
         "iconFg": { "light": "#1D1D1B", "dark": "#FFFFFF" },
         "iconBg": {
-          "default": { "light": "#EBF5EB", "dark": "#659A7E" },
-          "hover": { "light": "#C2F4C4", "dark": "#659A7E" }
+          "default": { "light": "#F3F3F2", "dark": "#659A7E" },
+          "hover": { "light": "#E2E2E2", "dark": "#659A7E" }
         },
         "bg": {
           "default": { "light": "#FFFFFF", "dark": "#343432" },
-          "hover": { "light": "#F2F6F2", "dark": "#124035" }
+          "hover": { "light": "#F3F3F2", "dark": "#124035" }
         },
+        "_note": "Light small-card tokens de-greened 2026-07-01 (MCP sync, nodes 523:720 + 523:719): iconBg/default frost #EBF5EB -> neutral/2-5 #F3F3F2; iconBg/hover pastel #C2F4C4 -> neutral/10 #E2E2E2; bg/hover snow #F2F6F2 -> neutral/2-5 #F3F3F2. Dark unchanged. Featured-variant tokens (iconBg/bg above) were re-pulled and are UNCHANGED — the green accent is retained on featured cards.",
         "text": { "light": "#1D1D1B", "dark": "#FFFFFF" }
       },
       "_note": "Playbook option blocks (512:2131, PlaybookOption). The component DOES change in dark mode — featured: neutral-75 card / lime badge (lime-hover on hover) / white text / ocean glyph; small: neutral-90 #343432 card (changed from Ocean #02271F 2026-06-19, read from 512:2131 in dark) / moss badge / white text + glyph; both hover to a forest card. Dark resolutions verified by resolving 512:2131 in dark mode."

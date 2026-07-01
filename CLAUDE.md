@@ -216,7 +216,7 @@ npm run format            # prettier --write
   extracted into the standalone `SuccessBadge`.
 
 - **`SegmentedToggle` — segmented single-select control (Figma "Toggle of
-  content" `532:2625`).** A pistache-filled active segment on a neutral
+  content" `532:2625`).** A neutral-10-filled active segment on a neutral
   (`neutral-2-5`) track, 2px track padding, 4px radius, segments 100px wide by
   default (`segmentWidth` prop; pass `null` to hug content). Built generically
   (2+ `options`), controlled (`value`) or uncontrolled (`defaultValue`, defaults
@@ -229,8 +229,9 @@ npm run format            # prettier --write
   dark resolution): the `[data-theme=dark]` block re-points the three
   `--color-toggle-content-*` tokens — track → `neutral-75`, active segment →
   `green-forest`, text → `brand-white`. Light is track `neutral-2-5` / segment
-  `green-pistache` / text `brand-ocean`. Verified in both modes (computed +
-  screenshot): 204×28px, all tokens match Figma, axe 0 violations.
+  `neutral-10` (`#E2E2E2` — changed from `green-pistache` `#CBE8C5` on 2026-07-01
+  via MCP sync, node `142:1638`) / text `brand-ocean`. Verified in both modes
+  (computed + screenshot): 204×28px, all tokens match Figma, axe 0 violations.
 
 - **`Modal` — centred dialog (Figma "Company guidelines popup" `550:2277`).**
   Portals a scrim (`color-mix(var(--color-bg-inverse) 45%, transparent)` — ocean
@@ -357,7 +358,7 @@ npm run format            # prettier --write
   an elevated bordered box (`dropdown/bg`, 0.5px `border/subtle`, `0 2px 2px`
   shadow, radius 4, padding 16/8/8) of selectable rows, optionally grouped under
   `label/sm` titles (20px between sections, 4px between rows). Reuses the
-  `menuItem/*` token visuals (snow default, pistache hover, forest + white check
+  `menuItem/*` token visuals (snow default, neutral-10 hover, forest + white check
   selected) and supports the same `iconLeft` leading icon. Implemented as a
   `radiogroup` with roving focus (Arrow/Home/End move + select; click selects),
   distinct from Dropdown's combobox/listbox popup. Used as the Model & Data
@@ -430,8 +431,9 @@ npm run format            # prettier --write
 - **`Dropdown` — single-select leading icons + token audit (`215:161` /
   `215:243`).** Verified the single-select menu item against the canonical
   frames (2026-06-16): all `menuItem/*` and `scrollbar/*` token values are
-  current — `bg` snow `#f2f6f2`, **`bgHover` pistache `#cbe8c5`** (was confirmed,
-  not the brighter pastel `#c2f4c4`), `textHover` `#1d1d1b`, `bgSelected` forest
+  current — `bg` snow `#f2f6f2`, **`bgHover` neutral-10 `#e2e2e2`** (changed from
+  pistache `#cbe8c5` on 2026-07-01 via MCP sync, node `182:276`), `textHover`
+  `#1d1d1b`, `bgSelected` forest
   `#124035`, `textSelected` white, scrollbar track snow / thumb forest. Added
   the `iconLeft` variant: `DropdownOption.icon?: IconName` renders a 16px leading
   glyph (8px gap) before the label in single-select rows. The icon uses
@@ -455,8 +457,10 @@ npm run format            # prettier --write
   grey card (`card/bg`), leaf-green badge, h6 title; on hover the bg → frost,
   badge → emerald, and a 24px `arrow-right` reveals top-right (always in the DOM,
   `opacity` toggled to avoid layout shift). `small` = white horizontal row,
-  frost badge (dark glyph), accent/sm title; on hover bg → snow, badge →
-  pastel, and (per Figma `523:719`) a **12px `arrow-right` reveals at the
+  **neutral-2-5 `#F3F3F2` badge** (dark glyph — de-greened from frost `#EBF5EB`
+  on 2026-07-01), accent/sm title; on hover **bg → neutral-2-5 `#F3F3F2`**
+  (was snow), **badge → neutral-10 `#E2E2E2`** (was pastel), and (per Figma
+  `523:719`) a **12px `arrow-right` reveals at the
   top-right** — `--card-small-text` (`#1d1d1b`), **absolutely positioned inside
   the right padding (12/12)** so it adds no layout shift and never overlaps the
   text (the text content box ends exactly where the arrow begins). The badge
@@ -523,15 +527,17 @@ npm run format            # prettier --write
   axe 0 violations.
 
 - **`Sidebar` + `SidebarItem` — 64px icon rail.** `Sidebar` is the container
-  (`<nav>`, white `bg/default`, 0.5px `sidebar/border` (pistache) on the right,
+  (`<nav>`, white `bg/default`, 0.5px `sidebar/border` (neutral-10 `#E2E2E2` —
+  changed from pistache on 2026-07-01 via MCP sync, node `153:19`) on the right,
   `space-between`, 40px/12px padding) with a `logo` slot, `children` (the nav
   group, 16px gap), and a `footer` slot pinned to the bottom (16px gap).
   The `logo` slot defaults to the 24px `st-icon` (the SocialTalent brand mark,
   `153:26` — added to `src/Icons/svg/` with a baked `#00A75D` fill, so the
   generator leaves it brand-coloured rather than rewriting to currentColor);
   pass any node to override or `null` to omit.
-  `SidebarItem` is the ghost icon button (ghost bg → pear `#E2FFDC` on
-  hover/focus/`selected`, radius/md) wrapped in `TooltipTrigger` (`size="sm"`).
+  `SidebarItem` is the ghost icon button (ghost bg → neutral-5 `#EDEDED` on
+  hover/focus/`selected` — de-greened from pear `#E2FFDC` on 2026-07-01, radius/md)
+  wrapped in `TooltipTrigger` (`size="sm"`).
   Two **sizes** (Figma "ghost hover with tooltip" `152:15`): `size="normal"`
   (default — 40×34, 16px glyph) and `size="small"` (30×24, 14px glyph). The
   tooltip placement is a prop — `tooltipPlacement="right"` (default, Hover side)
@@ -561,7 +567,8 @@ npm run format            # prettier --write
   snow text, body/xs, 4/8 padding, 4px radius). 12×12 ghost box (8px `x` icon
   + 2px padding), all colours from the **mode-aware** ghost-button tokens
   (`--button-ghost-bg` white/charcoal — dark is `neutral-90` `#343432`, matching
-  `bg/default`; changed from Ocean on 2026-06-19, `--button-ghost-bg-hover` pear/forest,
+  `bg/default`; changed from Ocean on 2026-06-19, `--button-ghost-bg-hover`
+  neutral-5/forest — light de-greened from pear `#E2FFDC` → `#EDEDED` on 2026-07-01,
   `--button-ghost-text` ocean/white) — so unlike the lime components, the X
   correctly flips for dark mode. Note the X glyph uses `button/ghost/text`
   (`#02271F`), **not** `icon/default`. `tooltip={null}` suppresses the tooltip.
@@ -735,6 +742,10 @@ the next pull from Figma doesn't blow them away.
   frames `305:488` + `142:1638` + screenshot. Backed by the `--color-neutral-90`
   `#343432` primitive — canonical Figma name `neutral/90`, confirmed by the user
   2026-06-19. Also backs `button/ghost/bg`, `card/small/bg`, `dropdown/bg` in dark.)
+- `--bg-subtle` light: `#F3F3F2` (Neutral-2-5 — de-greened from `green-snow`
+  `#F2F6F2` on 2026-07-01; `tokens.css` had been aliasing green-snow while the
+  `figma-variables.json` mirror already recorded neutral-2-5), dark: `#1D1D1B`
+  (brand-black). Backs the Playbooks editor preview pane.
 - `--surface-action` light + dark: `#147D5C` (Emerald — same per Figma)
 - `--color-border-focus` light: `#659A7E` (**Moss** — changed from Emerald
   `#147D5C` on 2026-06-17, confirmed via input + login frames), dark: `#00A75D`
@@ -871,10 +882,25 @@ without credentials.
    | `142:1638` | Small components main frame   | light *or* dark (current Figma mode) |
    | `182:276`  | Dropdown main frame            | light       |
    | `153:19`   | Sidebar main frame             | light       |
+   | `153:119`  | Sidebar item hover/selected    | light       |
+   | `152:15`   | Ghost hover w/ tooltip         | light       |
    | `401:694`  | Login components main frame    | light       |
+   | `512:2130` | PlaybookOption featured        | light       |
+   | `512:2129` | PlaybookOption featured hover  | light       |
+   | `523:720`  | PlaybookOption small           | light       |
+   | `523:719`  | PlaybookOption small hover     | light       |
 
    Skip node `12:2` — it's a page, not a frame, and the tool errors with
    "you need to select a layer first."
+
+   **Why these last six were added (2026-07-01):** a "de-green" pass in Figma
+   moved several hover/selected/badge states from green tints to neutrals
+   (`button/ghost/bgHover` pear→neutral-5, `button/secondary/bgHover`
+   pastel→neutral-2-5, and the `card/small/*` badge + hover tokens). The
+   original 8-frame set exposed `button/ghost/bgHover` (via 55:1913/265:1052)
+   but the card + sidebar-item hover tokens only live in these component frames
+   — a first pass that scanned only the original 8 missed them. **Diff EVERY key
+   in each payload — do not spot-check.**
 
 2. **Diff every key** in the returned payloads against the equivalent entry
    in `figma-variables.json` (under `primitive`, `foundation`, `component`).

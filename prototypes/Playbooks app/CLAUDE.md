@@ -77,11 +77,8 @@ card (it's the only detailed page in the design).
 
 The **editor page** (`PlaybookEditorPage`) composes: `Sidebar` (edit-pencil
 selected); a **445px config panel** (white, right border) = `PreviewHeader`
-(agent variant, "Job Post Playbook" + Saved status) + three hairline-divided
+(agent variant, "Job Post Playbook" + Saved status) + two hairline-divided
 `AgentBlock`s:
-- **Model & Data Choice** — collapsed by default; opening it reveals the
-  `SearchBar` ("Search for models") + a grouped model `OptionList` (SocialTalent
-  OpenAI/Anthropic + Connect-your-own).
 - **Job Post Blocks** — open; a 4px-gap **drag-to-reorder** `ToggleOptionChat`
   list (Preferred qualifications off, rest on). Reorder is owned by
   `DraggableToggleList.tsx` (dependency-free), wiring the design-system handle

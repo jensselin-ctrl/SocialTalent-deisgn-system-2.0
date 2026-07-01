@@ -7,8 +7,6 @@ import {
   PreviewHeader,
   AgentBlock,
   ChatInput,
-  SearchBar,
-  OptionList,
   Dropdown,
   Button,
   JobDescriptionWindow,
@@ -64,26 +62,6 @@ const ROLE_OPTIONS = [
 
 const MAKE_IT_YOURS_PLACEHOLDER =
   "Add company guidelines to ensure every job post meets your company's standards…";
-
-// Model & Data Choice — the open-state body (Figma 494:740).
-const MODEL_SECTIONS = [
-  {
-    title: "Data is processed within SocialTalent's infrastructure",
-    options: [
-      { value: "st-openai", label: "SocialTalent Models powered by OpenAI", icon: "openai" as IconName },
-      { value: "st-anthropic-1", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" as IconName },
-      { value: "st-anthropic-2", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" as IconName },
-      { value: "st-anthropic-3", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" as IconName },
-    ],
-  },
-  {
-    title: "Your data stays in your environment and is processed there",
-    options: [
-      { value: "connect-openai", label: "Connect my OpenAI", icon: "openai" as IconName },
-      { value: "connect-anthropic", label: "Connect my Anthropic", icon: "anthropic" as IconName },
-    ],
-  },
-];
 
 export interface PlaybookEditorPageProps {
   playbook: Playbook;
@@ -268,16 +246,6 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
             title="Job Post Playbook"
             status={{ label: "Saved", tone: "success" }}
           />
-        </div>
-
-        <div className={styles.section}>
-          <AgentBlock
-            title="Model & Data Choice"
-            info="Run the Playbook with a SocialTalent model, or connect your own to keep your data within your environment."
-          >
-            <SearchBar placeholder="Search for models" fullWidth />
-            <OptionList aria-label="Model & data choice" sections={MODEL_SECTIONS} defaultValue="st-openai" />
-          </AgentBlock>
         </div>
 
         <div className={styles.section}>
