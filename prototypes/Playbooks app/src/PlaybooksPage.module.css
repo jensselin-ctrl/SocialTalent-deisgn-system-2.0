@@ -73,8 +73,10 @@
   min-width: 0;
 }
 
-/* My-playbooks view: flat wrapping grid of featured cards (3 per row). */
-.featuredGrid {
+/* My-playbooks view: flat wrapping grid of small cards, 3 per row (Figma
+   456:12451). Grid (not flex) so a partial last row keeps the same card
+   width as full rows. */
+.myGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-7); /* 24px */
@@ -114,7 +116,7 @@
   .grid {
     flex-direction: column;
   }
-  .featuredGrid {
+  .myGrid {
     grid-template-columns: 1fr;
   }
 }

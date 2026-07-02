@@ -7,10 +7,12 @@ export interface Playbook {
   description: string;
   /** Whether this agent belongs to the signed-in user's "My playbooks". */
   mine?: boolean;
+  /** Card position in the "My playbooks" view (Figma 456:12451). */
+  mineOrder?: number;
 }
 
 export interface PlaybookSection {
-  /** Section label (Plan / Attract / Engage / Select). */
+  /** Section label (Plan / Attract / Engage / Select / Close). */
   label: string;
   items: Playbook[];
 }
@@ -23,6 +25,7 @@ export const FEATURED: Playbook[] = [
     title: "Job post generator",
     description: "Instantly produce market-ready job posts for any new intake or req raised.",
     mine: true,
+    mineOrder: 1,
   },
   {
     id: "live-interview-coach",
@@ -30,6 +33,7 @@ export const FEATURED: Playbook[] = [
     title: "Live interview coach",
     description: "Real-time question guidance that keeps every interview structured and fair.",
     mine: true,
+    mineOrder: 4,
   },
   {
     id: "smart-scheduler",
@@ -37,6 +41,7 @@ export const FEATURED: Playbook[] = [
     title: "Smart scheduler",
     description: "Coordinate interview loops, rooms and reschedules without the back-and-forth.",
     mine: true,
+    mineOrder: 3,
   },
 ];
 
@@ -46,22 +51,22 @@ export const SECTIONS: PlaybookSection[] = [
     label: "Plan",
     items: [
       {
-        id: "market-insights-advisor",
+        id: "market-insights-agent",
         icon: "insights",
-        title: "Market insights advisor",
+        title: "Market insights agent",
         description: "Live salary benchmarks, talent availability, and competitor hiring signals — on demand.",
       },
       {
-        id: "intake-meeting-record",
+        id: "intake-call-coach",
         icon: "podcast",
-        title: "Intake meeting record",
-        description: "Turn hiring-manager intake calls into a structured, signed-off brief automatically.",
+        title: "Intake call coach",
+        description: "Get live guidance and turn intake calls into approved briefs automatically.",
       },
       {
         id: "pipeline-status-reporter",
         icon: "organisation",
         title: "Pipeline status reporter",
-        description: "Auto-generate hiring updates for stakeholders—no chasing required.",
+        description: "Auto-generate hiring status updates for every stakeholder without chasing data.",
       },
     ],
   },
@@ -80,11 +85,12 @@ export const SECTIONS: PlaybookSection[] = [
         title: "Personalised outreach writer",
         description: "Write targeted, role-specific outreach that passive candidates actually respond to.",
         mine: true,
+        mineOrder: 2,
       },
       {
-        id: "day-one-sourcing-assistant",
+        id: "day-one-sourcing-kit",
         icon: "identify",
-        title: "Day-one sourcing assistant",
+        title: "Day-one sourcing kit",
         description: "Launch every search with a sourcing plan, channel mix, and first Boolean strings ready.",
       },
     ],
@@ -105,9 +111,9 @@ export const SECTIONS: PlaybookSection[] = [
         description: "Coordinate interview loops, rooms and reschedules without the back-and-forth.",
       },
       {
-        id: "ats-note-taker",
+        id: "ats-auto-note",
         icon: "preparing",
-        title: "ATS note taker",
+        title: "ATS auto-note",
         description: "Log candidate calls and meetings directly into the ATS — no manual write-up.",
       },
     ],
@@ -132,6 +138,29 @@ export const SECTIONS: PlaybookSection[] = [
         icon: "voice-experience",
         title: "Live interview coach",
         description: "Real-time question guidance that keeps every interview structured and fair.",
+      },
+    ],
+  },
+  {
+    label: "Close",
+    items: [
+      {
+        id: "candidate-evidence-mapper",
+        icon: "audit-logs",
+        title: "Candidate evidence mapper",
+        description: "Gather interview evidence in one structured grid for fair, defensible hiring decisions.",
+      },
+      {
+        id: "rejection-drafter",
+        icon: "xapi",
+        title: "Rejection drafter",
+        description: "Generate personalised rejection emails with constructive, actionable feedback.",
+      },
+      {
+        id: "hiring-decision-documenter",
+        icon: "hiring-decision-documenter",
+        title: "Hiring decision documenter",
+        description: "Close the req with a clear record of the whole process without additional admin.",
       },
     ],
   },

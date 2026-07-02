@@ -70,6 +70,7 @@ export const iconNames = [
   "hide",
   "hire-1",
   "hire",
+  "hiring-decision-documenter",
   "hiring-helper",
   "home",
   "identify",

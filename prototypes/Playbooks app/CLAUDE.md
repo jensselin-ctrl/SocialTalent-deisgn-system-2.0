@@ -74,10 +74,19 @@ card (it's the only detailed page in the design).
   `TooltipTrigger`, mirroring the Sidebar story).
 - **`SegmentedToggle`** — the All / My playbooks filter (top-right). Drives the
   `filter` state.
-- **`PlaybookOption`** — `featured` variant for the "Most popular agents" row
+- **`PlaybookOption`** — `featured` variant for the "Featured" row
   (3 cards, `flex: 1`), `small` variant for the grouped Plan / Attract / Engage /
-  Select sections (3-up grids, `flex: 1`). "My playbooks" reuses `featured` in a
-  flat wrapping grid (`.featuredGrid`, 3-up).
+  Select / Close sections (3-up grids, `flex: 1`). "My playbooks" reuses `featured`
+  in a flat wrapping grid (`.featuredGrid`, 3-up). The **Close** section
+  (Figma `519:6646`, added 2026-07-02) holds Candidate evidence mapper
+  (`audit-logs`), Rejection drafter (`xapi`), and Hiring decision documenter —
+  the latter uses the `hiring-decision-documenter` icon, a new SVG added to the
+  design system's `src/Icons/svg/` and registered via `npm run icons:generate`.
+  "My playbooks" (Figma `456:12451`, resynced 2026-07-02) is a flat 3-up grid of
+  **small** cards (was featured) — CSS grid (`.myGrid`), so the partial last row
+  keeps full-row card widths. Card order follows the frame via the data items'
+  `mineOrder` (Job post generator → Personalised outreach writer → Smart
+  scheduler → Live interview coach).
 
 The **editor page** (`PlaybookEditorPage`) composes: `Sidebar` (edit-pencil
 selected); a **445px config panel** (white, right border) = `PreviewHeader`
@@ -223,10 +232,11 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
 - The Figma frame is a fixed 1440px canvas; this app is fluid — content column
   caps at 1090px and centres, rows use `flex: 1` cards with a 24px gap, and
   collapse to a single column under 900px.
-- The page `<h1>` reads "Cara's AI Playbooks" (heading/h3 24px DemiBold);
-  Figma's original title was "SocialTalent AI Playbooks". Section labels are `<h2>` at label/sm (12/16 Medium,
-  `text/secondary`). Note Figma's label typo "Most populare agents" is corrected
-  to "Most popular agents" here.
+- The page `<h1>` reads "SocialTalent AI Playbooks" (heading/h3 24px DemiBold),
+  matching Figma. Section labels are `<h2>`s; the featured row's label is
+  "Featured". Card copy was resynced from Figma on 2026-07-02 (Market insights
+  agent, Intake call coach, Day-one sourcing kit, ATS auto-note + new
+  descriptions).
 - Icons are mapped to the closest DS glyph per card. Two were chosen to match the
   Figma *visual* rather than the layer name: Day-one sourcing assistant →
   `search` (magnifier), ATS note taker → `document`.

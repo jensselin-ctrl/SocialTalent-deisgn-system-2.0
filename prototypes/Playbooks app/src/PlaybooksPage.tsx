@@ -74,9 +74,13 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
   );
 
   // "My playbooks" view: a flat grid of every activated agent, shown as
-  // featured cards (Figma 456:12451) — no featured-row / section split.
+  // small cards (Figma 456:12451) — no featured-row / section split. Card
+  // order follows the Figma frame via `mineOrder`.
   const myPlaybooks = useMemo(
-    () => [...FEATURED, ...SECTIONS.flatMap((s) => s.items)].filter((p) => p.mine),
+    () =>
+      [...FEATURED, ...SECTIONS.flatMap((s) => s.items)]
+        .filter((p) => p.mine)
+        .sort((a, b) => (a.mineOrder ?? Infinity) - (b.mineOrder ?? Infinity)),
     [],
   );
 
@@ -146,11 +150,11 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
               >
                 Playbooks activated in my org.
               </h2>
-              <div className={styles.featuredGrid}>
+              <div className={styles.myGrid}>
                 {myPlaybooks.map((p, i) => (
                   <PlaybookOption
                     key={p.id}
-                    variant="featured"
+                    variant="small"
                     icon={p.icon}
                     title={p.title}
                     description={p.description}

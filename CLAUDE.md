@@ -384,6 +384,11 @@ npm run format            # prettier --write
   (the generator only rewrites `#1D1D1B`/`#000`/`black`). Keep that in mind if
   re-importing brand SVGs from Figma.
 
+- **Icon `hiring-decision-documenter` (2026-07-02).** New monochrome SVG
+  (`src/Icons/svg/Hiring decision documenter.svg`, `#1D1D1B` → currentColor)
+  added for the Playbooks landing page's "Close" section (Agent 2.0 file,
+  frame `423:9305`). Registered via `npm run icons:generate` (144 icons).
+
 - **`PreviewHeader` — preview/output header bar (Figma "Header left and right
   blocks" `509:582`).** One row, left region (leading eye icon + DemiBold
   `accent/sm` title + optional `control` slot) and a right region that is
