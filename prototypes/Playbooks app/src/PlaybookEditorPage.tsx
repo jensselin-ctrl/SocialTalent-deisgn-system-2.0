@@ -446,7 +446,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
 
       {deploying && (
         <div className={styles.deployOverlay} role="status" aria-label="Deploying your Playbook">
-          <LogoLoop size="3xl" aria-label="Deploying" />
+          <LogoLoop size="lg" aria-label="Deploying" />
         </div>
       )}
 

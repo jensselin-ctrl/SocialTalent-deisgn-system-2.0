@@ -69,7 +69,7 @@ export const JobDescriptionWindow = forwardRef<HTMLElement, JobDescriptionWindow
 
         {state === "thinking" && (
           <div className={styles.center} role="status" aria-label={thinkingLabel}>
-            <LogoLoop size={60} />
+            <LogoLoop size="lg" />
           </div>
         )}
 

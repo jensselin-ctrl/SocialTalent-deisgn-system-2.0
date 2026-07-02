@@ -35,7 +35,7 @@ src/
   LoginPage.tsx               Login ↔ forgot two-column page (ported from login-flow)
   LoginPage.module.css        Login layout + waterfall cascade (shared by CreatePasswordPage)
   CreatePasswordPage.tsx      Reset/create-password view (reuses LoginPage layout)
-  LoadingPage.tsx             Centred LogoLoop shown between login and the app
+  LoadingPage.tsx             Centred LogoLoop shown between login and the app (size lg — standalone loops are always lg/40px, 2026-07-02)
   LoadingPage.module.css
   JobDescriptionDoc.tsx       The generated job post — full Figma prose, word/block reveal
   JobDescriptionDoc.module.css  Shimmer word-reveal animation
@@ -235,7 +235,7 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
 - **Deploy sequence (overlay → success toast).** Clicking **Deploy** in the
   preview header first shows a soft "working" overlay (`.deployOverlay`) — a
   mode-aware translucent veil of the page bg with a 2px blur, holding a centred
-  `LogoLoop` (`size="3xl"`, `role="status"`) — for `DEPLOY_MS` (2200ms) to
+  `LogoLoop` (`size="lg"`, `role="status"`) — for `DEPLOY_MS` (2200ms) to
   simulate the deploy, then it swaps to the success toast. Driven by a `deploying`
   flag + a cleanup-able timer (`onDeploy`); re-clicking is ignored while in
   progress.

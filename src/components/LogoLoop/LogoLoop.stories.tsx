@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef } from "react";
-import { LogoLoop, LOGO_SIZES, type LogoLoopHandle, type LogoLoopSize } from "./LogoLoop";
+import { LogoLoop, LOGO_SIZES, type LogoLoopHandle } from "./LogoLoop";
 import { Button } from "../Button/Button";
 
 const meta: Meta<typeof LogoLoop> = {
   title: "Brand/LogoLoop",
   component: LogoLoop,
-  args: { size: "4xl", loop: true, autoplay: true, speed: 1 },
+  args: { size: "4xl", loop: true, autoplay: true, speed: 0.75 },
   argTypes: {
     size: { control: "select", options: [...Object.keys(LOGO_SIZES), 24, 64, 200] },
     speed: { control: { type: "number", min: 0.25, max: 4, step: 0.25 } },
@@ -57,7 +57,11 @@ export const Variants: Story = {
           alignItems: "end",
         }}
       >
-        {(Object.entries(LOGO_SIZES) as Array<[LogoLoopSize, number]>).map(([name, px]) => (
+        {/* Explicit key list — NOT Object.entries(LOGO_SIZES): Storybook's
+            react-docgen plugin decorates the exported const with a
+            __docgenInfo property (uppercase name reads as a component), and
+            entries() would render that object as a child → crash. */}
+        {(["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"] as const).map((name) => (
           <div key={name} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <LogoLoop {...args} size={name} />
             <div
@@ -78,7 +82,7 @@ export const Variants: Story = {
                 color: "var(--text-secondary)",
               }}
             >
-              {px}px
+              {LOGO_SIZES[name]}px
             </div>
           </div>
         ))}

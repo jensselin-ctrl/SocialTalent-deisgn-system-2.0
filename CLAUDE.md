@@ -44,7 +44,7 @@ again, that's the credential to fall back to.
 │   │   ├── icons.generated.ts       Generated map { iconName → { viewBox, body } }
 │   │   └── names.generated.ts       Generated IconName union
 │   ├── assets/
-│   │   └── Logo_loop.json           Lottie animation (60fps × 120 frames = 2 s)
+│   │   └── Logo_loop.json           Lottie animation (60fps × 120 frames = 2 s native; LogoLoop defaults to 0.75× speed → ~2.7 s/loop)
 │   ├── components/
 │   │   ├── Button/                  Variant × size × icon matrix
 │   │   ├── Icon/                    <Icon name="..." /> using the generated manifest
@@ -274,7 +274,8 @@ npm run format            # prettier --write
   `501:2962`).** White rounded (`radius/2xl`) surface that fills its container
   (give it a constrained height) with a `state` prop: `ready` wraps the body in
   a `ScrollArea` (thin scrollbar); `thinking` centres an animated `LogoLoop`
-  (60px, `role="status"`); `empty` centres a prompt ("Please select role to see
+  (`size="lg"` 40px — changed from 60px on 2026-07-02: standalone logo loops
+  are always `lg`; `role="status"`); `empty` centres a prompt ("Please select role to see
   preview", `heading/h5`, overridable via `emptyLabel`). `title`
   (`heading/h2`, rendered `<h2>`) + `subtitle` (`body/xs`) are explicit props;
   the body is freeform **prose** via `children` — the `.prose` styles map
@@ -383,6 +384,22 @@ npm run format            # prettier --write
   `#181818` — normalised to `#1D1D1B` so the currentColor rewrite catches it
   (the generator only rewrites `#1D1D1B`/`#000`/`black`). Keep that in mind if
   re-importing brand SVGs from Figma.
+
+- **`LogoLoop` — default speed 0.75× + `lg` = 40px (2026-07-02).** The
+  `speed` prop now defaults to `0.75` (~2.7 s per loop vs the native 2 s) —
+  a calmer pace across every consumer (ThinkingAgent, JobDescriptionWindow
+  thinking, deploy overlay, LoadingPage). Settled after trying 0.5 and 0.575
+  on review. Pass `speed={1}` for the native rate. The `lg` size step
+  also changed 48 → 40px (no component passed `size="lg"`, so no visual
+  ripple). Verified live via the Lottie instance (`playSpeed: 0.75`) + the
+  rendered 40px tile.
+  **Storybook pitfall found while verifying:** the react-docgen plugin
+  decorates the exported `LOGO_SIZES` const with a `__docgenInfo` property
+  (its uppercase name reads as a component), so `Object.entries(LOGO_SIZES)`
+  in a story picked up that object and rendered it as a child → the Variants
+  story crashed ("Objects are not valid as a React child"). Fixed by mapping
+  an explicit key list in the story. Don't `Object.entries()` exported
+  consts inside stories.
 
 - **Icon `hiring-decision-documenter` (2026-07-02).** New monochrome SVG
   (`src/Icons/svg/Hiring decision documenter.svg`, `#1D1D1B` → currentColor)
@@ -694,8 +711,11 @@ the next pull from Figma doesn't blow them away.
     Lottie continue playing; on the next `onLoopComplete` event from Lottie
     (forwarded via `LogoLoop`'s new `onLoopComplete` prop), the handler calls
     `goToAndStop(0, true)` to park the icon at frame 0 for the rest of the
-    gap. Default `taskGapMs` of 2500 ms is deliberately ≥ one full Lottie
-    loop (2 s) so the icon reliably reaches frame 0 inside the gap.
+    gap. Default `taskGapMs` of 2500 ms was originally ≥ one full Lottie loop
+    (2 s at native speed) so the icon reliably parked inside the gap — since
+    the 2026-07-02 default speed change (0.75× → ~2.7 s/loop) a loop usually
+    outlasts the gap, so the logo simply keeps playing through it (leaving
+    idle clears the pending stop; no glitch, just no parking).
   - **Accessibility.** The animated/typing label is `aria-hidden`; a separate
     visually-hidden `aria-live="polite"` element carries the full current
     task so screen readers announce per-task (not per-keystroke).

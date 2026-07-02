@@ -10,7 +10,7 @@ export const LOGO_SIZES = {
   xs:  20,
   sm:  24,
   md:  32,
-  lg:  48,
+  lg:  40,
   xl:  64,
   "2xl": 96,
   "3xl": 128,
@@ -33,7 +33,11 @@ export interface LogoLoopProps {
   loop?: boolean;
   /** Start playing on mount. Defaults to true. */
   autoplay?: boolean;
-  /** Playback speed multiplier. 1 = native, 2 = 2× speed. Defaults to 1. */
+  /**
+   * Playback speed multiplier. 1 = native (2s/loop), 2 = 2× speed.
+   * Defaults to 0.75 (~2.7s/loop) — the calmer pace settled on 2026-07-02
+   * (tried 0.5 and 0.575 first).
+   */
   speed?: number;
   /** Extra class on the wrapper. */
   className?: string;
@@ -62,7 +66,7 @@ const resolveSize = (size: LogoLoopProps["size"]): number | string => {
 };
 
 export const LogoLoop = forwardRef<LogoLoopHandle, LogoLoopProps>(function LogoLoop(
-  { size = "4xl", loop = true, autoplay = true, speed = 1, className, style, onLoopComplete, ...rest },
+  { size = "4xl", loop = true, autoplay = true, speed = 0.75, className, style, onLoopComplete, ...rest },
   ref,
 ) {
   const resolvedSize = resolveSize(size);
