@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Sidebar,
   SidebarItem,
@@ -16,7 +16,7 @@ import {
   type ChatAttachment,
 } from "@design-system";
 import type { Playbook } from "./playbooks.data";
-import { DraggableToggleList } from "./DraggableToggleList";
+import { DraggableToggleList, type ToggleBlock } from "./DraggableToggleList";
 import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
 import { Confetti } from "./Confetti";
 import { JobDescriptionDoc } from "./JobDescriptionDoc";
@@ -26,6 +26,8 @@ import styles from "./PlaybookEditorPage.module.css";
 type PreviewPhase = "empty" | "loading" | "ready";
 const FADE_MS = 320;
 const LOADING_MS = 4000;
+// Panel tweaks (toggle/reorder/rename) regenerate with a shorter thinking pass.
+const BLOCKS_LOADING_MS = 1500;
 // Deploy simulates work: a soft logo-animation overlay before the success toast.
 const DEPLOY_MS = 2200;
 
@@ -80,11 +82,17 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const uploadTimer = useRef<number | null>(null);
 
-  // Live Job Post Blocks (mirrored from DraggableToggleList) so the guidelines
-  // preview reflects which blocks are on/off.
-  const [jobBlocks, setJobBlocks] = useState(() =>
+  // Live Job Post Blocks (mirrored from DraggableToggleList) — the guidelines
+  // preview AND the job-post preview both reflect this list (order, on/off,
+  // renamed titles).
+  const [jobBlocks, setJobBlocks] = useState<ToggleBlock[]>(() =>
     JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label })),
   );
+  const jobBlocksRef = useRef(jobBlocks);
+  // Blocks snapshot the CURRENT job post was generated from — frozen when a
+  // generation completes, so live panel edits don't mutate the visible doc
+  // mid-dissolve (the regenerated doc picks them up on its fresh mount).
+  const [docBlocks, setDocBlocks] = useState<ToggleBlock[]>(jobBlocks);
 
   // Sending from "Make It Yours" opens the company-guidelines preview popup;
   // approving it flips the block to the saved state (Figma 503:2475).
@@ -93,6 +101,13 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   // Label of the section to "write out" on open — set when a new field is added
   // so only that section animates; null shows everything statically.
   const [guidelinesAnimateLabel, setGuidelinesAnimateLabel] = useState<string | null>(null);
+  // Write out EVERY active section on open — set when Send follows the fake
+  // company-guidelines upload, so the popup "generates" each section's rules.
+  const [guidelinesAnimateAll, setGuidelinesAnimateAll] = useState(false);
+  // The company-guidelines document is uploaded (and stays after Approve) —
+  // active sections show guidance "extracted" from it. Any attached doc counts
+  // (Send while the progress ring is still animating means the same intent).
+  const hasGuidelinesDoc = attachments.length > 0;
 
   // Clicking Deploy plays a soft "deploying" overlay (logo animation) to
   // simulate work, then shows the success toast (auto-dismisses after 5s; the
@@ -143,9 +158,13 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
     setAttachments([
       { id: FILE_ID, fileName: "Company guidelines.docx", fileType: "Document", state: "loading", progress: 0 },
     ]);
-    let progress = 0;
+    // Progress derives from elapsed TIME, not tick count — browsers throttle
+    // background-tab intervals, and a count-based ramp froze mid-upload. This
+    // way even sparse ticks land on the right progress and always complete.
+    const started = Date.now();
+    const UPLOAD_MS = 2000;
     uploadTimer.current = window.setInterval(() => {
-      progress = Math.min(100, progress + 12);
+      const progress = Math.min(100, Math.round(((Date.now() - started) / UPLOAD_MS) * 100));
       if (progress >= 100) {
         clearUpload();
         setAttachments((prev) =>
@@ -165,8 +184,9 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
 
   const roleLabel = role ? ROLE_OPTIONS.find((r) => r.value === role)?.label : undefined;
 
-  // Dissolve out, show the thinking state 4s, then dissolve to the generated output.
-  const runGeneration = () => {
+  // Dissolve out, show the thinking state, then dissolve to the generated
+  // output. Stable identity so the blocks-change handler can call it.
+  const runGeneration = useCallback((loadingMs: number = LOADING_MS) => {
     clearTimers();
     setVisible(false); // dissolve out current
     timers.current.push(
@@ -176,15 +196,43 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
       }, FADE_MS),
     );
     timers.current.push(
-      window.setTimeout(() => setVisible(false), FADE_MS + LOADING_MS),
+      window.setTimeout(() => setVisible(false), FADE_MS + loadingMs),
     );
     timers.current.push(
       window.setTimeout(() => {
+        setDocBlocks(jobBlocksRef.current);
         setPhase("ready");
         setVisible(true);
-      }, FADE_MS + LOADING_MS + FADE_MS),
+      }, FADE_MS + loadingMs + FADE_MS),
     );
-  };
+  }, []);
+
+  // Panel changes (toggle / reorder / rename / add) update the mirrored list;
+  // if a post is already showing, the agent "regenerates" it with a short
+  // thinking pass so the preview always reflects the panel. Ref-based guards
+  // keep the callback stable and skip the list's initial mount echo.
+  const phaseRef = useRef(phase);
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+  const onBlocksChange = useCallback(
+    (items: ToggleBlock[]) => {
+      const prev = jobBlocksRef.current;
+      const changed =
+        prev.length !== items.length ||
+        prev.some(
+          (b, i) =>
+            b.id !== items[i].id ||
+            b.on !== items[i].on ||
+            b.label !== items[i].label ||
+            b.guidelines !== items[i].guidelines,
+        );
+      jobBlocksRef.current = items;
+      setJobBlocks(items);
+      if (changed && phaseRef.current !== "empty") runGeneration(BLOCKS_LOADING_MS);
+    },
+    [runGeneration],
+  );
 
   const onSelectRole = (value: string) => {
     setRole(value);
@@ -257,9 +305,10 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
             <DraggableToggleList
               className={styles.toggleList}
               initial={jobBlocks}
-              onItemsChange={setJobBlocks}
+              onItemsChange={onBlocksChange}
               onOpenPreview={(label) => {
                 setGuidelinesAnimateLabel(label);
+                setGuidelinesAnimateAll(false);
                 setGuidelinesOpen(true);
               }}
             />
@@ -303,6 +352,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
                         aria-label="Edit customisation"
                         onClick={() => {
                           setGuidelinesAnimateLabel(null);
+                          setGuidelinesAnimateAll(false);
                           setGuidelinesOpen(true);
                         }}
                       />
@@ -331,6 +381,9 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
                 onRemoveAttachment={onRemoveAttachment}
                 onSend={() => {
                   setGuidelinesAnimateLabel(null);
+                  // With the guidelines doc uploaded, the popup writes out every
+                  // active section — "generating" the rules from the document.
+                  setGuidelinesAnimateAll(hasGuidelinesDoc);
                   setGuidelinesOpen(true);
                 }}
               />
@@ -374,7 +427,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
                   phase === "ready" ? "London or Dublin HQ · Professional Services · Full time" : undefined
                 }
               >
-                {phase === "ready" && <JobDescriptionDoc />}
+                {phase === "ready" && <JobDescriptionDoc blocks={docBlocks} />}
               </JobDescriptionWindow>
             </div>
           </div>
@@ -386,6 +439,8 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         onClose={() => setGuidelinesOpen(false)}
         onApprove={onApproveGuidelines}
         animateLabel={guidelinesAnimateLabel}
+        animateAll={guidelinesAnimateAll}
+        documentContent={hasGuidelinesDoc}
         blocks={jobBlocks}
       />
 

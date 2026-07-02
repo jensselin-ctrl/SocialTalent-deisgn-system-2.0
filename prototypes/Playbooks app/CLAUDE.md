@@ -162,12 +162,28 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
   shimmer. Pure CSS `animation-delay` (8ms × index) — no per-tick React, so the
   ScrollArea never recomputes mid-reveal (a char-by-char JS version thrashed it
   to ~12 chars/sec). Respects `prefers-reduced-motion` (shows everything).
+- **Job post mirrors the Job Post Blocks panel (2026-07-02).**
+  `JobDescriptionDoc` takes a `blocks` prop: sections render **in panel
+  order**, only blocks toggled **on** appear, and each section's `<h3>` is the
+  block's live (possibly renamed) label. Body copy lives in
+  `SECTION_CONTENT`, keyed by the block's **stable id** (the six default
+  labels), so renames retitle a section without losing its content; custom
+  added fields render their typed `guidelines` line (or a generic sentence).
+  While a post is showing, any panel change (toggle / reorder / rename / add)
+  re-runs the generation sequence with a **short thinking pass**
+  (`BLOCKS_LOADING_MS` 1500ms vs 4000ms for role picks) — the doc renders a
+  `docBlocks` snapshot frozen when each generation completes, so live edits
+  never mutate the visible doc mid-dissolve. The initial mount echo from
+  `DraggableToggleList.onItemsChange` is skipped via a ref comparison in
+  `onBlocksChange`.
 
 - **Make It Yours file upload (`onAddFile` in `PlaybookEditorPage`).** Clicking
   Add (+) pushes a `Company guidelines.docx` attachment in `loading` state and
-  animates `progress` 0→100 over ~2s (an interval, cleaned up on unmount/remove),
-  then flips it to `ready` (Figma 503:2385). The X removes it and cancels the
-  timer. One upload at a time.
+  animates `progress` 0→100 over ~2s, then flips it to `ready` (Figma 503:2385).
+  The X removes it and cancels the timer. One upload at a time. **Progress is
+  derived from elapsed TIME, not tick count** (2026-07-02) — browsers throttle
+  background-tab intervals and a count-based ramp froze mid-upload; time-based
+  ticks always land on the right value and complete even when throttled.
 
 - **Company-guidelines preview popup (`CompanyGuidelinesModal.tsx`).** A `Modal`
   (Figma Agent 2.0 477:10555 → 478:7065) — `PreviewHeader` (eye + "Preview of
@@ -175,13 +191,24 @@ plays a short deploy sequence — a soft logo-animation overlay, then the
   `GeneratedSection` stack, `ChatInput` footer ("Feel free to suggest any
   changes…."). **Built 1:1 from the live Job Post Blocks** via the `blocks` prop
   (lifted out of `DraggableToggleList` through its `onItemsChange` callback into
-  the editor's `jobBlocks` state): same set, same order, same on/off. Each
-  section shows **the user's own per-section `guidelines`** — there is NO
-  pre-written sample copy. Content per section:
+  the editor's `jobBlocks` state): same set, same order, same on/off. Content
+  per section (precedence):
   - block **off** → muted-italic "This block is currently turned off."
-  - block **on with guidelines** → the typed instruction text.
-  - block **on without guidelines** → muted-italic "No instruction has been
-    given." (both notes use `.mutedNote`).
+  - block **on with typed guidelines** → the typed instruction text.
+  - block **on + `documentContent`** (the fake Company guidelines.docx is
+    attached — `hasGuidelinesDoc`, any upload state) → guidance "extracted"
+    from the document: canned copy in `DOC_GUIDELINES`, keyed by the block's
+    **stable id** so renamed blocks keep their guidance; custom fields get a
+    generic line.
+  - block **on, no guidelines, no doc** → muted-italic "No instruction has
+    been given." (notes use `.mutedNote`).
+  **`animateAll` (2026-07-02):** when Send follows the doc upload, EVERY
+  active section writes out on open — one shared thinking pass (all sections
+  show the ThinkingAgent generating label), then each section typewrites in
+  order, back-to-back (one timer chain; `targets` = animated section indices,
+  `step` walks them). The add-field flow still animates only the new section
+  (`animateLabel`), and Edit reopens fully static. Both animations share the
+  same phase machine.
   `SECTION_META` (keyed by normalised title) supplies only the title-cased
   heading + generating label for the six known blocks; custom/renamed blocks use
   their own label. Falls back to `DEFAULT_BLOCKS` if no `blocks` prop.
