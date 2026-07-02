@@ -185,6 +185,7 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
                       <PlaybookOption
                         key={p.id}
                         variant="featured"
+                        scheme={(((col % 3) + 1) as 1 | 2 | 3)}
                         icon={p.icon}
                         title={p.title}
                         description={p.description}

@@ -101,7 +101,7 @@ export type {
 } from "./components/SegmentedToggle";
 
 export { PlaybookOption } from "./components/PlaybookOption";
-export type { PlaybookOptionProps, PlaybookOptionVariant } from "./components/PlaybookOption";
+export type { PlaybookOptionProps, PlaybookOptionVariant, PlaybookOptionScheme } from "./components/PlaybookOption";
 
 export { PreviewHeader } from "./components/PreviewHeader";
 export type {

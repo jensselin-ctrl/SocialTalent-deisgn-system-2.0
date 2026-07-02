@@ -75,7 +75,9 @@ card (it's the only detailed page in the design).
 - **`SegmentedToggle`** — the All / My playbooks filter (top-right). Drives the
   `filter` state.
 - **`PlaybookOption`** — `featured` variant for the "Featured" row
-  (3 cards, `flex: 1`), `small` variant for the grouped Plan / Attract / Engage /
+  (3 cards, `flex: 1`; since the 2026-07-02 gradient redesign each card gets a
+  different gradient `scheme` — 1/2/3 left to right via `(col % 3) + 1`),
+  `small` variant for the grouped Plan / Attract / Engage /
   Select / Close sections (3-up grids, `flex: 1`). "My playbooks" reuses `featured`
   in a flat wrapping grid (`.featuredGrid`, 3-up). The **Close** section
   (Figma `519:6646`, added 2026-07-02) holds Candidate evidence mapper

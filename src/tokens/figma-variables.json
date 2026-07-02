@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "source": "Figma \u2014 Design System 2.0",
+    "source": "Figma — Design System 2.0",
     "fileKey": "Bb1aHYvJOCos7ZByukWqfs",
     "extractedFrom": [
       {
@@ -59,7 +59,7 @@
         "mode": "light"
       }
     ],
-    "method": "get_variable_defs per node \u2014 values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
+    "method": "get_variable_defs per node — values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
     "incompleteDarkResolutions": "Tokens marked 'dark: ???' need a dark-mode node to resolve. The Foundations file has only a dark-mode Buttons frame (305:488); other components' dark resolutions need to be added once dark-mode frames are produced in Figma."
   },
   "primitive": {
@@ -98,7 +98,7 @@
         "stop-dark": "#F87171",
         "link": "#0038FF",
         "link-dark": "#87A0FF",
-        "_note": "stop-dark is a code-side addition (not yet in Figma). 5.70:1 on brand-ocean \u2014 see CLAUDE.md \u2192 Open TODOs for the designer ask."
+        "_note": "stop-dark is a code-side addition (not yet in Figma). 5.70:1 on brand-ocean — see CLAUDE.md → Open TODOs for the designer ask."
       }
     },
     "space": {
@@ -174,7 +174,7 @@
         "disabled": {
           "light": "#8A8A89",
           "dark": "#8A8A89",
-          "_note": "Figma inner-frame 18:2 also exposes color/text/disabled = #545452. Two distinct resolutions observed \u2014 check Figma."
+          "_note": "Figma inner-frame 18:2 also exposes color/text/disabled = #545452. Two distinct resolutions observed — check Figma."
         },
         "brand": {
           "light": "#147D5C",
@@ -193,7 +193,7 @@
         "brand": {
           "light": "#00A75D",
           "dark": "#00A75D",
-          "_note": "Light value matches dark brand text \u2014 may be intentionally identical in both modes."
+          "_note": "Light value matches dark brand text — may be intentionally identical in both modes."
         }
       },
       "border": {
@@ -462,31 +462,62 @@
         "dark": "#02271F"
       },
       "iconBg": {
-        "default": { "light": "#00A75D", "dark": "#97F881" },
-        "hover": { "light": "#147D5C", "dark": "#88FF00" }
+        "default": {
+          "light": "#00A75D",
+          "dark": "#97F881"
+        },
+        "hover": {
+          "light": "#545452",
+          "dark": "#88FF00"
+        }
       },
       "bg": {
-        "default": { "light": "#F3F3F2", "dark": "#545452" },
-        "hover": { "light": "#EBF5EB", "dark": "#124035" }
+        "default": {
+          "light": "#F3F3F2",
+          "dark": "#545452"
+        },
+        "hover": {
+          "light": "#EBF5EB",
+          "dark": "#124035"
+        },
+        "_note": "Unused by featured since the 2026-07-02 gradient redesign."
       },
       "text": {
-        "light": "#02271F",
+        "light": "#FFFFFF",
         "dark": "#FFFFFF"
       },
       "small": {
-        "iconFg": { "light": "#1D1D1B", "dark": "#FFFFFF" },
+        "iconFg": {
+          "light": "#1D1D1B",
+          "dark": "#FFFFFF"
+        },
         "iconBg": {
-          "default": { "light": "#F3F3F2", "dark": "#659A7E" },
-          "hover": { "light": "#E2E2E2", "dark": "#659A7E" }
+          "default": {
+            "light": "#F3F3F2",
+            "dark": "#659A7E"
+          },
+          "hover": {
+            "light": "#E2E2E2",
+            "dark": "#CBE8C5"
+          }
         },
         "bg": {
-          "default": { "light": "#FFFFFF", "dark": "#343432" },
-          "hover": { "light": "#F3F3F2", "dark": "#124035" }
+          "default": {
+            "light": "#FFFFFF",
+            "dark": "#343432"
+          },
+          "hover": {
+            "light": "#F3F3F2",
+            "dark": "#124035"
+          }
         },
         "_note": "Light small-card tokens de-greened 2026-07-01 (MCP sync, nodes 523:720 + 523:719): iconBg/default frost #EBF5EB -> neutral/2-5 #F3F3F2; iconBg/hover pastel #C2F4C4 -> neutral/10 #E2E2E2; bg/hover snow #F2F6F2 -> neutral/2-5 #F3F3F2. Dark unchanged. Featured-variant tokens (iconBg/bg above) were re-pulled and are UNCHANGED — the green accent is retained on featured cards.",
-        "text": { "light": "#1D1D1B", "dark": "#FFFFFF" }
+        "text": {
+          "light": "#1D1D1B",
+          "dark": "#FFFFFF"
+        }
       },
-      "_note": "Playbook option blocks (512:2131, PlaybookOption). The component DOES change in dark mode — featured: neutral-75 card / lime badge (lime-hover on hover) / white text / ocean glyph; small: neutral-90 #343432 card (changed from Ocean #02271F 2026-06-19, read from 512:2131 in dark) / moss badge / white text + glyph; both hover to a forest card. Dark resolutions verified by resolving 512:2131 in dark mode."
+      "_note": "Playbook option blocks (512:2131, PlaybookOption). FEATURED redesigned 2026-07-02: three gradient schemes (Figma variables gradient/1 emerald #147D5C->leaf #00A75D, gradient/2 forest #124035->emerald, gradient/3 ocean #02271F->forest; 90deg default, rotated to 270deg on hover). Gradient variables can't be serialised by the MCP/sync, so they are composed from primitives in PlaybookOption.module.css; the gradient bg is assumed mode-invariant. Solid-color card tokens verified in BOTH modes 2026-07-02 by resolving the symbols per mode via MCP: light = white text/glyph, leaf badge, neutral-75 badge on hover; dark = white text, OCEAN glyph on a LIME badge (lime-hover on hover). card/bg + card/bg/hover below are RETIRED for featured (kept for legacy). SMALL variant: dark iconBg/hover changed moss #659A7E -> pistache #CBE8C5 (pulled 2026-07-02); other small values unchanged."
     }
   },
   "typography": {
@@ -601,7 +632,7 @@
         "lineHeight": 100,
         "weight": 500,
         "style": "Medium",
-        "_note": "Figma lineHeight: 100 \u2014 interpret as 100% (matches font-size). Treat as line-height: 10 or 1.0em."
+        "_note": "Figma lineHeight: 100 — interpret as 100% (matches font-size). Treat as line-height: 10 or 1.0em."
       },
       "strong": {
         "size": 16,

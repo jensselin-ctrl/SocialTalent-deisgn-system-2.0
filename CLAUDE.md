@@ -174,7 +174,7 @@ npm run format            # prettier --write
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing) |
-| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2130` (featured) + `512:2129` (featured hover) + `523:720` (small) + `523:719` (small hover) |
+| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
@@ -457,11 +457,26 @@ npm run format            # prettier --write
   axe's `aria-allowed-role`). Story: `Components/Dropdown/Sections` (axe clean).
 
 - **`PlaybookOption` — selectable card, `featured` / `small` variants.**
-  Mirrors Figma "Playbook option blocks" (`512:2130`/`523:720`). Renders a
-  `<button>` with a circular icon badge + title + description. `featured` =
-  grey card (`card/bg`), leaf-green badge, h6 title; on hover the bg → frost,
-  badge → emerald, and a 24px `arrow-right` reveals top-right (always in the DOM,
-  `opacity` toggled to avoid layout shift). `small` = white horizontal row,
+  Mirrors Figma "Playbook option blocks" (`512:2131`). Renders a
+  `<button>` with a circular icon badge + title + description.
+  **`featured` redesigned 2026-07-02 (gradient cards):** brand-gradient bg,
+  white text (`card/text` → brand-white), leaf badge (`card/iconBg/default`)
+  with a white glyph (`card/iconFg`); on hover the gradient **rotates a half
+  turn** (90deg → 270deg over 300ms ease — the angle lives in a registered
+  `@property --pb-gradient-angle`, which is what makes it interpolable;
+  browsers without `@property` support snap straight to the flipped state,
+  i.e. the static Figma hover), the badge turns **neutral-75 `#545452`**
+  (`card/iconBg/hover`), and a 24px `arrow-right` reveals top-right (always
+  in the DOM, `opacity` toggled to avoid layout shift).
+  `prefers-reduced-motion` disables the sweep (instant flip).
+  A `scheme` prop (`1 | 2 | 3`, default 1) picks the gradient — Figma
+  variables `gradient/1` (emerald `#147D5C` → leaf `#00A75D`), `gradient/2`
+  (forest `#124035` → emerald), `gradient/3` (ocean `#02271F` → forest).
+  **The MCP/REST sync can't serialise Figma gradient variables** (they come
+  back empty), so the gradients are composed from primitives in
+  `PlaybookOption.module.css` — re-check them by eye when the Figma gradients
+  change. The old grey-card tokens `card/bg` + `card/bg/hover` are retired
+  (kept in tokens.css for legacy). `small` = white horizontal row,
   **neutral-2-5 `#F3F3F2` badge** (dark glyph — de-greened from frost `#EBF5EB`
   on 2026-07-01), accent/sm title; on hover **bg → neutral-2-5 `#F3F3F2`**
   (was snow), **badge → neutral-10 `#E2E2E2`** (was pastel), and (per Figma
@@ -473,15 +488,15 @@ npm run format            # prettier --write
   `small` (40px circle)** — both with 12px (`space/4`) badge padding. Introduced the first `card/*` tokens — all map to existing
   primitives (`#f3f3f2` = `neutral-2-5`, `#ebf5eb` = `green-frost`, `#c2f4c4`
   = `green-pastel`, `#f2f6f2` = `green-snow`).
-  **The component DOES change in dark mode** (Figma `512:2131` has a dark
-  resolution — confirmed by resolving that node in dark via `get_variable_defs`).
-  The `[data-theme=dark]` block re-points every `--color-card-*` to a different
-  primitive: featured → `neutral-75` card / `green-lime` badge (`green-lime-hover`
-  on hover) / `brand-white` text / `brand-ocean` glyph, card-hover → `green-forest`;
-  small → `brand-ocean` card / `green-moss` badge (moss on hover too) /
-  `brand-white` text + glyph, card-hover → `green-forest`. The kebab COMPAT
-  forwards (`--card-*`) resolve to these automatically under `[data-theme=dark]`.
-  Verified via computed styles + screenshots in both modes.
+  **Dark mode (verified 2026-07-02 by resolving the redesigned symbols in
+  dark via the MCP sync):** featured badge → **lime** with an **ocean** glyph
+  (`green-lime-hover` on hover); text stays white; the gradient bg itself is
+  a Figma gradient variable with no readable per-mode value, so the same
+  gradients render in both modes. Small in dark: neutral-90 card /
+  `green-moss` badge → **`green-pistache` on hover** (changed from moss,
+  pulled 2026-07-02) / white text + glyph, card-hover → `green-forest`.
+  The kebab COMPAT forwards (`--card-*`) resolve automatically under
+  `[data-theme=dark]`.
   `accent/sm` has no font token, so the small title is composed from
   primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
 
@@ -890,10 +905,10 @@ without credentials.
    | `153:119`  | Sidebar item hover/selected    | light       |
    | `152:15`   | Ghost hover w/ tooltip         | light       |
    | `401:694`  | Login components main frame    | light       |
-   | `512:2130` | PlaybookOption featured        | light       |
-   | `512:2129` | PlaybookOption featured hover  | light       |
-   | `523:720`  | PlaybookOption small           | light       |
-   | `523:719`  | PlaybookOption small hover     | light       |
+   | `512:2130` | PlaybookOption featured        | light *or* dark (current Figma mode — resolved DARK on 2026-07-02) |
+   | `512:2129` | PlaybookOption featured hover  | light *or* dark (ditto) |
+   | `523:720`  | PlaybookOption small           | light *or* dark (ditto) |
+   | `523:719`  | PlaybookOption small hover     | light *or* dark (ditto) |
 
    Skip node `12:2` — it's a page, not a frame, and the tool errors with
    "you need to select a layer first."
@@ -973,6 +988,16 @@ without credentials.
   `tokens:sync` run should match — no code change needed.
 
 
+- **Designer task (2026-07-02):** on the redesigned gradient `PlaybookOption`
+  featured card, consider AA contrast on `gradient/1`: white 14px body text
+  approaches the leaf `#00A75D` end of the gradient (~2.5:1 against pure
+  leaf; the text sits mostly on the emerald side, but tight). Also:
+  `gradient/1..3` exist as Figma **gradient variables**, which neither the
+  REST sync nor the MCP can serialise — code composes them from primitives in
+  `PlaybookOption.module.css`, so gradient edits in Figma need a manual code
+  touch, and their dark resolutions (if any) can't be read — the same
+  gradients render in both modes. (The solid card tokens DO have dark
+  resolutions — pulled 2026-07-02: lime badge / ocean glyph / lime-hover.)
 - **Designer task:** add dark-mode preview frames for tooltip, dropdown,
   menuItem, slider, selectItem, sidebar — useful for spot-checking
   visually, though the variable system now resolves dark values regardless.

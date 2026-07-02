@@ -12,6 +12,7 @@ const meta: Meta<typeof PlaybookOption> = {
   },
   argTypes: {
     variant: { control: "radio", options: ["featured", "small"] },
+    scheme: { control: "radio", options: [1, 2, 3] },
     icon: { control: "text" },
     title: { control: "text" },
     description: { control: "text" },
@@ -30,8 +31,12 @@ const headingStyle = {
 export const Featured: Story = {
   render: (args) => (
     <main style={{ padding: 16, maxWidth: 310 }}>
-      <h1 style={headingStyle}>Featured (hover to reveal arrow)</h1>
-      <PlaybookOption {...args} variant="featured" onClick={() => {}} />
+      <h1 style={headingStyle}>Featured (hover to flip gradient + reveal arrow)</h1>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <PlaybookOption {...args} variant="featured" scheme={1} onClick={() => {}} />
+        <PlaybookOption {...args} variant="featured" scheme={2} onClick={() => {}} />
+        <PlaybookOption {...args} variant="featured" scheme={3} onClick={() => {}} />
+      </div>
     </main>
   ),
 };
@@ -50,10 +55,10 @@ export const FeaturedGrid: Story = {
     <main style={{ padding: 16 }}>
       <h1 style={headingStyle}>Featured grid</h1>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 310px)", gap: 16 }}>
-        <PlaybookOption variant="featured" icon="edit-pencil" title="Job post generator" description="Instantly produce market-ready job posts for any new intake or req raised." onClick={() => {}} />
-        <PlaybookOption variant="featured" icon="email" title="Outreach sequences" description="Draft multi-step candidate outreach in your tone of voice." onClick={() => {}} />
-        <PlaybookOption variant="featured" icon="content" title="Screening questions" description="Generate role-specific screening questions in seconds." onClick={() => {}} />
-        <PlaybookOption variant="featured" icon="grid" title="Interview scorecards" description="Structured scorecards mapped to each competency." onClick={() => {}} />
+        <PlaybookOption variant="featured" scheme={1} icon="edit-pencil" title="Job post generator" description="Instantly produce market-ready job posts for any new intake or req raised." onClick={() => {}} />
+        <PlaybookOption variant="featured" scheme={2} icon="email" title="Outreach sequences" description="Draft multi-step candidate outreach in your tone of voice." onClick={() => {}} />
+        <PlaybookOption variant="featured" scheme={3} icon="content" title="Screening questions" description="Generate role-specific screening questions in seconds." onClick={() => {}} />
+        <PlaybookOption variant="featured" scheme={1} icon="grid" title="Interview scorecards" description="Structured scorecards mapped to each competency." onClick={() => {}} />
       </div>
     </main>
   ),

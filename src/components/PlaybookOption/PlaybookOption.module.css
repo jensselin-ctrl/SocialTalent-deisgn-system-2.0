@@ -10,18 +10,54 @@
 }
 
 /* ---------- Featured ---------- */
+
+/* Registered so the angle is interpolable — this is what lets the gradient
+   ROTATE on hover instead of snapping. Browsers without @property support
+   fall back to an instant flip (the Figma static states). Registration is
+   page-global, hence the pb- prefix. */
+@property --pb-gradient-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
 .featured {
+  --pb-gradient-angle: 90deg;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-7); /* 24px */
   padding: var(--space-7); /* 24px */
   border-radius: var(--radius-xl); /* 12px */
-  background-color: var(--card-bg);
+  background-image: linear-gradient(
+    var(--pb-gradient-angle),
+    var(--card-gradient-from) 0%,
+    var(--card-gradient-to) 100%
+  );
   color: var(--card-text);
+  transition: --pb-gradient-angle 300ms ease;
 }
 
-.featured:hover {
-  background-color: var(--card-bg-hover);
+/* Hover sweeps the gradient through a half turn (90deg → 270deg, 300ms) —
+   the colours trade ends by rotating, matching the flipped Figma hover state. */
+.featured:hover,
+.featured:focus-visible {
+  --pb-gradient-angle: 270deg;
+}
+
+/* Gradient schemes — Figma variables gradient/1..3 (the MCP/sync can't
+   serialise gradient variables yet, so they're composed from primitives
+   here; see tokens.css + CLAUDE.md). */
+.scheme1 {
+  --card-gradient-from: var(--color-brand-emerald);
+  --card-gradient-to: var(--color-green-leaf);
+}
+.scheme2 {
+  --card-gradient-from: var(--color-green-forest);
+  --card-gradient-to: var(--color-brand-emerald);
+}
+.scheme3 {
+  --card-gradient-from: var(--color-brand-ocean);
+  --card-gradient-to: var(--color-green-forest);
 }
 
 .featured .badge {
@@ -157,4 +193,12 @@
   font-size: var(--font-body-xs-size); /* 12 */
   line-height: var(--font-body-xs-lh); /* 16 */
   font-weight: var(--font-body-xs-weight); /* 400 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gradient still flips on hover (it's a state change), just without the
+     rotation sweep. */
+  .featured {
+    transition: none;
+  }
 }
