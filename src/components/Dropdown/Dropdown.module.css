@@ -49,9 +49,11 @@
 }
 
 .trigger.open {
-  /* Figma 182:299 keeps the open trigger white (bg/default) — only the chevron
-     flips. Inherits the default fill; no separate open colour. */
+  /* Figma 182:299 keeps the open trigger white (bg/default); per 501:2915
+     (500:2219 "Filter dropdown" open) the stroke turns border/focus (moss) —
+     same active-stroke rule as the text fields. */
   background-color: var(--color-bg-default);
+  border-color: var(--color-border-focus);
 }
 
 .trigger:disabled {
@@ -90,8 +92,10 @@
   width: 100%;
   min-width: 120px;
   background-color: var(--color-dropdown-bg);
-  border: 1px solid var(--color-border-subtle);
+  border: 0.5px solid var(--color-border-subtle);
   border-radius: var(--space-2); /* 4px — matches Figma authoring */
+  /* Figma 500:2220 "Dropdown window" — same elevation as OptionList 494:886 */
+  box-shadow: 0 2px 2px rgba(29, 29, 27, 0.12);
   box-sizing: border-box;
   animation: dropdownFadeIn 120ms ease-out;
 }

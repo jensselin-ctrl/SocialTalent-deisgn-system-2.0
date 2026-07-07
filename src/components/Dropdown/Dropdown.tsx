@@ -404,7 +404,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
             <CountBadge count={count} aria-label={`${count} selected`} />
           )}
           <span className={styles.arrow} aria-hidden>
-            <Icon name={open ? "dropdown-arrow-up" : "dropdown-arrow-down"} size={16} />
+            <Icon name={open ? "dropdown-arrow-up" : "dropdown-arrow-down"} size={20} />
           </span>
         </span>
       </button>

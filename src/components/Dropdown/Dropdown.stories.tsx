@@ -319,9 +319,10 @@ export const Sections: Story = {
   ),
 };
 
-/** Action-dropdown variant (Figma "Change role" 501:2915): `size="md"` 14px
- *  trigger, `staticLabel` keeps the "Change role" label after picking, and the
- *  selected row shows the forest/white check. */
+/** Action-dropdown variant (Figma "Change role" 501:2915, Type=Role): `size="md"`
+ *  14px trigger, `staticLabel` keeps the "Change role" label after picking, and
+ *  the selected row shows the forest/white check. Open trigger stroke is
+ *  border/focus (moss). Figma instance width is 194px. */
 export const ChangeRole: Story = {
   render: () => (
     <main style={{ minHeight: 420, padding: 16, display: "flex", gap: 24 }}>
@@ -330,7 +331,7 @@ export const ChangeRole: Story = {
         <Dropdown
           label="Change role"
           size="md"
-          width={220}
+          width={194}
           staticLabel
           options={ROLES}
           defaultValue={["engagement-manager"]}
@@ -341,10 +342,51 @@ export const ChangeRole: Story = {
         <Dropdown
           label="Change role"
           size="md"
-          width={220}
+          width={194}
           staticLabel
           options={ROLES}
           defaultValue={["engagement-manager"]}
+          defaultOpen
+        />
+      </div>
+    </main>
+  ),
+};
+
+const ROUNDS: DropdownOption[] = [
+  { value: "1", label: "1 round" },
+  { value: "2", label: "2 rounds" },
+  { value: "3", label: "3 rounds" },
+  { value: "4", label: "4 rounds" },
+  { value: "5", label: "5 rounds" },
+  { value: "6", label: "6 rounds" },
+];
+
+/** Action-dropdown, Type=Rounds (Figma 501:2915 nodes 624:1663 / 624:1665) —
+ *  same component as ChangeRole with rounds content. */
+export const ChangeRounds: Story = {
+  render: () => (
+    <main style={{ minHeight: 360, padding: 16, display: "flex", gap: 24 }}>
+      <div>
+        <h2 style={h2Style}>Closed</h2>
+        <Dropdown
+          label="Change rounds"
+          size="md"
+          width={194}
+          staticLabel
+          options={ROUNDS}
+          defaultValue={["1"]}
+        />
+      </div>
+      <div>
+        <h2 style={h2Style}>Open</h2>
+        <Dropdown
+          label="Change rounds"
+          size="md"
+          width={194}
+          staticLabel
+          options={ROUNDS}
+          defaultValue={["1"]}
           defaultOpen
         />
       </div>
