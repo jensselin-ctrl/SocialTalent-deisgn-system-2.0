@@ -87,6 +87,44 @@ export const Editable: Story = {
   },
 };
 
+/**
+ * Removable rows (Figma `475:1131` `remove` variant, 2026-07-07). `onRemove`
+ * renders the small X `RemoveButton` after the toggle; its tooltip and
+ * accessible name read "Remove block" (override via `removeLabel`).
+ */
+export const Removable: Story = {
+  render: () => {
+    function Demo() {
+      const [items, setItems] = useState([
+        { id: "legal", label: "Legal, data privacy and compliance", on: true },
+        { id: "dei", label: "Diversity, equity and inclusion", on: false },
+        { id: "benefits", label: "Benefits and perks", on: true },
+      ]);
+      return (
+        <main style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <h1 style={headingStyle}>Removable rows</h1>
+          {items.map((o) => (
+            <ToggleOptionChat
+              key={o.id}
+              editable
+              label={o.label}
+              checked={o.on}
+              onChange={(next) =>
+                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, on: next } : p)))
+              }
+              onLabelChange={(next) =>
+                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, label: next } : p)))
+              }
+              onRemove={() => setItems((prev) => prev.filter((p) => p.id !== o.id))}
+            />
+          ))}
+        </main>
+      );
+    }
+    return <Demo />;
+  },
+};
+
 export const List: Story = {
   render: () => {
     function Demo() {

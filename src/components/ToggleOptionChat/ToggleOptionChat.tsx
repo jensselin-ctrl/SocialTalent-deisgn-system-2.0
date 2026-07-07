@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { Icon } from "../Icon/Icon";
+import { RemoveButton } from "../RemoveButton";
 import { Toggle } from "../Toggle/Toggle";
 import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
 import styles from "./ToggleOptionChat.module.css";
@@ -43,6 +44,12 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
   onLabelChange?: (value: string) => void;
   /** Accessible name + tooltip for the edit button. Defaults to `"Edit title"`. */
   editLabel?: string;
+  /** When set, renders a small X `RemoveButton` after the toggle (the Figma
+   *  `remove` variant, 2026-07-07 — "Remove file component" `631:2270`) and
+   *  fires on click. */
+  onRemove?: () => void;
+  /** Accessible name + tooltip for the remove button. Defaults to `"Remove block"`. */
+  removeLabel?: string;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -73,6 +80,8 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       defaultEditing = false,
       onLabelChange,
       editLabel = "Edit title",
+      onRemove,
+      removeLabel = "Remove block",
       className,
       ...rest
     },
@@ -200,6 +209,13 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
               disabled={disabled}
               aria-label={editable ? title || editLabel : undefined}
             />
+            {onRemove != null && (
+              <RemoveButton
+                tooltip={removeLabel}
+                aria-label={removeLabel}
+                onClick={onRemove}
+              />
+            )}
           </div>
         </div>
       </div>

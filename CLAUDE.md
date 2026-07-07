@@ -201,7 +201,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
-| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing) |
+| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
@@ -602,6 +602,14 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `defaultEditing` starts the row in the edit state (for a freshly-added field —
   the "start typing" row; requires `editable`).
   Verified: focus/caret, Enter/blur commit, Escape revert, axe 0 violations.
+  **Remove variant (Figma `remove` boolean on `475:1131`, pulled 2026-07-07).**
+  `onRemove` renders the existing `RemoveButton` (the Figma row nests the
+  "Remove file component" symbol as instance `631:2270`) after the `Toggle` in
+  the 12px-gap actions group and fires on click. Tooltip + aria-label default
+  to **"Remove block"** (per the designer; the RemoveButton's own default
+  stays "Remove item") — override via `removeLabel`. Story
+  `Components/ToggleOptionChat/Removable`. Verified: tooltip copy, click
+  removes, axe 0 violations.
 
 - **Job-post drag-to-reorder lives in the consumer, not the components (Figma
   "Agent blocks → Job post" `488:1332`).** The Figma frame is a static list;

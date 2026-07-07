@@ -117,6 +117,14 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
   where the new field appears as its own section with the typed instruction as
   its copy. `DraggableToggleList` owns the field list (order + toggle + label +
   guidelines + the add/adding state).
+  **Only user-added blocks are removable (2026-07-07).** `addField` marks new
+  rows `custom: true`; only those get `ToggleOptionChat`'s `onRemove` → the
+  small X `RemoveButton` with the "Remove block" tooltip (DS `475:1131` remove
+  variant). The six default playbook blocks can be toggled off but never
+  removed (no X). `removeField` drops the row, closes the per-field guidelines
+  `ChatInput` if that row was mid-add, and announces "<label> removed." via the
+  existing `aria-live` status region; the parent `jobBlocks` mirror (job-post
+  doc + guidelines modal) updates through the normal `onItemsChange` flow.
 - **Make It Yours** — open; a `ChatInput` (prompt mode). Clicking **Add (+)**
   drops a `Company guidelines.docx` `FileUploadCard` that animates loading →
   ready (see Behaviour below). Clicking **Send** opens the company-guidelines

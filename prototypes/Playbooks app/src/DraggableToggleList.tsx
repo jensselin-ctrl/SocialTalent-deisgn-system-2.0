@@ -16,6 +16,9 @@ export interface ToggleBlock {
   /** Per-field guidelines typed when the block was added (shown as its section
    *  copy in the guidelines preview). */
   guidelines?: string;
+  /** True for user-added fields. Only custom blocks show the "Remove block" X —
+   *  the default playbook blocks can be toggled off but not removed. */
+  custom?: boolean;
 }
 
 export interface DraggableToggleListProps {
@@ -103,8 +106,15 @@ export function DraggableToggleList({ initial, className, onItemsChange, onOpenP
 
   const addField = () => {
     const id = `new-${nextId.current++}`;
-    setItems((prev) => [...prev, { id, label: "", on: true }]);
+    setItems((prev) => [...prev, { id, label: "", on: true, custom: true }]);
     setAddingId(id);
+  };
+
+  const removeField = (id: string) => {
+    const removed = items.find((b) => b.id === id);
+    setItems((prev) => prev.filter((b) => b.id !== id));
+    if (addingId === id) setAddingId(null);
+    setStatus(`${removed?.label || "New field"} removed.`);
   };
 
   // Mirror the live list up to the parent (guidelines preview reads on/off).
@@ -231,6 +241,7 @@ export function DraggableToggleList({ initial, className, onItemsChange, onOpenP
               setItems((prev) => prev.map((x) => (x.id === b.id ? { ...x, on: checked } : x)))
             }
             onLabelChange={(label) => rename(b.id, label)}
+            onRemove={b.custom ? () => removeField(b.id) : undefined}
             data-reorder-row={b.id}
             style={{
               boxShadow: active ? "0 6px 20px rgba(0, 0, 0, 0.12)" : undefined,
