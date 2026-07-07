@@ -17,7 +17,7 @@
  *   - src/tokens/tokens.css            ← regenerated end-to-end
  *   - src/tokens/figma-variables.json  ← raw extract for reference
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,7 +79,7 @@ function rgbaToCss(c) {
 
 /** Figma variable name → CSS custom property name. e.g. `color/button/primary/bg` → `--color-button-primary-bg`. */
 function toCss(name) {
-  return "--" + name.toLowerCase().replace(/[\s\/_]+/g, "-");
+  return "--" + name.toLowerCase().replace(/[\s/_]+/g, "-");
 }
 
 /** Resolve a value for a given mode, following alias chains. Returns the resolved raw value (RGBA object, number, or string). */

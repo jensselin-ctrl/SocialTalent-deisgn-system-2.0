@@ -146,6 +146,7 @@ export const ImperativeControl: Story = {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
           <LogoLoop ref={ref} size={160} autoplay={false} />
           <div style={{ display: "flex", gap: 8 }}>
+            {/* eslint-disable-next-line storybook/context-in-play-function -- Lottie imperative play(), not a story play fn */}
             <Button variant="primary" size="sm" onClick={() => ref.current?.play()}>Play</Button>
             <Button variant="secondary" size="sm" onClick={() => ref.current?.pause()}>Pause</Button>
             <Button variant="ghost" size="sm" onClick={() => ref.current?.stop()}>Stop</Button>

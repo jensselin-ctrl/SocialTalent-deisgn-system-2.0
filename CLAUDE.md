@@ -135,9 +135,37 @@ npm run build             # vite library build → dist/ (ES + CJS + .d.ts)
 npm run icons:generate    # regenerate src/Icons/icons.generated.ts from src/Icons/svg/
 npm run tokens:sync       # regenerate tokens.css + figma-variables.json from the Figma file
 npm run typecheck         # tsc --noEmit
-npm run lint              # eslint
+npm run lint              # eslint — must exit 0; see Linting below
 npm run format            # prettier --write
 ```
+
+## Linting
+
+`npm run lint` exits 0 as of 2026-07-07 (was 936 errors) — keep it that way.
+How the flat config (`eslint.config.js`) is set up, and why:
+
+- **Ignores use `**/dist`, not `dist`** — the prototype workspaces
+  (`prototypes/*/dist/`) have their own build outputs; a bare `dist` pattern
+  only matches the root and ESLint will happily lint bundled JS (625 of the
+  original 936 errors came from there).
+- **`no-undef` is OFF for `**/*.{ts,tsx}`** — TypeScript itself errors on
+  unresolved identifiers, and the base rule can't see ambient DOM/React types
+  (`HTMLButtonElement`, `PointerEvent`, `React`…). Same call typescript-eslint's
+  recommended config makes. Browser globals (`globals.browser` from the
+  `globals` devDependency) are set for TS files anyway; node globals cover
+  `scripts/**` and `*.config.{js,mjs,cjs}`.
+- **`react/no-unescaped-entities` is off in `*.stories.tsx` only** — story
+  copy is prose; the rule stays on for component source.
+- **One inline disable** in `LogoLoop.stories.tsx` (`ImperativeControl`):
+  `storybook/context-in-play-function` false-positives on the Lottie
+  imperative `ref.current?.play()` — it isn't a Storybook play function.
+- **Known remaining warnings** (non-blocking): 2× `react-hooks/exhaustive-deps`
+  in the Playbooks prototype's `PlaybooksPage.tsx` (`useMemo` missing `keep`).
+  Genuine hook-dependency questions — fix properly, don't silence.
+
+Don't weaken real rules to get a clean run — the 2026-07-07 cleanup surfaced
+and fixed 4 real issues (unused imports + a useless regex escape in
+`sync-tokens.mjs`, the false positive above) rather than suppressing them.
 
 
 ## Components built so far
