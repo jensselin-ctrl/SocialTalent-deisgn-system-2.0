@@ -17,13 +17,20 @@ export interface PreviewHeaderStatus {
 export interface PreviewHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Bold title (Figma accent/sm — DemiBold 14/18). */
   title: ReactNode;
+  /** Subtitle under the title (body/xs — Regular 12/16), e.g. "Updated 15 min
+   *  ago". Per the 2026-07-07 Figma update the timestamp stacks under the
+   *  title in the left block (was right-side meta text). */
+  subtitle?: ReactNode;
   /** Leading icon name. Defaults to `show` (the eye). Pass `null` to omit it
    *  — e.g. the "Job Post Playbook" agent header has no icon. */
   icon?: IconName | null;
-  /** Optional control rendered just after the title — e.g. the "Change role"
-   *  <Dropdown> (Figma 501:2915). */
+  /** Optional control(s) rendered after the title block — e.g. the
+   *  "Change role" <Dropdown> (Figma 501:2915). Multiple controls (the
+   *  "agent interview plan" variant's Change role + Change rounds) space at
+   *  16px — pass them as siblings/a fragment. */
   control?: ReactNode;
-  /** Right-side meta text, e.g. "Updated 15 min ago". Ignored when `status` is set. */
+  /** @deprecated Use `subtitle`. Renders in the subtitle position (under the
+   *  title) since the 2026-07-07 Figma update. Ignored when `subtitle` is set. */
   meta?: ReactNode;
   /** Right-side action slot — e.g. a primary <Button> ("Deploy" / "Approve").
    *  Ignored when `status` is set. */
@@ -44,9 +51,11 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 /**
  * Header bar for a preview/output surface — the Figma "Header left and right
  * blocks" component (509:582). One row with a left region (leading eye icon +
- * bold title + optional control) and a right region that is either
- * `meta` + `action` (the "Preview" / "tt" variants — timestamp + Deploy/Approve
- * CTA) or a `status` dot + label (the "Header agent" variant — "Saved").
+ * a title/subtitle column + optional control(s)) and a right region that is
+ * either an `action` CTA (the "Preview" / "tt" / "agent interview plan"
+ * variants — Deploy/Approve) or a `status` dot + label (the "Header agent"
+ * variant — "Saved"). The "Updated 15 min ago" line renders as `subtitle`
+ * under the title (moved from right-side meta text on 2026-07-07).
  *
  * Padding note: Figma's left-block variants add 80px right padding (`space/12`)
  * to leave room before the side-by-side agent block on the canvas; we keep a
@@ -54,9 +63,10 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * `className`/`style` if you need the exact canvas spacing.
  */
 export const PreviewHeader = forwardRef<HTMLElement, PreviewHeaderProps>(function PreviewHeader(
-  { title, icon = "show", control, meta, action, status, onClose, closeLabel = "Close", className, ...rest },
+  { title, subtitle, icon = "show", control, meta, action, status, onClose, closeLabel = "Close", className, ...rest },
   ref,
 ) {
+  const subtitleContent = subtitle ?? meta;
   return (
     <header ref={ref} className={clsx(styles.root, className)} {...rest}>
       <div className={styles.left}>
@@ -64,7 +74,12 @@ export const PreviewHeader = forwardRef<HTMLElement, PreviewHeaderProps>(functio
           {icon !== null && (
             <Icon name={icon} size={20} className={styles.icon} decorative />
           )}
-          <p className={styles.title}>{title}</p>
+          <div className={styles.textCol}>
+            <p className={styles.title}>{title}</p>
+            {subtitleContent != null && (
+              <p className={styles.subtitle}>{subtitleContent}</p>
+            )}
+          </div>
         </div>
         {control != null && <div className={styles.control}>{control}</div>}
       </div>
@@ -79,10 +94,7 @@ export const PreviewHeader = forwardRef<HTMLElement, PreviewHeaderProps>(functio
             <span className={styles.statusLabel}>{status.label}</span>
           </span>
         ) : (
-          <>
-            {meta != null && <span className={styles.meta}>{meta}</span>}
-            {action}
-          </>
+          action
         )}
         {onClose != null && (
           <TooltipTrigger content={closeLabel} placement="top" size="sm">

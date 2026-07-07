@@ -5,8 +5,11 @@
   justify-content: space-between;
   gap: var(--space-5); /* 16px */
   width: 100%;
+  /* Figma authors py-24 with a FIXED 68px height, so the padding is visually
+     compressed — 16px vertical + min-height 68 lands the same box with the
+     two-line title/subtitle column centred. Horizontal stays 24px. */
   min-height: 68px;
-  padding: var(--space-7); /* 24px */
+  padding: var(--space-5) var(--space-7); /* 16px / 24px */
   font-family: var(--font-sans);
   background-color: var(--color-bg-default);
 }
@@ -23,13 +26,21 @@
 .titleGroup {
   display: flex;
   align-items: center;
-  gap: var(--space-4); /* 12px between icon and title */
+  gap: var(--space-4); /* 12px between icon and the text column */
   min-width: 0;
 }
 
 .icon {
   flex-shrink: 0;
   color: var(--color-icon-default);
+}
+
+/* Title + subtitle stack (Figma 509:582 left block — no gap, leading only) */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
 .title {
@@ -45,7 +56,25 @@
   font-weight: var(--font-weight-demibold); /* 600 */
 }
 
+.subtitle {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  /* body/xs — Regular 12/16 */
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+}
+
 .control {
+  /* Multiple controls ("agent interview plan" 624:1722 — Change role +
+     Change rounds) sit in the same 16px-gap row. */
+  display: flex;
+  align-items: center;
+  gap: var(--space-5); /* 16px */
   flex-shrink: 0;
 }
 
@@ -54,16 +83,8 @@
 .right {
   display: flex;
   align-items: center;
-  gap: var(--space-6); /* 20px between meta and action */
+  gap: var(--space-6); /* 20px between action and the optional close button */
   flex-shrink: 0;
-}
-
-.meta {
-  color: var(--color-text-primary);
-  /* body/xs — Regular 12/16 */
-  font-size: var(--font-body-xs-size);
-  line-height: var(--font-body-xs-lh);
-  font-weight: var(--font-body-xs-weight);
 }
 
 /* ---------- Status (dot + label) ---------- */

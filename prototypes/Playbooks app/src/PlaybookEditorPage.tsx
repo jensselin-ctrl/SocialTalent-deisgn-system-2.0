@@ -397,6 +397,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
         <PreviewHeader
           style={{ backgroundColor: "transparent" }}
           title="Preview of your output"
+          subtitle="Updated 15 min ago"
           control={
             <Dropdown
               size="md"
@@ -408,7 +409,6 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
               onChange={(v) => onSelectRole(v[0])}
             />
           }
-          meta="Updated 15 min ago"
           action={
             <Button variant="primary" size="md" startIcon="deploy" onClick={onDeploy}>
               Deploy

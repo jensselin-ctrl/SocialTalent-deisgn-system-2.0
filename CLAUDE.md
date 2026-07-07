@@ -151,7 +151,7 @@ npm run format            # prettier --write
 | `Tooltip` + `TooltipTrigger` | ✓ | `Components/Tooltip/PlacementRight` | `142:1692` |
 | `ScrollArea` | ✓ | `Components/ScrollArea/SideBySide` | `142:1695` |
 | `TalkingIndicator` | ✓ | `Components/TalkingIndicator/FrameGallery` | `330:1293` |
-| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `…/FilterStates`, `…/TwoColumn`, `…/WithIcons`, `…/Sections`, `…/ChangeRole` etc. | `182:299` (trigger) + `215:243` (single-select window — incl. "Title" sections) + `215:161` (single-select item, incl. `iconLeft`) + `254:708` (multi-select 1/2/3/4 columns) |
+| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `…/FilterStates`, `…/TwoColumn`, `…/WithIcons`, `…/Sections`, `…/ChangeRole`, `…/ChangeRounds` etc. | `182:299` (trigger) + `215:243` (single-select window — incl. "Title" sections) + `215:161` (single-select item, incl. `iconLeft`) + `254:708` (multi-select 1/2/3/4 columns) + `501:2915` (action dropdown — Role `501:2914`/`501:2913` + Rounds `624:1663`/`624:1665`) |
 | `CountBadge` | ✓ | `Components/CountBadge/Scale` | `182:273` (Numpers of component) |
 | `SelectItem` | ✓ | `Components/SelectItem/Matrix` | `252:159` |
 | `SelectRow` | ✓ | `Components/SelectRow/States`, `Components/SelectRow/RadioGroup` | `254:220` |
@@ -175,7 +175,7 @@ npm run format            # prettier --write
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
-| `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `496:1034` Header agent) |
+| `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected) |
@@ -407,15 +407,27 @@ npm run format            # prettier --write
   frame `423:9305`). Registered via `npm run icons:generate` (144 icons).
 
 - **`PreviewHeader` — preview/output header bar (Figma "Header left and right
-  blocks" `509:582`).** One row, left region (leading eye icon + DemiBold
-  `accent/sm` title + optional `control` slot) and a right region that is
-  *either* `meta` text + an `action` slot (the "Preview" `497:561` / "tt"
-  `509:607` variants — "Updated 15 min ago" + a primary Deploy/Approve `Button`)
-  *or* a `status` dot + label (the "Header agent" `496:1034` variant — a
-  success dot + "Saved"). The dot uses `color/button/primary/bg` (per Figma) —
+  blocks" `509:582`; restructured 2026-07-07).** One row, left region (leading
+  eye icon + a **title/subtitle column** + optional `control` slot) and a right
+  region that is *either* an `action` slot (the "Preview" `497:561` / "tt"
+  `509:607` / "agent interview plan" `624:1722` variants — a primary
+  Deploy/Approve `Button`) *or* a `status` dot + label (the "Header agent"
+  `496:1034` variant — a success dot + "Saved").
+  **2026-07-07 restructure:** "Updated 15 min ago" moved from right-side meta
+  text into a `subtitle` (`body/xs` Regular 12/16) stacked directly under the
+  title (no gap, `justify-content: center`); the `meta` prop is kept as a
+  deprecated alias that renders in the subtitle position (the Playbooks
+  prototype passes `meta` and picks up the new look unchanged). Same pull added
+  the **"agent interview plan" variant** (`624:1722`): two action dropdowns —
+  Change role + Change rounds (`501:2915`) — in the left row; `.control` is now
+  a 16px-gap flex row, so pass multiple controls as a fragment
+  (`Components/PreviewHeader/InterviewPlan` story). Geometry: Figma authors
+  py-24 with a **fixed 68px height** (padding visually compressed), so the code
+  uses 16px vertical padding + `min-height: 68px` — same rendered box.
+  The dot uses `color/button/primary/bg` (per Figma) —
   emerald in light, **Lime in dark**; do NOT use `bg/brand` (it stays emerald in
   dark and is near-invisible on the ocean header). `status`, when set, replaces
-  `meta`/`action`. `icon` defaults
+  `action`. `icon` defaults
   to the `show` glyph; pass `null` to omit (the agent header has no icon). Root
   is a `<header>` (no banner-landmark conflict inside the story's `<main>`).
   Padding: Figma's left-block variants add 80px right padding (`space/12`) to
@@ -426,18 +438,25 @@ npm run format            # prettier --write
   rewritten to `currentColor` so it inherits the white button text), Approve
   reuses `check`.
   All colours are existing mode-aware tokens, so dark mode resolves with no new
-  values (verified: header bg → ocean `#02271F`, title → white).
+  values (verified 2026-07-07: header bg → neutral-90 `#343432`, title +
+  subtitle → white, dot → lime).
 
-- **`Dropdown` — trigger fill + stroke aligned to Figma `182:299` (2026-06-17).**
-  The trigger surface now matches the canonical trigger frame: **stroke** is
-  `color/border/default` `#E2E2E2` (was `border/subtle` `#EDEDED`) and **fill** is
+- **`Dropdown` — trigger fill + stroke aligned to Figma `182:299` (2026-06-17,
+  open-stroke updated 2026-07-07).** The trigger surface matches the canonical
+  trigger frame: **stroke** is `color/border/default` `#E2E2E2` at rest and
+  **`color/border/focus` (moss `#659A7E` light / leaf `#00A75D` dark) when
+  open** (pulled 2026-07-07 from the "Change role" component `501:2915`, node
+  `500:2219` — same active-stroke rule as the text fields; supersedes the
+  2026-06-17 read of `182:299` where only the chevron flipped). **Fill** is
   `color/bg/default` white in *all* states (was `transparent` default +
-  `bg/brand/subtle` pale-green when open). Figma `182:299` shows every trigger
-  state — closed, open, with count badge, typing — as white with only the
-  chevron flipping; the previous green-on-open was a code-only behaviour and was
-  removed. Verified in Storybook (border `rgb(226,226,226)`, fill
-  `rgb(255,255,255)` open + closed). The dropdown **window** (`215:243`) keeps
-  its own `border/subtle` stroke — unchanged.
+  `bg/brand/subtle` pale-green when open — that green-on-open was code-only and
+  removed 2026-06-17). The trigger **chevron renders at 20px** (was 16px —
+  corrected 2026-07-07 against the `182:303`/`182:340` arrow nodes, which are
+  20×20). The dropdown **window** matches `500:2220`: **0.5px** `border/subtle`
+  stroke (was 1px) + `0 2px 2px rgba(29,29,27,0.12)` drop shadow (was none) —
+  the same elevation `OptionList` (`494:886`) already had. Verified in
+  Storybook both modes (light: rest `#E2E2E2` / open moss; dark: rest
+  `#545452` / open leaf), axe 0 violations.
 
 - **`Dropdown` — action-dropdown additions for "Change role" (`501:2915`).**
   Three changes let the existing single-select `Dropdown` cover the header's
@@ -448,7 +467,14 @@ npm run format            # prettier --write
   (3) the selected single-select row now always shows a trailing `check`
   (forest `menuItem/bgSelected` `#124035` row, white glyph) on the right —
   matching Figma menu-item `215:170`. Use as
-  `<Dropdown size="md" width={220} staticLabel label="Change role" … />`.
+  `<Dropdown size="md" width={194} staticLabel label="Change role" … />`
+  (Figma instance width is 194px). **2026-07-07:** the Figma component grew a
+  `Type` variant axis — `Role` (`501:2914` closed / `501:2913` open) and
+  `Rounds` (`624:1663` / `624:1665`, "Change rounds" + "1 round"…"6 rounds").
+  Rounds is pure content — no code change; captured as the
+  `Components/Dropdown/ChangeRounds` story. Same pull also surfaced the
+  open-trigger moss stroke, the 20px chevron, and the window 0.5px stroke +
+  shadow (see the trigger note above).
 
 - **`Dropdown` — single-select leading icons + token audit (`215:161` /
   `215:243`).** Verified the single-select menu item against the canonical

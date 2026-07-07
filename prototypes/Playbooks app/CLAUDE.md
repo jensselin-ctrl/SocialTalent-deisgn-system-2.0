@@ -124,8 +124,11 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
 
 The **preview pane** uses `bg/subtle` (the `PreviewHeader` there is forced
 transparent so the whole right side reads subtle) and holds a `PreviewHeader`
-(preview variant: eye + title + 8-role "Select role" `Dropdown` + "Updated 15
-min ago" + Deploy `Button`) over the `JobDescriptionWindow`. Clicking **Deploy**
+(preview variant: eye + title with the "Updated 15 min ago" `subtitle` stacked
+under it — moved from right-side `meta` in the 2026-07-07 DS restructure — +
+8-role "Select role" `Dropdown` + Deploy `Button`) over the
+`JobDescriptionWindow`. At narrow widths the title column ellipses first (the
+dropdown + CTA are fixed), so the header degrades gracefully below ~900px. Clicking **Deploy**
 plays a short deploy sequence — a soft logo-animation overlay, then the
 `PopupMessage` success toast (see Behaviour below).
 
