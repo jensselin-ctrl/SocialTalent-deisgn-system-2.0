@@ -226,8 +226,10 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `text/primary` (mode-aware — white in dark, verified). Hugs content by
   default; the Figma instance is 88px wide — set width on the consumer to
   control description wrapping. `description` is optional (score line only).
-  Verified 88×72 vs the symbol, axe 0 violations. (Designer note: the sample
-  copy "Candidate don't have this criteria" — probably "doesn't".)
+  Verified 88×72 vs the symbol, axe 0 violations. (Sample copy: the Figma
+  symbol says "Candidate don't have this criteria" — the designer confirmed
+  "doesn't" on 2026-07-08 and all story/prototype copy now uses it; update
+  the Figma text when convenient.)
 
 - **`SuccessBadge` — circular success badge (Figma "Cuccess component"
   `590:1938`; typo for "Success" corrected in the code).** A `button/primary/bg`

@@ -18,7 +18,7 @@ const h1Style: React.CSSProperties = {
 /* Column descriptions as authored in Figma — the last two columns of a full
  * row are 100px wide (their copy runs longer). */
 const DESCRIPTIONS = [
-  "Candidate don’t have this criteria.",
+  "Candidate doesn’t have this criteria.",
   "No relevant example.",
   "Clear story + one metric.",
   "Clear story + two metrics.",

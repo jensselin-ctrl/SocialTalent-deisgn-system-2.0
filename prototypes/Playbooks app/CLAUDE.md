@@ -55,10 +55,14 @@ with Google/Microsoft, → `loading`; "Forgot your password?" → `create-passwo
 then transitions into the **app**. View changes route through
 `document.startViewTransition` (sequential fade via the `::view-transition`
 rules in `index.css`), with an instant fallback + `prefers-reduced-motion`
-guard. **The `startViewTransition` call is wrapped in try/catch** — if the API
-throws synchronously (Safari quirks, an in-flight transition) the view change
-is still committed directly, so a failed transition can't strand the app on a
-screen (previously this could get stuck on the LoadingPage after login). The
+guard. **The `startViewTransition` call is guarded twice** (Safari has
+stranded this flow in two distinct ways): a try/catch commits the view
+directly if the API throws synchronously, and a **1s watchdog** commits it if
+the transition swallowed the update callback (observed on the Vercel deploy
+2026-07-08 — stuck on the LoadingPage after login). The watchdog uses a
+functional set that only fires while the view is still the one the transition
+started from, so it can never regress a newer view; when the transition
+worked it's a no-op. The same guard is in the `login-flow` prototype. The
 login heading is overridden to **"Welcome to Cara's AI
 Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
 

@@ -105,7 +105,7 @@ export const Empty: Story = {
  * inside a section sit 24px apart.
  */
 const RUBRIC_ITEMS: ScoringRubricItem[] = [
-  { score: 0, label: "Absent", description: "Candidate don\u2019t have this criteria.", width: 88 },
+  { score: 0, label: "Absent", description: "Candidate doesn\u2019t have this criteria.", width: 88 },
   { score: 1, label: "Absent", description: "No relevant example.", width: 88 },
   { score: 2, label: "Absent", description: "Clear story + one metric.", width: 88 },
   { score: 3, label: "Absent", description: "Clear story + two metrics.", width: 88 },

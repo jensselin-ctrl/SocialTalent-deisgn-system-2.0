@@ -4,14 +4,39 @@
     {
       "name": "storybook",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "storybook", "--", "--no-open"],
+      "runtimeArgs": [
+        "run",
+        "storybook",
+        "--",
+        "--no-open"
+      ],
       "port": 6006
     },
     {
       "name": "playbooks-app",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "prototypes/Playbooks app"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "prototypes/Playbooks app"
+      ],
       "port": 5174
+    },
+    {
+      "name": "playbooks-dist",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview",
+        "--prefix",
+        "prototypes/Playbooks app",
+        "--",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
     }
   ]
 }

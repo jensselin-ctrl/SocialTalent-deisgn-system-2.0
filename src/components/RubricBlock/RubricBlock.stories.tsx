@@ -7,7 +7,7 @@ const meta: Meta<typeof RubricBlock> = {
   args: {
     score: 10,
     label: "Absent",
-    description: "Candidate don’t have this criteria.",
+    description: "Candidate doesn’t have this criteria.",
   },
   argTypes: {
     score: { control: "text" },
@@ -47,7 +47,7 @@ export const Scale: Story = {
           { score: 1, label: "Poor", description: "Well below the bar for this criteria." },
           { score: 3, label: "Good", description: "Meets the bar for this criteria." },
           { score: 5, label: "Excellent", description: "Far exceeds the bar for this criteria." },
-          { score: 10, label: "Absent", description: "Candidate don’t have this criteria." },
+          { score: 10, label: "Absent", description: "Candidate doesn’t have this criteria." },
         ].map((s) => (
           <RubricBlock key={s.score} {...s} style={{ width: 88 }} />
         ))}

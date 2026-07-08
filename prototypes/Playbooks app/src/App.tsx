@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { LoginPage } from "./LoginPage";
 import { CreatePasswordPage } from "./CreatePasswordPage";
@@ -22,33 +22,43 @@ export function App() {
   const [view, setView] = useState<View>("login");
   const [editing, setEditing] = useState<Playbook | null>(null);
 
-  const transition = (next: View) => {
-    const update = () => setView(next);
-    const doc = document as DocWithViewTransitions;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (doc.startViewTransition && !prefersReducedMotion) {
-      // Guard the transition: if startViewTransition throws synchronously
-      // (Safari quirks, an in-flight transition, etc.), still commit the view
-      // change — otherwise a failed transition strands the app on the current
-      // screen (e.g. stuck on the LoadingPage after login).
-      try {
-        doc.startViewTransition(() => flushSync(update));
-      } catch {
+  const transition = useCallback(
+    (next: View) => {
+      const from = view;
+      const update = () => setView(next);
+      const doc = document as DocWithViewTransitions;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (doc.startViewTransition && !prefersReducedMotion) {
+        // Guard the transition — Safari has stranded this flow in two
+        // distinct ways: (1) startViewTransition throws synchronously
+        // (caught below); (2) the call succeeds but the update callback
+        // inside the transition is swallowed, so the view never commits
+        // (stuck on the LoadingPage after login). The watchdog covers (2)
+        // and anything else: if the view hasn't moved shortly after the
+        // transition should have committed it, commit directly. It only
+        // fires when the view is still `from`, so it can never regress a
+        // newer view; when the transition worked it's a no-op.
+        window.setTimeout(() => setView((v) => (v === from ? next : v)), 1000);
+        try {
+          doc.startViewTransition(() => flushSync(update));
+        } catch {
+          update();
+        }
+      } else {
         update();
       }
-    } else {
-      update();
-    }
-  };
+    },
+    [view],
+  );
 
   // After login, the LogoLoop plays briefly, then the app fades in.
   useEffect(() => {
     if (view !== "loading") return;
     const t = window.setTimeout(() => transition("app"), LOADING_MS);
     return () => window.clearTimeout(t);
-  }, [view]);
+  }, [view, transition]);
 
   if (view === "loading") return <LoadingPage />;
   if (view === "create-password")
