@@ -198,6 +198,74 @@ export const FourColumn: Story = {
   ),
 };
 
+/** Number dropdown (Figma 182:299 "number dropdown" variant — 632:3150 closed /
+ *  632:3154 open): `hug` shrinks the trigger to its content (min-width 80px)
+ *  for compact numeric values. */
+export const NumberDropdown: Story = {
+  render: () => {
+    const numbers: DropdownOption[] = Array.from({ length: 10 }, (_, i) => ({
+      value: String(i + 1),
+      label: String(i + 1),
+    }));
+    return (
+      <main style={{ minHeight: 420, padding: 16 }}>
+        <h1 style={h1Style}>Number dropdown (hug width)</h1>
+        <div style={{ display: "flex", gap: 32, alignItems: "flex-start" }}>
+          <section>
+            <h2 style={h2Style}>Closed</h2>
+            <Dropdown hug label="Number" options={numbers} defaultValue={["10"]} />
+          </section>
+          <section>
+            <h2 style={h2Style}>Open</h2>
+            <Dropdown hug label="Number" options={numbers} defaultValue={["10"]} defaultOpen />
+          </section>
+        </div>
+      </main>
+    );
+  },
+};
+
+/** Rubric selector (Figma "Rubric selecter" 632:4069 — closed 632:4067 /
+ *  open 632:4068): pure composition of the hug number-dropdown trigger and the
+ *  300px scrolling window — a score picker with values 2–10, default 5.
+ *  9 options > maxVisibleItems 8, so the window scrolls, exactly as authored. */
+export const RubricSelector: Story = {
+  render: () => {
+    const scores: DropdownOption[] = Array.from({ length: 9 }, (_, i) => ({
+      value: String(i + 2),
+      label: String(i + 2),
+    }));
+    return (
+      <main style={{ minHeight: 420, padding: 16 }}>
+        <h1 style={h1Style}>Rubric selector (score 2–10)</h1>
+        <div style={{ display: "flex", gap: 32, alignItems: "flex-start" }}>
+          <section>
+            <h2 style={h2Style}>Closed</h2>
+            <Dropdown hug label="Rubric score" options={scores} defaultValue={["5"]} />
+          </section>
+          <section>
+            <h2 style={h2Style}>Open</h2>
+            <Dropdown hug label="Rubric score" options={scores} defaultValue={["5"]} defaultOpen />
+          </section>
+        </div>
+      </main>
+    );
+  },
+};
+
+/** Type-to-filter (Figma 182:299 "Open start typing" 483:545 / "Open typing"
+ *  483:977): `searchable` swaps the open trigger for a text input; typing
+ *  filters the option list. Try typing "sc" or pressing a letter while the
+ *  closed trigger is focused. */
+export const Searchable: Story = {
+  render: () => (
+    <main style={{ minHeight: 420, padding: 16 }}>
+      <h1 style={h1Style}>Type-to-filter (searchable)</h1>
+      <Dropdown label="Skills" options={ROLES} searchable defaultOpen />
+    </main>
+  ),
+};
+
 /* ---------- Misc ---------- */
 
 export const Controlled: Story = {

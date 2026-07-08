@@ -141,6 +141,12 @@ export type { SuccessBadgeProps } from "./components/SuccessBadge";
 export { PopupMessage } from "./components/PopupMessage";
 export type { PopupMessageProps } from "./components/PopupMessage";
 
+export { RubricBlock } from "./components/RubricBlock";
+export type { RubricBlockProps } from "./components/RubricBlock";
+
+export { ScoringRubric } from "./components/ScoringRubric";
+export type { ScoringRubricProps, ScoringRubricItem } from "./components/ScoringRubric";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

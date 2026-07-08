@@ -44,8 +44,9 @@ export interface DropdownProps {
    *  grouped under label/sm headings; takes precedence over `options`.
    *  Single-select only — scrolling/columns are disabled. */
   sections?: DropdownSection[];
-  /** Trigger text scale. `sm` (default) = label/sm 12px (filter dropdown);
-   *  `md` = label/default 14px (e.g. the "Change role" header dropdown). */
+  /** @deprecated The 2026-07-08 Figma pull unified the trigger label to
+   *  label/default 14/18 at every size (182:299 no longer references label/sm),
+   *  so `sm` and `md` render identically. Kept for API compat. */
   size?: DropdownSize;
   /** Selection mode. `single` (default) = Figma 215:243 single-select dropdown
    *  (menu-item rows with bg states, click-to-pick-and-close).
@@ -76,6 +77,14 @@ export interface DropdownProps {
   /** Action-dropdown mode (Figma "Change role" 501:2915): the trigger keeps
    *  showing `label` instead of swapping to the picked value. Single-select only. */
   staticLabel?: boolean;
+  /** Hug-width trigger (Figma "number dropdown" variant 632:3150/632:3154):
+   *  the trigger shrinks to its content with an 80px min-width — for compact
+   *  numeric values. Ignores `width`. */
+  hug?: boolean;
+  /** Type-to-filter (Figma "Open start typing" 483:545 / "Open typing" 483:977):
+   *  when open, the trigger swaps to a text input; typing filters the option
+   *  list (case-insensitive substring on labels). */
+  searchable?: boolean;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -91,6 +100,10 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * - `selection="multi"`: multiple values. Menu items render as SelectItem
  *   checkbox rows (Figma 254:708). Click toggles; menu stays open; trigger
  *   shows a CountBadge.
+ *
+ * Trigger variants: `hug` = compact hug-width "number dropdown"
+ * (632:3150/632:3154); `searchable` = type-to-filter — the open trigger swaps
+ * to a text input that filters the list (483:545/483:977).
  *
  * Keyboard:
  * - ArrowDown / Enter / Space (on trigger): open
@@ -119,6 +132,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     maxVisibleItems = 8,
     columns = 1,
     staticLabel = false,
+    hug = false,
+    searchable = false,
   },
   ref,
 ) {
@@ -140,6 +155,34 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const isOpenControlled = controlledOpen !== undefined;
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
   const open = isOpenControlled ? controlledOpen : internalOpen;
+
+  // Type-to-filter query (searchable mode). Cleared whenever the menu closes.
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
+
+  const q = query.trim().toLowerCase();
+  const filtering = searchable && q !== "";
+
+  // The lists actually shown (and keyboard-navigated). Without filtering these
+  // are identical to `sections` / `allOptions`.
+  const visibleSections = useMemo(() => {
+    if (!useSections) return null;
+    if (!filtering) return sections!;
+    return sections!
+      .map((s) => ({
+        ...s,
+        options: s.options.filter((o) => o.label.toLowerCase().includes(q)),
+      }))
+      .filter((s) => s.options.length > 0);
+  }, [useSections, sections, filtering, q]);
+
+  const visibleOptions = useMemo(() => {
+    if (visibleSections) return visibleSections.flatMap((s) => s.options);
+    if (!filtering) return allOptions;
+    return allOptions.filter((o) => o.label.toLowerCase().includes(q));
+  }, [visibleSections, filtering, allOptions, q]);
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -163,7 +206,20 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // In searchable mode the trigger button is unmounted while open, so closing
+  // refocuses it via this flag + the effect below (after it remounts).
+  const refocusTrigger = useRef(false);
   useImperativeHandle(ref, () => triggerRef.current as HTMLButtonElement);
+
+  useEffect(() => {
+    if (open) {
+      if (searchable) inputRef.current?.focus();
+    } else if (refocusTrigger.current) {
+      refocusTrigger.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [open, searchable]);
 
   const pickOption = useCallback(
     (val: string) => {
@@ -174,8 +230,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       }
       // Single-select: replace, close, return focus.
       setSelected([val]);
+      refocusTrigger.current = true;
       setOpen(false);
-      triggerRef.current?.focus();
     },
     [isMulti, selected, setSelected, setOpen],
   );
@@ -184,22 +240,23 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
 
-  // When opening, highlight the first selected (or first non-disabled) option.
+  // When opening (or when filtering changes the visible list), highlight the
+  // first selected (or first non-disabled) visible option.
   useEffect(() => {
     if (!open) {
       setActiveIndex(-1);
       return;
     }
-    const firstSelected = allOptions.findIndex(
+    const firstSelected = visibleOptions.findIndex(
       (o) => !o.disabled && selectedRef.current.includes(o.value),
     );
     if (firstSelected >= 0) {
       setActiveIndex(firstSelected);
       return;
     }
-    const firstEnabled = allOptions.findIndex((o) => !o.disabled);
+    const firstEnabled = visibleOptions.findIndex((o) => !o.disabled);
     setActiveIndex(firstEnabled);
-  }, [open, allOptions]);
+  }, [open, visibleOptions]);
 
   // Outside click + global Escape.
   useEffect(() => {
@@ -209,8 +266,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        refocusTrigger.current = true;
         setOpen(false);
-        triggerRef.current?.focus();
       }
     };
     document.addEventListener("pointerdown", onPointer);
@@ -223,17 +280,17 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
   const moveActive = useCallback(
     (delta: 1 | -1) => {
-      if (allOptions.length === 0) return;
-      let next = activeIndex < 0 ? (delta === 1 ? -1 : allOptions.length) : activeIndex;
-      for (let i = 0; i < allOptions.length; i++) {
-        next = (next + delta + allOptions.length) % allOptions.length;
-        if (!allOptions[next].disabled) {
+      if (visibleOptions.length === 0) return;
+      let next = activeIndex < 0 ? (delta === 1 ? -1 : visibleOptions.length) : activeIndex;
+      for (let i = 0; i < visibleOptions.length; i++) {
+        next = (next + delta + visibleOptions.length) % visibleOptions.length;
+        if (!visibleOptions[next].disabled) {
           setActiveIndex(next);
           return;
         }
       }
     },
-    [activeIndex, allOptions],
+    [activeIndex, visibleOptions],
   );
 
   const onTriggerKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
@@ -241,6 +298,17 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     if (!open) {
       if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        setOpen(true);
+      } else if (
+        searchable &&
+        e.key.length === 1 &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey
+      ) {
+        // Printable char on a closed searchable trigger: open + seed the query.
+        e.preventDefault();
+        setQuery(e.key);
         setOpen(true);
       }
       return;
@@ -253,19 +321,37 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       moveActive(-1);
     } else if (e.key === "Home") {
       e.preventDefault();
-      const first = allOptions.findIndex((o) => !o.disabled);
+      const first = visibleOptions.findIndex((o) => !o.disabled);
       if (first >= 0) setActiveIndex(first);
     } else if (e.key === "End") {
       e.preventDefault();
-      for (let i = allOptions.length - 1; i >= 0; i--) {
-        if (!allOptions[i].disabled) {
+      for (let i = visibleOptions.length - 1; i >= 0; i--) {
+        if (!visibleOptions[i].disabled) {
           setActiveIndex(i);
           break;
         }
       }
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      const opt = allOptions[activeIndex];
+      const opt = visibleOptions[activeIndex];
+      if (opt && !opt.disabled) pickOption(opt.value);
+    } else if (e.key === "Tab") {
+      setOpen(false);
+    }
+  };
+
+  // Searchable-mode input: same list navigation, but Space types a space and
+  // Home/End move the text caret (standard editable-combobox behaviour).
+  const onInputKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      moveActive(1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      moveActive(-1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const opt = visibleOptions[activeIndex];
       if (opt && !opt.disabled) pickOption(opt.value);
     } else if (e.key === "Tab") {
       setOpen(false);
@@ -274,10 +360,10 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
   const count = selected.length;
   const multiColumn = isMulti && columns > 1;
-  const scrolling = !multiColumn && !useSections && allOptions.length > maxVisibleItems;
+  const scrolling = !multiColumn && !useSections && visibleOptions.length > maxVisibleItems;
   const rowsPerColumn = multiColumn
-    ? Math.ceil(allOptions.length / columns)
-    : allOptions.length;
+    ? Math.ceil(visibleOptions.length / columns)
+    : visibleOptions.length;
 
   // Trigger label: single-select shows picked value; multi-select stays static.
   // `staticLabel` forces the action-dropdown look (always shows `label`).
@@ -334,8 +420,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   // Titled sections render as `role="group"`s; the running index keeps each
   // option's id/active-descendant aligned with the flattened `allOptions`.
   let sectionOffset = 0;
-  const listChildren: ReactNode = useSections
-    ? sections!.map((section, si) => {
+  const listChildren: ReactNode = visibleSections
+    ? visibleSections.map((section, si) => {
         const titleId = `${baseId}-sec-${si}`;
         const start = sectionOffset;
         sectionOffset += section.options.length;
@@ -350,7 +436,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
           </li>
         );
       })
-    : allOptions.map((opt, idx) => renderOption(opt, idx));
+    : visibleOptions.map((opt, idx) => renderOption(opt, idx));
 
   const list: ReactNode = (
     <ul
@@ -378,40 +464,90 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     </ul>
   );
 
+  const triggerClass = clsx(
+    styles.trigger,
+    size === "md" && styles.triggerMd,
+    hug && styles.triggerHug,
+    open && styles.open,
+  );
+
   return (
     <div
       ref={rootRef}
       className={clsx(styles.root, className)}
-      style={{ width }}
+      style={{ width: hug ? undefined : width }}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        role="combobox"
-        aria-expanded={open}
-        aria-controls={listboxId}
-        aria-haspopup="listbox"
-        aria-label={label}
-        aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
-        disabled={disabled}
-        onClick={() => setOpen(!open)}
-        onKeyDown={onTriggerKeyDown}
-        className={clsx(styles.trigger, size === "md" && styles.triggerMd, open && styles.open)}
-      >
-        <span className={styles.label}>{triggerText}</span>
-        <span className={styles.indicators}>
-          {isMulti && count > 0 && !open && (
-            <CountBadge count={count} aria-label={`${count} selected`} />
-          )}
-          <span className={styles.arrow} aria-hidden>
-            <Icon name={open ? "dropdown-arrow-up" : "dropdown-arrow-down"} size={20} />
+      {searchable && open ? (
+        /* Type-to-filter (Figma 483:545 / 483:977) — the open trigger is a
+           text input; the moss active stroke comes from `.open`. */
+        <div
+          className={clsx(triggerClass, styles.searchOpen)}
+          onClick={() => inputRef.current?.focus()}
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            role="combobox"
+            aria-expanded
+            aria-controls={listboxId}
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            aria-label={label}
+            aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined}
+            className={styles.searchInput}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onInputKeyDown}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+          />
+          <span className={styles.indicators}>
+            <span className={styles.arrow} aria-hidden>
+              <Icon name="dropdown-arrow-up" size={20} />
+            </span>
           </span>
-        </span>
-      </button>
+        </div>
+      ) : (
+        <button
+          ref={triggerRef}
+          type="button"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={listboxId}
+          aria-haspopup="listbox"
+          aria-label={label}
+          aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
+          disabled={disabled}
+          onClick={() => setOpen(!open)}
+          onKeyDown={onTriggerKeyDown}
+          className={triggerClass}
+        >
+          <span className={styles.label}>{triggerText}</span>
+          <span className={styles.indicators}>
+            {isMulti && count > 0 && !open && (
+              <CountBadge count={count} aria-label={`${count} selected`} />
+            )}
+            <span className={styles.arrow} aria-hidden>
+              <Icon name={open ? "dropdown-arrow-up" : "dropdown-arrow-down"} size={20} />
+            </span>
+          </span>
+        </button>
+      )}
       {open && (
-        <div className={clsx(styles.menu, multiColumn && styles.menuAuto)}>
+        <div
+          className={clsx(
+            styles.menu,
+            multiColumn && styles.menuAuto,
+            scrolling && styles.menuScrolling,
+          )}
+        >
           {scrolling ? (
-            <ScrollArea size="thin" className={styles.menuScroll}>
+            <ScrollArea
+              size="thin"
+              className={clsx(styles.menuScroll, !isMulti && styles.menuScrollTight)}
+            >
               {list}
             </ScrollArea>
           ) : (

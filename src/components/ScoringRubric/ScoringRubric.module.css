@@ -1,0 +1,42 @@
+/* Scoring rubric legend (Figma "Scoring Rubric" 637:5400). */
+
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6); /* 20px — title → first row, and between rows */
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+/* Title — heading/h6 (DemiBold 16/22). */
+.title {
+  margin: 0;
+  font-size: var(--font-h6-size);
+  line-height: var(--font-h6-lh);
+  font-weight: var(--font-h6-weight);
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4); /* 12px on either side of each divider */
+  width: 100%;
+}
+
+/* Vertical hairline between columns — 0.5px, currentColor (the Figma vector
+   strokes #1D1D1B = text/primary's light value; currentColor keeps it flipping
+   with the text in dark mode). Stretches to the tallest block in the row. */
+.divider {
+  flex-shrink: 0;
+  width: 0;
+  align-self: stretch;
+  border-left: 0.5px solid currentColor;
+}
+
+/* Empty leading column in a wrapped row (Figma "6-10" second row). */
+.spacer {
+  flex-shrink: 0;
+  align-self: stretch;
+}

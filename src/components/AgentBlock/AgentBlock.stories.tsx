@@ -12,6 +12,7 @@ import { SearchBar } from "../SearchBar";
 import { OptionList, type OptionListSection } from "../OptionList";
 import { ChatInput } from "../ChatInput";
 import { Button } from "../Button";
+import { Dropdown, type DropdownOption } from "../Dropdown";
 import { TooltipTrigger } from "../Tooltip";
 
 const meta: Meta<typeof AgentBlock> = {
@@ -64,11 +65,19 @@ const MODEL_SECTIONS: OptionListSection[] = [
 const MAKE_IT_YOURS_PLACEHOLDER =
   "Add company guidelines to ensure every job post meets your company's standards…";
 
-/** Collapsed — every block type shares this header (title + info + chevron). */
+/** Collapsed — every block type shares this header (title + info + chevron).
+ *  The four closed variants on the Figma frame (2026-07-08): Job post
+ *  `488:1326`, Interview types `494:734`, Scoring rubric ("Rubric optoins")
+ *  `632:4266`, Make it yours `494:952` — same header, different titles. */
 export const Closed: Story = {
   render: () => (
     <Frame>
-      <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." />
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." />
+        <AgentBlock title="Interview types" info="Pick which interview rounds the agent plans for." />
+        <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." />
+        <AgentBlock title="Make It Yours" info="Add your own instructions and reference material." />
+      </div>
     </Frame>
   ),
 };
@@ -321,7 +330,173 @@ export const JobPostAddField: Story = {
   ),
 };
 
-/** Model & data choice — SearchBar + an inline OptionList of model options. */
+/**
+ * Interview types (Figma `494:740` opened / `494:734` closed / `629:3253`
+ * add-new-field — added 2026-07-08, re-authored from the old "Model & data"
+ * symbol). Rows are the full `ToggleOptionChat` (drag handle + editable title
+ * + toggle); the "+" ghost button appends a row in edit mode **with a remove
+ * X** (the Figma add-field row `629:3429` nests the RemoveButton) and reveals
+ * the guidelines `ChatInput` (`629:3430` — Figma reuses the job-post
+ * guidelines copy verbatim). All list state lives here in the consumer.
+ */
+type InterviewRow = { id: string; label: string; checked: boolean };
+
+const INTERVIEW_TYPES: InterviewRow[] = [
+  { id: "screening", label: "Screening round", checked: true },
+  { id: "technical", label: "Technical interview", checked: true },
+  { id: "behavioural", label: "Behavioural interview", checked: true },
+  { id: "leadership", label: "Leadership interview", checked: true },
+  { id: "culture", label: "Culture Add interview", checked: false },
+  { id: "roleplay", label: "Roleplay / Presentation interview", checked: true },
+  { id: "case", label: "Case interview", checked: true },
+];
+
+function InterviewTypesDemo() {
+  const [rows, setRows] = useState<InterviewRow[]>(INTERVIEW_TYPES);
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const nextId = useRef(0);
+
+  const addType = () => {
+    const id = `new-${nextId.current++}`;
+    setRows((prev) => [...prev, { id, label: "", checked: true }]);
+    setAddingId(id);
+  };
+  const removeRow = (id: string) => {
+    setRows((prev) => prev.filter((r) => r.id !== id));
+    if (addingId === id) setAddingId(null);
+  };
+
+  return (
+    <AgentBlock
+      title="Interview types"
+      info="Pick which interview rounds the agent plans for."
+      defaultOpen
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        {rows.map((r) => (
+          <ToggleOptionChat
+            key={r.id}
+            editable
+            defaultEditing={r.id === addingId}
+            label={r.label}
+            checked={r.checked}
+            onChange={(checked) =>
+              setRows((prev) => prev.map((x) => (x.id === r.id ? { ...x, checked } : x)))
+            }
+            onLabelChange={(label) =>
+              setRows((prev) => prev.map((x) => (x.id === r.id ? { ...x, label } : x)))
+            }
+            onRemove={r.id === addingId ? () => removeRow(r.id) : undefined}
+          />
+        ))}
+        {addingId && (
+          <ChatInput
+            hideRecord
+            placeholder={ADD_FIELD_PLACEHOLDER}
+            tooltips={{ add: "Add files" }}
+            onSend={() => setAddingId(null)}
+          />
+        )}
+      </div>
+      <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)" }}>
+        <TooltipTrigger content="Add interview type" placement="top" size="sm">
+          <Button
+            variant="ghost"
+            size="md"
+            iconOnly="add"
+            aria-label="Add interview type"
+            onClick={addType}
+          />
+        </TooltipTrigger>
+      </div>
+    </AgentBlock>
+  );
+}
+
+export const InterviewTypes: Story = {
+  render: () => (
+    <Frame>
+      <InterviewTypesDemo />
+    </Frame>
+  ),
+};
+
+/**
+ * Scoring rubric (Figma "Rubric optoins" `632:4272` opened / `632:4266`
+ * closed — added 2026-07-08). A "Select number of scoring options" row with
+ * the hug rubric-selector `Dropdown` (`632:4067`), then one toggle-less
+ * editable `ToggleOptionChat` row per score 0…N (`hideDragHandle` +
+ * `hideToggle` — label + edit pencil only). Changing the selector grows or
+ * trims the list; the score labels stay editable in place.
+ */
+const RUBRIC_SCORES: DropdownOption[] = Array.from({ length: 9 }, (_, i) => ({
+  value: String(i + 2),
+  label: String(i + 2),
+}));
+
+const RUBRIC_DEFAULT_LABELS = ["Non existing", "Poor", "Fair", "Good", "Great", "Excellent"];
+
+function ScoringRubricDemo() {
+  const [count, setCount] = useState(5);
+  const [labels, setLabels] = useState<Record<number, string>>(() =>
+    Object.fromEntries(RUBRIC_DEFAULT_LABELS.map((l, i) => [i, `${i} ${l}`])),
+  );
+
+  return (
+    <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." defaultOpen>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "100%",
+        }}
+      >
+        <span
+          style={{
+            font: "var(--font-label-default-weight) var(--font-label-default-size)/var(--font-label-default-lh) var(--font-sans)",
+            color: "var(--color-text-primary)",
+          }}
+        >
+          Select number of scoring options
+        </span>
+        <Dropdown
+          hug
+          label="Number of scoring options"
+          options={RUBRIC_SCORES}
+          value={[String(count)]}
+          onChange={(next) => setCount(Number(next[0]))}
+        />
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        {Array.from({ length: count + 1 }, (_, i) => (
+          <ToggleOptionChat
+            key={i}
+            hideDragHandle
+            hideToggle
+            editable
+            label={labels[i] ?? String(i)}
+            onLabelChange={(next) => setLabels((prev) => ({ ...prev, [i]: next }))}
+          />
+        ))}
+      </div>
+    </AgentBlock>
+  );
+}
+
+export const ScoringRubric: Story = {
+  render: () => (
+    <Frame>
+      <ScoringRubricDemo />
+    </Frame>
+  ),
+};
+
+/** Model & data choice — SearchBar + an inline OptionList of model options.
+ *  **Legacy (2026-07-08):** the Figma symbol that specced this body
+ *  (`494:740`) was re-authored into "Interview types"; Model & data no longer
+ *  exists on the Agent blocks frame. Kept because the composition
+ *  (SearchBar + OptionList) is still used by consumers. */
 export const ModelAndData: Story = {
   render: () => (
     <Frame>

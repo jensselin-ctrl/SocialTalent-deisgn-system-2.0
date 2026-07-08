@@ -9,6 +9,12 @@
   border-radius: var(--radius-lg); /* 8px */
 }
 
+/* Without the drag handle the left padding grows to 16px — the 8px value only
+   exists to hug the grip (Figma "Scoring rubric" rows 632:4280 are px-16). */
+.root.noHandle {
+  padding-left: var(--space-5);
+}
+
 .inner {
   display: flex;
   flex: 1 0 0;

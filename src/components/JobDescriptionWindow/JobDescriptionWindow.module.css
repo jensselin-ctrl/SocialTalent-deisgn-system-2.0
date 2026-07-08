@@ -32,6 +32,13 @@
   color: var(--color-text-primary);
 }
 
+/* Toolbar slot (Figma "Interview plan" 637:5377 — the rounds SegmentedToggle).
+   The content column's own 24px gap + this margin = the authored 48px
+   (space/10) between the toolbar and the title/content below. */
+.toolbar {
+  margin-bottom: var(--space-7); /* 24px */
+}
+
 .head {
   display: flex;
   flex-direction: column;
@@ -81,12 +88,30 @@
   font-weight: var(--font-h6-weight);
 }
 
+/* Headings starting a wrapper (e.g. the first heading of a stacked section)
+   drop their top margin — the section stack's own gap provides the rhythm. */
+.prose :where(h3:first-child, h4:first-child) {
+  margin-top: 0;
+}
+
 /* Body — body/default (16/24 Regular) */
 .prose :where(p) {
   margin: 0 0 var(--space-5); /* 16 */
   font-size: var(--font-body-default-size);
   line-height: var(--font-body-default-lh);
   font-weight: var(--font-body-default-weight);
+}
+
+/* Goal line — body/sm (14/20 Regular), flush under its section heading
+   (Figma "Interview plan" "(Goal: …)" rows). Mark up as <p data-goal>. */
+.prose :where(h3:has(+ p[data-goal])) {
+  margin-bottom: 0;
+}
+.prose :where(p[data-goal]) {
+  margin: 0 0 var(--space-7); /* 24px to the first body paragraph */
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
 }
 
 .prose :where(ul, ol) {

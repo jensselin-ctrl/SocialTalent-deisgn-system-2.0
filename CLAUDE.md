@@ -179,7 +179,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `Tooltip` + `TooltipTrigger` | ✓ | `Components/Tooltip/PlacementRight` | `142:1692` |
 | `ScrollArea` | ✓ | `Components/ScrollArea/SideBySide` | `142:1695` |
 | `TalkingIndicator` | ✓ | `Components/TalkingIndicator/FrameGallery` | `330:1293` |
-| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `…/FilterStates`, `…/TwoColumn`, `…/WithIcons`, `…/Sections`, `…/ChangeRole`, `…/ChangeRounds` etc. | `182:299` (trigger) + `215:243` (single-select window — incl. "Title" sections) + `215:161` (single-select item, incl. `iconLeft`) + `254:708` (multi-select 1/2/3/4 columns) + `501:2915` (action dropdown — Role `501:2914`/`501:2913` + Rounds `624:1663`/`624:1665`) |
+| `Dropdown` | ✓ | `Components/Dropdown/SingleSelect`, `…/FilterStates`, `…/TwoColumn`, `…/WithIcons`, `…/Sections`, `…/ChangeRole`, `…/ChangeRounds`, `…/NumberDropdown`, `…/RubricSelector`, `…/Searchable` etc. | `182:299` (trigger) + `215:243` (single-select window — incl. "Title" sections) + `215:161` (single-select item, incl. `iconLeft`) + `254:708` (multi-select 1/2/3/4 columns) + `501:2915` (action dropdown — Role `501:2914`/`501:2913` + Rounds `624:1663`/`624:1665`) + `632:3150`/`632:3154` (number dropdown — hug trigger) + `483:545`/`483:977` (type-to-filter trigger states) + `632:4069` ("Rubric selecter" — pure composition: hug trigger + scrolling window, scores 2–10; story only, no code) |
 | `CountBadge` | ✓ | `Components/CountBadge/Scale` | `182:273` (Numpers of component) |
 | `SelectItem` | ✓ | `Components/SelectItem/Matrix` | `252:159` |
 | `SelectRow` | ✓ | `Components/SelectRow/States`, `Components/SelectRow/RadioGroup` | `254:220` |
@@ -205,15 +205,29 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
-| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — `488:1326` closed + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Model & data + `494:958`/`503:2385`/`503:2475` Make it yours) |
-| `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected) |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; `640:2205` "Variant5" is an exact duplicate of Interview plan) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
-| `SegmentedToggle` | ✓ | `Components/SegmentedToggle/Variants`, `…/Uncontrolled`, `…/ThreeSegmentsHug` | `532:2625` ("Toggle of content" — "All active" `532:2624` + "My playbooks active" `532:2623`) |
+| `SegmentedToggle` | ✓ | `Components/SegmentedToggle/Variants`, `…/Uncontrolled`, `…/ThreeSegmentsHug` | `532:2625` ("Toggle of content" — "All active" `532:2624` + "My playbooks active" `532:2623` + "Rounds devider" `640:2191`, a 3-segment hug variant = `segmentWidth={null}`, already covered by ThreeSegmentsHug) |
 | `SuccessBadge` | ✓ | `Components/SuccessBadge/Default`, `…/CustomGlyph` | `590:1938` ("Cuccess component" — circle + check `590:1935`) |
 | `PopupMessage` | ✓ | `Components/PopupMessage/Default`, `…/WithoutClose`, `…/CustomCopy` | `590:2722` ("Popup message" — composes `SuccessBadge` `590:2714` + text + close `590:1154`) |
+| `RubricBlock` | ✓ | `Components/RubricBlock/Default`, `…/Scale`, `…/ScoreOnly` | `637:5159` ("Rubric block"; variant `637:5158`) |
+| `ScoringRubric` | ✓ | `Components/ScoringRubric/SingleRow`, `…/ZeroToTen`, `…/NoTitle` | `637:5400` ("Scoring Rubric" — "2-5" `637:5399` + "6-10" `637:5398`; composes `RubricBlock`) |
 
 ### Behaviour beyond Figma
+
+- **`RubricBlock` — rubric score descriptor (Figma "Rubric block" `637:5159`,
+  added 2026-07-08; the layer was "Frame 3470" at first pull, the designer
+  named it same day — code renamed `RubricScore` → `RubricBlock` to match).**
+  A score value + name line (`label/sm` Medium 12/16, 2px gap, the value in a
+  **fixed 14px column** so 1- and 2-digit scores keep names aligned) over a
+  wrapping description (`body/xs` Regular 12/16), 8px apart, all
+  `text/primary` (mode-aware — white in dark, verified). Hugs content by
+  default; the Figma instance is 88px wide — set width on the consumer to
+  control description wrapping. `description` is optional (score line only).
+  Verified 88×72 vs the symbol, axe 0 violations. (Designer note: the sample
+  copy "Candidate don't have this criteria" — probably "doesn't".)
 
 - **`SuccessBadge` — circular success badge (Figma "Cuccess component"
   `590:1938`; typo for "Success" corrected in the code).** A `button/primary/bg`
@@ -311,6 +325,25 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `body/default` (16/24), and `<ul>/<li>` bullet lists, so the consumer can
   drop in rendered markdown. The centred content column is `max-width: 642px`
   (→ the ~102px Figma gutters on the 847px panel).
+  **"Interview plan" variant (`637:5377`, added 2026-07-08; `640:2205`
+  "Variant5" is an exact duplicate — same structure/content, flag to the
+  designer):** three additions cover it. (1) A **`toolbar` slot** above the
+  title inside the scrollable column — 48px (`space/10`) to the content below
+  (content gap 24 + `.toolbar` margin 24); the variant puts the hug rounds
+  `SegmentedToggle` there. (2) **`contentWidth` prop** — the variant authors a
+  **672px text column** (vs the classic 642 outer); the number passed is the
+  true text width (side paddings added on top); omit for the unchanged
+  default. (3) Prose additions: `<p data-goal>` renders the "(Goal: …)" line
+  as body/sm 14/20 flush under its `<h3>` (via `h3:has(+ p[data-goal])`
+  killing the heading margin) with 24px to the body — **these rules must stay
+  AFTER the generic `.prose :where(p)` rule in the CSS; `:where()` zeroes
+  specificity so source order decides** (learned the hard way: the goal line
+  rendered 16/24 until moved). Also `h3:first-child`/`h4:first-child` drop
+  their top margin so sections can stack in consumer wrapper divs (the story
+  stacks sections in a 48px-gap column, prose + `ScoringRubric` 24px apart
+  inside each). Story `Components/JobDescriptionWindow/InterviewPlan`
+  replicates the Figma content — verified (672px column, 48px toolbar gap,
+  goal 14/20 flush, two rubric legends) + axe 0 violations.
 
 - **`ScrollArea` — scrollable viewport is now keyboard-focusable.** The
   viewport gets `tabIndex={0}` **only when it actually overflows** (a scrollbar
@@ -319,7 +352,10 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   Applies to every `ScrollArea` consumer (Dropdown scrolling, JobDescriptionWindow…).
   **Gutter inset:** the track/thumb can be pulled in from the edge via the
   `--scrollarea-inset` CSS var (default `0` = flush, unchanged for existing
-  consumers). `JobDescriptionWindow` sets it to `8px` (`space/3`) and uses
+  consumers). **2026-07-08:** per-side overrides `--scrollarea-inset-edge`
+  (distance from the hugged edge) and `--scrollarea-inset-ends` (inset at the
+  bar's two ends) — both fall back to `--scrollarea-inset`; added for the
+  Dropdown scrolling window (4px edge / 8px ends per Figma `215:243`). `JobDescriptionWindow` sets it to `8px` (`space/3`) and uses
   `size="default"` (4px) so the forest thumb sits in the right gutter rather
   than flush + too thin against the rounded panel edge — matches Figma
   `501:2961` (verified: 4px thumb `#124035`, 8px inset, axe clean).
@@ -367,9 +403,12 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   (`defaultOpen`). When open, the body (`children`) and/or `footer` render inside
   one region carrying the `bodyId` the toggles control — so a footer-only variant
   (no `children`) keeps `aria-controls` valid and adds no empty body box. The
-  three Figma body types are **composed**, not baked in: Job post = a 4px-gap
-  stack of `ToggleOptionChat`; Model & data = `SearchBar` + `OptionList`; Make it
-  yours = `ChatInput` (`hideRecord`).
+  Figma body types are **composed**, not baked in: Job post = a 4px-gap
+  stack of `ToggleOptionChat`; Interview types = full `ToggleOptionChat` rows +
+  add button; Scoring rubric = rubric-selector `Dropdown` + toggle-less rows;
+  Make it yours = `ChatInput` (`hideRecord`). (Model & data — `SearchBar` +
+  `OptionList` — was retired from the frame 2026-07-08; see the pull bullet
+  below.)
   **Job post → add new field (Figma `605:2847`).** Composed in the `JobPost (add
   field)` story: the rows are `editable` `ToggleOptionChat` (inline pen-rename);
   an "Add field" ghost `Button` (`iconOnly="add"`, right-aligned, 20px below the
@@ -382,6 +421,55 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   "Customisation saved" status + ghost **Edit** (`ai-edit`) and **Remove**
   (`erase`) icon buttons (tooltips). All colours are existing mode-aware tokens.
 
+- **`ScoringRubric` — rubric legend (Figma "Scoring Rubric" `637:5400`, added
+  2026-07-08; variants "2-5" `637:5399` / "6-10" `637:5398`).** A heading/h6
+  title ("Scoring Rubric", `title` prop, `null` to omit) over rows of
+  **`RubricBlock`s** separated by vertical hairline dividers — **0.5px
+  `currentColor`** (the Figma vector strokes literal `#1D1D1B` = text/primary's
+  light value; currentColor makes it flip to white in dark, verified), 12px
+  gaps, 20px root gap. `items` chunk into rows of `perRow` (default 6);
+  **overflow rows right-align under the trailing columns** (the "6-10" variant
+  wraps 11 blocks as 6 + 5 with scores 6–10 under columns 2–6) via leading
+  spacer + divider pairs whose widths copy the matching first-row column, so
+  columns stay aligned. Per-item `width` (default 88; Figma uses 100 for the
+  last two columns of a full row). Read-only display counterpart of the
+  `AgentBlock` "Scoring rubric" editor body. Verified vs Figma (title 16/22
+  DemiBold, 6+5 layout, spacer 88, aligned columns, divider 0.5×72) + axe 0
+  violations.
+
+- **`AgentBlock` — 2026-07-08 pull of `488:1325`: two new block types, Model &
+  data retired.** The frame now has four types: Job post, **Interview types**,
+  **Scoring rubric**, Make it yours.
+  - **Interview types** (`494:740` opened / `494:734` closed / `629:3253`
+    add-new-field) **re-authored from the old "Model & data" symbol** — same
+    node id, completely different body: full `ToggleOptionChat` rows (drag
+    handle + editable title + toggle; Culture Add is the off example) + a
+    right-aligned "+" ghost button. The add-field state appends a row in edit
+    mode **with a remove X** (row `629:3429` nests the RemoveButton — unlike
+    the job-post add-field, which has no X) and reveals the guidelines
+    `ChatInput` (`629:3430`; Figma reuses the job-post guidelines copy
+    verbatim). Pure composition — captured as the interactive
+    `Components/AgentBlock/InterviewTypes` story (add → editing row + X +
+    guidelines box; remove X deletes the row and closes the box; verified +
+    axe clean). The **ModelAndData story is kept but marked legacy** (the
+    SearchBar + OptionList composition still exists in consumers; it just no
+    longer has a Figma source).
+  - **Scoring rubric** (`632:4272` opened / `632:4266` closed — Figma layer
+    name "Rubric optoins", typo): a `label/default` "Select number of scoring
+    options" row with the **hug rubric-selector `Dropdown`** justify-between,
+    then one **toggle-less** editable `ToggleOptionChat` per score 0…N
+    (defaults "0 Non existing" … "5 Excellent"). Required two `ToggleOptionChat`
+    additions (below). Interactive `Components/AgentBlock/ScoringRubric` story:
+    the selector drives the row count (extra scores get bare-number labels);
+    verified vs Figma (rows px-16 py-12 radius-8, 80×37 selector) + axe clean.
+
+- **`ToggleOptionChat` — `hideToggle` prop + handle-less padding (2026-07-08,
+  for the Scoring rubric rows `632:4280`).** `hideToggle` drops the `Toggle`
+  (label + edit pencil only; the non-editable title becomes a `<span>` since
+  there's no toggle for a `<label htmlFor>` to point at). And `hideDragHandle`
+  now also grows the left padding 8 → 16px (`.noHandle`) — the 8px value only
+  exists to hug the grip, and the Figma handle-less rows are px-16.
+
 - **`OptionList` — inline single-select list (Figma "Dropdown window" `494:886`).**
   The always-open, trigger-less version of the Dropdown single-select window:
   an elevated bordered box (`dropdown/bg`, 0.5px `border/subtle`, `0 2px 2px`
@@ -391,7 +479,8 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   selected) and supports the same `iconLeft` leading icon. Implemented as a
   `radiogroup` with roving focus (Arrow/Home/End move + select; click selects),
   distinct from Dropdown's combobox/listbox popup. Used as the Model & Data
-  Choice body.
+  Choice body (a legacy composition since 2026-07-08 — its Figma symbol was
+  re-authored into Interview types).
 
 - **`ChatInput` — `hideRecord` prop (prompt mode).** Added for the "Make it
   yours" agent block: never renders the Record (mic) button — the right control
@@ -489,7 +578,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 - **`Dropdown` — action-dropdown additions for "Change role" (`501:2915`).**
   Three changes let the existing single-select `Dropdown` cover the header's
   "Change role" control: (1) a `size` prop (`sm` default = label/sm 12px filter
-  trigger; `md` = label/default **14px** trigger); (2) a `staticLabel` prop —
+  trigger; `md` = label/default **14px** trigger — **superseded 2026-07-08:**
+  the trigger is 14px at every size and `size` is a deprecated no-op, see the
+  2026-07-08 bullet above); (2) a `staticLabel` prop —
   the trigger keeps showing `label` ("Change role") instead of swapping to the
   picked value, i.e. an *action* dropdown rather than a *value* dropdown; and
   (3) the selected single-select row now always shows a trailing `check`
@@ -503,6 +594,63 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `Components/Dropdown/ChangeRounds` story. Same pull also surfaced the
   open-trigger moss stroke, the 20px chevron, and the window 0.5px stroke +
   shadow (see the trigger note above).
+
+- **`Dropdown` — 2026-07-08 pull of `182:299`: trigger label unified to 14px,
+  number-dropdown variant, type-to-filter states.** Three changes from the
+  canonical trigger component:
+  (1) **Trigger label is `label/default` 14/18 Medium at every size** — the
+  component no longer references `label/sm` anywhere (was 12px on the base
+  filter trigger). The `size` prop is now a deprecated no-op (`sm`/`md` render
+  identically); kept for API compat, existing `size="md"` consumers (ChangeRole
+  stories, Playbooks editor) are visually unchanged.
+  (2) **`hug` prop — "number dropdown" variant** (`632:3150` closed /
+  `632:3154` open): the trigger hugs its content with an **80px min-width**
+  (vs the 120px/160px text trigger), same 8/16 padding, 12px gap, 20px chevron
+  and rest/open stroke rules. For compact numeric values ("10"). Ignores
+  `width`. Story `Components/Dropdown/NumberDropdown`.
+  (3) **`searchable` prop — type-to-filter** ("Open start typing" `483:545` /
+  "Open typing" `483:977`): when open, the trigger swaps to a borderless
+  `<input>` styled identically (the moss `.open` stroke carries over); typing
+  filters options/sections case-insensitively on the label (empty sections
+  drop out); a printable key on the closed focused trigger opens + seeds the
+  query. The input follows the editable-combobox pattern: `aria-autocomplete=
+  "list"` + `aria-activedescendant`; Arrow keys move the active row, **Enter
+  picks, Space types**, Home/End move the caret. Because the trigger button
+  unmounts while the input is shown, close-refocus goes through a
+  `refocusTrigger` ref flag + effect (pick/Escape set it; the button gets
+  focus after it remounts). The query clears on close. Note `.trigger` now
+  sets explicit `box-sizing: border-box` — the searchable-open trigger is a
+  `<div>`, which doesn't get the UA button default (without it the div
+  rendered 33px wider than the button). Story `Components/Dropdown/Searchable`.
+  All colours are existing mode-aware tokens — verified both modes (dark: bg
+  neutral-90, rest stroke `#545452`, open stroke leaf, white text/caret) +
+  axe 0 violations on both new stories.
+  **Same-day re-pull of the window (`215:243` "More than 8"):** the
+  single-select scrolling window was re-authored — **300px TOTAL height**
+  (was 300px content + 16px paddings = 332), padding `8px / right 4px`
+  (was 16/12/16/16), the 2px scrollbar sits **4px in from the right edge,
+  inset 8px at both ends** (284px bar), 4px gap to the rows; and the scrolling
+  window's **min-width dropped 120 → 80px**, so the number dropdown's menu hugs
+  its 80px trigger. Implemented as `.menuScrollTight` (applied to single-select
+  scrolling only — the **multi**-select scrolling window keeps the legacy
+  16/12/16/16 geometry, it's a code-side extension of the padding-16 multi
+  window `254:708`, verified unchanged) + `.menuScrolling` (min-width 80) on
+  the menu. The scrollbar offsets needed per-side inset control, so
+  `ScrollArea` grew `--scrollarea-inset-edge` / `--scrollarea-inset-ends`
+  vars — both fall back to the existing `--scrollarea-inset`, so
+  JobDescriptionWindow etc. are unaffected. Non-scrolling ("Less than 8") and
+  "Title" window variants re-checked against the pull: unchanged (padding 8 /
+  gap 4; 16-top/8/8 + 20px section gaps; 0.5px `border/subtle`; `0 2px 2px`
+  shadow; `body/xs` rows; snow/forest scrollbar tokens all current).
+  **"Rubric selecter" (`632:4069`, closed `632:4067` / open `632:4068`,
+  added 2026-07-08):** a score picker — the 80px hug number trigger + the
+  300px scrolling window with values 2–10 (9 options > 8 → scrolls), default
+  5, forest selected row + 12px check. Pure composition of the above — no
+  code change; captured as `Components/Dropdown/RubricSelector` (same
+  treatment as ChangeRounds). Note the Figma layer name typo ("selecter")
+  and a leftover placeholder in row 10 ("10 goes here"). Verified vs Figma:
+  triggers 80×37 rest/open strokes, window 80×300, scrollbar 2×284 at 4px
+  from the edge, axe 0 violations.
 
 - **`Dropdown` — single-select leading icons + token audit (`215:161` /
   `215:243`).** Verified the single-select menu item against the canonical

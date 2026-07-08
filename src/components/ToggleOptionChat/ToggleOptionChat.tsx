@@ -27,8 +27,13 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
   disabled?: boolean;
   /** `id` for the toggle input (auto-generated if omitted). */
   id?: string;
-  /** Hide the drag handle. Defaults to `false`. */
+  /** Hide the drag handle. Defaults to `false`. When hidden, the row's left
+   *  padding grows 8 → 16px (per the Figma "Scoring rubric" rows `632:4280`,
+   *  which are px-16 — the 8px left padding only exists to hug the grip). */
   hideDragHandle?: boolean;
+  /** Hide the `Toggle` switch (Figma "Scoring rubric" rows `632:4280` — label
+   *  + edit pencil only). Defaults to `false`. */
+  hideToggle?: boolean;
   /** Props spread onto the drag handle — wire a DnD library's listeners here.
    *  The handle defaults to `aria-hidden` (decorative); pass interactive
    *  semantics (`role`, `tabIndex`, `aria-label`, `aria-hidden={undefined}`,
@@ -75,6 +80,7 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       disabled = false,
       id,
       hideDragHandle = false,
+      hideToggle = false,
       dragHandleProps,
       editable = false,
       defaultEditing = false,
@@ -165,6 +171,9 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       );
     } else if (editable) {
       titleContent = <span className={styles.label}>{title}</span>;
+    } else if (hideToggle) {
+      // No toggle to point a <label htmlFor> at.
+      titleContent = <span className={styles.label}>{label}</span>;
     } else {
       titleContent = (
         <label htmlFor={toggleId} className={styles.label}>
@@ -174,7 +183,11 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
     }
 
     return (
-      <div ref={ref} className={clsx(styles.root, className)} {...rest}>
+      <div
+        ref={ref}
+        className={clsx(styles.root, hideDragHandle && styles.noHandle, className)}
+        {...rest}
+      >
         <div className={styles.inner}>
           <div className={styles.left}>
             {!hideDragHandle && (
@@ -201,14 +214,16 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
                 </button>
               </TooltipTrigger>
             )}
-            <Toggle
-              id={toggleId}
-              checked={checked}
-              defaultChecked={defaultChecked}
-              onChange={onChange}
-              disabled={disabled}
-              aria-label={editable ? title || editLabel : undefined}
-            />
+            {!hideToggle && (
+              <Toggle
+                id={toggleId}
+                checked={checked}
+                defaultChecked={defaultChecked}
+                onChange={onChange}
+                disabled={disabled}
+                aria-label={editable ? title || editLabel : undefined}
+              />
+            )}
             {onRemove != null && (
               <RemoveButton
                 tooltip={removeLabel}

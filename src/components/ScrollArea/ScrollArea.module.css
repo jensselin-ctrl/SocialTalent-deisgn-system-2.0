@@ -20,12 +20,16 @@
 
 /* ---------- Vertical track + thumb ---------- */
 /* `--scrollarea-inset` (default 0) pulls the bar in from the edge so it can
-   sit in a gutter rather than flush against a rounded panel edge. */
+   sit in a gutter rather than flush against a rounded panel edge.
+   Per-side overrides (both fall back to `--scrollarea-inset`):
+   `--scrollarea-inset-edge` = distance from the edge the bar hugs;
+   `--scrollarea-inset-ends` = inset at the bar's two ends. Needed by the
+   Dropdown scrolling window (Figma 215:243 "More than 8": 4px edge / 8px ends). */
 .trackY {
   position: absolute;
-  top: var(--scrollarea-inset, 0);
-  right: var(--scrollarea-inset, 0);
-  bottom: var(--scrollarea-inset, 0);
+  top: var(--scrollarea-inset-ends, var(--scrollarea-inset, 0));
+  right: var(--scrollarea-inset-edge, var(--scrollarea-inset, 0));
+  bottom: var(--scrollarea-inset-ends, var(--scrollarea-inset, 0));
   background-color: var(--scrollbar-track);
   border-radius: var(--radius-full);
   pointer-events: none;
@@ -44,9 +48,9 @@
 /* ---------- Horizontal track + thumb ---------- */
 .trackX {
   position: absolute;
-  left: var(--scrollarea-inset, 0);
-  right: var(--scrollarea-inset, 0);
-  bottom: var(--scrollarea-inset, 0);
+  left: var(--scrollarea-inset-ends, var(--scrollarea-inset, 0));
+  right: var(--scrollarea-inset-ends, var(--scrollarea-inset, 0));
+  bottom: var(--scrollarea-inset-edge, var(--scrollarea-inset, 0));
   background-color: var(--scrollbar-track);
   border-radius: var(--radius-full);
   pointer-events: none;

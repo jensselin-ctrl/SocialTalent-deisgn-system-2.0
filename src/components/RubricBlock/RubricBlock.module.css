@@ -1,0 +1,40 @@
+/* Rubric block — rubric score descriptor (Figma "Rubric block" 637:5159). */
+
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3); /* 8px between the score line and the description */
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Score value + name — label/sm Medium 12/16, 2px apart. */
+.scoreLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1); /* 2px */
+  margin: 0;
+  font-size: var(--font-label-sm-size); /* 12 */
+  line-height: var(--font-label-sm-lh); /* 16 */
+  font-weight: var(--font-label-sm-weight); /* 500 */
+}
+
+/* Fixed 14px column so single- and double-digit scores keep names aligned. */
+.value {
+  flex-shrink: 0;
+  width: 14px;
+}
+
+.name {
+  white-space: nowrap;
+}
+
+/* Description — body/xs Regular 12/16, wraps within the component width. */
+.description {
+  margin: 0;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+  word-break: break-word;
+}
