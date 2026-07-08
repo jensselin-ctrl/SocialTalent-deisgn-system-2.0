@@ -206,7 +206,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
-| `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; `640:2205` "Variant5" is an exact duplicate of Interview plan) |
+| `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; the duplicate "Variant5" `640:2205` was removed from Figma 2026-07-08) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
 | `SegmentedToggle` | ✓ | `Components/SegmentedToggle/Variants`, `…/Uncontrolled`, `…/ThreeSegmentsHug` | `532:2625` ("Toggle of content" — "All active" `532:2624` + "My playbooks active" `532:2623` + "Rounds devider" `640:2191`, a 3-segment hug variant = `segmentWidth={null}`, already covered by ThreeSegmentsHug) |
@@ -325,9 +325,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `body/default` (16/24), and `<ul>/<li>` bullet lists, so the consumer can
   drop in rendered markdown. The centred content column is `max-width: 642px`
   (→ the ~102px Figma gutters on the 847px panel).
-  **"Interview plan" variant (`637:5377`, added 2026-07-08; `640:2205`
-  "Variant5" is an exact duplicate — same structure/content, flag to the
-  designer):** three additions cover it. (1) A **`toolbar` slot** above the
+  **"Interview plan" variant (`637:5377`, added 2026-07-08; the duplicate
+  "Variant5" `640:2205` was deleted from Figma the same day):** three
+  additions cover it. (1) A **`toolbar` slot** above the
   title inside the scrollable column — 48px (`space/10`) to the content below
   (content gap 24 + `.toolbar` margin 24); the variant puts the hug rounds
   `SegmentedToggle` there. (2) **`contentWidth` prop** — the variant authors a
@@ -431,7 +431,12 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   **overflow rows right-align under the trailing columns** (the "6-10" variant
   wraps 11 blocks as 6 + 5 with scores 6–10 under columns 2–6) via leading
   spacer + divider pairs whose widths copy the matching first-row column, so
-  columns stay aligned. Per-item `width` (default 88; Figma uses 100 for the
+  columns stay aligned. `overflowAlign` (added 2026-07-08 for the Playbooks
+  Interview Kit editor): `"start"` skips the spacers so overflow rows continue
+  from the first column, a **number** renders that many leading blank columns
+  (clamped so the row never exceeds `perRow` — the editor passes `1` so the
+  overflow row starts under the "1" column); the default `"end"` stays
+  Figma-faithful. Per-item `width` (default 88; Figma uses 100 for the
   last two columns of a full row). Read-only display counterpart of the
   `AgentBlock` "Scoring rubric" editor body. Verified vs Figma (title 16/22
   DemiBold, 6+5 layout, spacer 88, aligned columns, divider 0.5×72) + axe 0

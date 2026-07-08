@@ -96,8 +96,8 @@ export const Empty: Story = {
 
 
 /**
- * Interview plan (Figma `637:5377` — and `640:2205` "Variant5", an exact
- * duplicate of it): the `ready` window with a rounds `SegmentedToggle` in the
+ * Interview plan (Figma `637:5377`): the `ready` window with a rounds
+ * `SegmentedToggle` in the
  * new `toolbar` slot (48px above the title), a 672px text column
  * (`contentWidth`), and sections of prose — `<h3>` heading + `<p data-goal>`
  * goal line + questions — each followed by a `ScoringRubric` legend where

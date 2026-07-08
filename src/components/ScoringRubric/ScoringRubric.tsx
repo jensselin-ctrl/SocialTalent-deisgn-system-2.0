@@ -20,6 +20,11 @@ export interface ScoringRubricProps
   /** Blocks per row before wrapping. Defaults to 6 (the Figma "6-10" variant
    *  wraps 11 blocks as 6 + 5). */
   perRow?: number;
+  /** How overflow rows align under the first row. `"end"` (default, the Figma
+   *  "6-10" variant) right-aligns them under the trailing columns via leading
+   *  spacers; `"start"` begins them at the first column; a number renders that
+   *  many leading blank columns (clamped so the row never exceeds `perRow`). */
+  overflowAlign?: "end" | "start" | number;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -44,7 +49,7 @@ const DEFAULT_WIDTH = 88;
  */
 export const ScoringRubric = forwardRef<HTMLDivElement, ScoringRubricProps>(
   function ScoringRubric(
-    { items, title = "Scoring Rubric", perRow = 6, className, ...rest },
+    { items, title = "Scoring Rubric", perRow = 6, overflowAlign = "end", className, ...rest },
     ref,
   ) {
     const rows: ScoringRubricItem[][] = [];
@@ -55,7 +60,15 @@ export const ScoringRubric = forwardRef<HTMLDivElement, ScoringRubricProps>(
       <div ref={ref} className={clsx(styles.root, className)} {...rest}>
         {title != null && <p className={styles.title}>{title}</p>}
         {rows.map((row, r) => {
-          const blanks = r > 0 ? perRow - row.length : 0;
+          const maxBlanks = perRow - row.length;
+          const blanks =
+            r === 0
+              ? 0
+              : typeof overflowAlign === "number"
+                ? Math.max(0, Math.min(overflowAlign, maxBlanks))
+                : overflowAlign === "end"
+                  ? maxBlanks
+                  : 0;
           return (
             <div key={r} className={styles.row}>
               {Array.from({ length: blanks }, (_, b) => (

@@ -26,8 +26,10 @@ src/
   App.tsx                     View switch — landing (PlaybooksPage) ↔ editor (PlaybookEditorPage)
   PlaybooksPage.tsx           The landing page — sidebar rail + content column
   PlaybooksPage.module.css    Layout (content max-width 1090, 48px block gaps, responsive stack <900px)
-  PlaybookEditorPage.tsx      The editor — opened by clicking a playbook card
-  PlaybookEditorPage.module.css  Two-pane layout (445px config panel + fluid preview)
+  PlaybookEditorPage.tsx      The Job Post editor — opened by clicking any playbook card (except the interview kit)
+  PlaybookEditorPage.module.css  Two-pane layout (445px config panel + fluid preview; shared by InterviewKitEditorPage)
+  InterviewKitEditorPage.tsx  The Interview Kit editor — opened by the "Interview kit generator" card
+  InterviewPlanDoc.tsx        The generated interview plan — Figma prose + ScoringRubric legends, word reveal
   CompanyGuidelinesModal.tsx  The "Preview of your company guidelines" popup (Send from Make It Yours)
   CompanyGuidelinesModal.module.css  Per-word reveal + fade-in for the generating sequence
   DraggableToggleList.tsx     Drag-to-reorder Job Post Blocks (pointer + keyboard, dependency-free)
@@ -61,10 +63,12 @@ login heading is overridden to **"Welcome to Cara's AI
 Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
 
 Inside the app, `App.tsx` also holds a `useState<Playbook | null>`. Clicking a
-card on the landing (`onOpenPlaybook`) sets it → `PlaybookEditorPage` renders;
-the editor's sidebar **home** item calls `onBack` → back to the landing. The
-editor is the Job-Post design (Figma `411:3909`) and currently opens for any
-card (it's the only detailed page in the design).
+card on the landing (`onOpenPlaybook`) sets it → an editor renders; the
+editor's sidebar **home** item calls `onBack` → back to the landing. The
+**Interview kit generator** card (id `interview-kit-generator`) opens
+`InterviewKitEditorPage` (Figma `547:5224` "Desktop - 35", added 2026-07-08);
+every other card opens `PlaybookEditorPage` — the Job-Post design (Figma
+`411:3909`).
 
 ## Composition (which DS components build the page)
 
@@ -139,6 +143,58 @@ under it — moved from right-side `meta` in the 2026-07-07 DS restructure — +
 dropdown + CTA are fixed), so the header degrades gracefully below ~900px. Clicking **Deploy**
 plays a short deploy sequence — a soft logo-animation overlay, then the
 `PopupMessage` success toast (see Behaviour below).
+
+The **Interview Kit editor** (`InterviewKitEditorPage`, Figma Agent 2.0
+`547:5224` "Desktop - 35", added 2026-07-08) reuses the Job-Post editor's shell
+(`PlaybookEditorPage.module.css`), sidebar, upload/guidelines-modal/deploy
+flows, and differs in content:
+
+- **Config panel**: "Interview kit Playbook" header (+ Saved) → **Interview
+  types** `AgentBlock` (open) — a `DraggableToggleList` of 7 rows (Screening
+  round / Technical / Behavioural / Leadership / Culture Add (off) / Roleplay
+  · Presentation / Case) with the same drag / rename / add-field flow →
+  **Scoring rubric** `AgentBlock` (**closed** by default, per Figma) — the DS
+  scoring-rubric composition (hug rubric-selector `Dropdown` 2–10, default 5,
+  + one toggle-less editable `ToggleOptionChat` per score) → **Make It Yours**
+  (open) with interview-kit placeholder copy.
+- **Preview header**: "Preview of your output" + "Updated 15 min ago" +
+  TWO dropdowns in the control slot — "Select role" (value dropdown, 194px)
+  and "Change rounds" (`staticLabel` action dropdown, 194px, "1 round"…"6
+  rounds", default 3) — + Deploy.
+- **Preview**: the `JobDescriptionWindow` **Interview plan** variant — hug
+  rounds `SegmentedToggle` in the `toolbar` slot, `contentWidth={672}`,
+  `InterviewPlanDoc` prose (h3 + `data-goal` lines + questions, word-reveal
+  via the shared `JobDescriptionDoc.module.css`) with `ScoringRubric` legends
+  under the two scored sections. Same phase machine as the job post (empty →
+  thinking 4s → ready; panel edits regenerate with the 1.5s short pass).
+- **Cross-links beyond the static frame**: the preview's rubric legends mirror
+  the Scoring rubric panel — score names come from the (possibly renamed) row
+  labels and the selector's count trims/grows the legend. **Picking a new
+  count re-seeds every row from `RUBRIC_SCALE`** (per-size name ladders,
+  2026-07-08): 0 is always "Non existing", the top score always "Excellent",
+  and the steps between stretch to fill the scale (e.g. 10 → Poor / Weak /
+  Below average / Fair / Average / Good / Very good / Great / Outstanding) —
+  this replaces manual renames. Legend descriptions are keyed by score NAME —
+  the canonical set carries the Figma copy (0's line grammar-fixed to
+  "Candidate doesn’t have this criteria." per the designer, 2026-07-08), the
+  stretched names got matching telegraphic lines — so every level shows a
+  description; a renamed row keeps its level's description via a position
+  fallback. Legend overflow rows (scales past 5)
+  use `ScoringRubric`'s `overflowAlign={1}` — one leading blank column, so
+  the second row starts under the "1" column (the DS/Figma default
+  right-aligns). The legend is snapshot-frozen per generation like
+  `docBlocks`. Note the Figma preview
+  names every legend block "Absent" (placeholder) — the prototype derives real
+  names from the panel instead. "Change rounds" (N) drives the rounds toggle
+  to the first N of a fixed 6-name list whose first three match the Figma
+  toggle exactly (Screening round / Behavioural interview / Leadership
+  interview); switching the active round is instant and doesn't change the
+  plan content (prototype — any role/round shows the same Engagement Manager
+  plan). Deploy reuses the overlay → confetti → `PopupMessage` toast with
+  interview-kit copy.
+- Verified 2026-07-08: full flow in the preview (card → editor → role pick →
+  generation → rubric/rounds cross-links → deploy), 0 console errors, axe
+  0 WCAG A/AA violations, dark mode resolves with existing tokens.
 
 ## Behaviour beyond the static Figma frame
 
