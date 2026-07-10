@@ -5,11 +5,20 @@ A React + TypeScript design system built from the Figma file
 the **single source of truth** for every token and component — when in doubt,
 re-pull from Figma rather than guess.
 
-Remote: <https://github.com/jensselin-ctrl/socialtalent_design_system_2.0>
-(renamed lowercase 2026-06-02; the old uppercase URL still redirects).
-Pushed via a fine-grained PAT stored in `../Git token.rtf` (parent of the
-repo dir, gitignored by being outside the tree). If `git push` ever 403s
-again, that's the credential to fall back to.
+Remote: <https://github.com/socialtalent-hq/socialtalent_design_system_2.0>
+(transferred from the personal `jensselin-ctrl` account to the org
+2026-07-10; the old URL redirects). Pushed via a fine-grained PAT
+(resource owner: socialtalent-hq, Contents read/write) stored in the
+macOS keychain under username `jensselin-ctrl`. If `git push` ever 403s,
+check the token hasn't expired and still lists this repo — regenerate at
+github.com → Settings → Developer settings → Fine-grained tokens.
+
+Consumers install the library as a git dependency — the `prepare` script
+builds `dist/` automatically on install:
+
+```bash
+npm install git+https://github.com/socialtalent-hq/socialtalent_design_system_2.0.git
+```
 
 ## Tech stack
 

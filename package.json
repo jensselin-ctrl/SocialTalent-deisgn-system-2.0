@@ -16,6 +16,7 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./style.css": "./dist/style.css",
     "./tokens.css": "./src/tokens/tokens.css",
     "./fonts.css": "./src/tokens/fonts.css"
   },
@@ -28,6 +29,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "prepare": "npm run build",
     "icons:generate": "node scripts/generate-icons.mjs",
     "tokens:sync": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-tokens.mjs",
     "storybook": "storybook dev -p 6006",
