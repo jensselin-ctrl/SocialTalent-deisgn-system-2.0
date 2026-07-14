@@ -1,6 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../../Icons/icons.generated";
+import { Pill } from "../Pill";
 import styles from "./PlaybookOption.module.css";
 
 export type PlaybookOptionVariant = "featured" | "small";
@@ -21,6 +22,15 @@ export interface PlaybookOptionProps extends Omit<ButtonHTMLAttributes<HTMLButto
   title: ReactNode;
   /** Supporting copy — body/sm (featured) or body/xs (small). */
   description?: ReactNode;
+  /**
+   * "Coming soon" state (Figma `675:3389`, `small` only): a neutral Pill
+   * sits right of the title, hover styles are suppressed, no reveal arrow,
+   * and the card is inert (`aria-disabled` + click guard — same pattern as
+   * the SidebarItem placeholder). Ignored by `featured`.
+   */
+  comingSoon?: boolean;
+  /** Pill copy for the comingSoon state. Defaults to `"Coming soon"`. */
+  comingSoonLabel?: ReactNode;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -40,9 +50,22 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  */
 export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>(
   function PlaybookOption(
-    { variant = "featured", scheme = 1, icon, title, description, className, type = "button", ...rest },
+    {
+      variant = "featured",
+      scheme = 1,
+      icon,
+      title,
+      description,
+      comingSoon = false,
+      comingSoonLabel = "Coming soon",
+      className,
+      type = "button",
+      onClick,
+      ...rest
+    },
     ref,
   ) {
+    const isComingSoon = variant === "small" && comingSoon;
     // Featured badge glyph is 20px (44px circle); small is 16px (40px circle).
     const badge = (
       <span className={styles.badge}>
@@ -58,8 +81,11 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
           styles.root,
           styles[variant],
           variant === "featured" && styles[`scheme${scheme}`],
+          isComingSoon && styles.comingSoon,
           className,
         )}
+        aria-disabled={isComingSoon || undefined}
+        onClick={isComingSoon ? undefined : onClick}
         {...rest}
       >
         {variant === "small" ? (
@@ -71,10 +97,17 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
           </div>
         )}
         <div className={styles.text}>
-          <p className={styles.title}>{title}</p>
+          {isComingSoon ? (
+            <div className={styles.titleRow}>
+              <p className={styles.title}>{title}</p>
+              <Pill variant="neutral">{comingSoonLabel}</Pill>
+            </div>
+          ) : (
+            <p className={styles.title}>{title}</p>
+          )}
           {description != null && <p className={styles.desc}>{description}</p>}
         </div>
-        {variant === "small" && (
+        {variant === "small" && !isComingSoon && (
           <Icon name="arrow-right" size={12} className={styles.arrowSmall} decorative />
         )}
       </button>

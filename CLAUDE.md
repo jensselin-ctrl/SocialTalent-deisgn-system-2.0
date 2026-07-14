@@ -211,7 +211,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
-| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
+| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
@@ -759,6 +759,18 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `[data-theme=dark]`.
   `accent/sm` has no font token, so the small title is composed from
   primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
+
+- **`PlaybookOption` — `comingSoon` state (Figma `675:3389`, small only,
+  added 2026-07-14).** A neutral `Pill` (composed — the Figma symbol nests the
+  Pill component) sits right of the title in a justify-between `titleRow`;
+  hover styles are pinned to resting values, the reveal arrow isn't rendered,
+  and the card is inert via `aria-disabled` + click guard (same pattern as the
+  SidebarItem placeholder — NOT the native `disabled` attribute). Pill copy
+  overridable via `comingSoonLabel`. Same pull fixed drift on the small text
+  column: title↔description gap is `space/3` **8px** per `523:720` (code had
+  2px from the original read). Verified both modes + axe clean (light; dark
+  inherits the known neutral-pill contrast task). Story
+  `Components/PlaybookOption/ComingSoon`.
 
 - **`ToggleOptionChat` — reorderable toggle row composing `Toggle`.** Mirrors
   the Figma "Toggle option chat" (`475:1130`): bordered white card (0.5px
