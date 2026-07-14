@@ -10,6 +10,9 @@ export type { LoginButtonProps, LoginProvider } from "./components/LoginButton";
 export { LogoLoop, LOGO_SIZES } from "./components/LogoLoop";
 export type { LogoLoopProps, LogoLoopHandle, LogoLoopSize } from "./components/LogoLoop";
 
+export { PageLoader } from "./components/PageLoader";
+export type { PageLoaderProps } from "./components/PageLoader";
+
 export { Tooltip, TooltipTrigger } from "./components/Tooltip";
 export type { TooltipProps, TooltipSize, TooltipTriggerProps, TooltipPlacement } from "./components/Tooltip";
 

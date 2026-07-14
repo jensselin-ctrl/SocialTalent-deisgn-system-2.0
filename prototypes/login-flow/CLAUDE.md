@@ -24,8 +24,7 @@ src/
   LoginPage.tsx             Two-column layout + block-swap state machine (login ↔ forgot)
   LoginPage.module.css      Page grid, fluid column-gap, <900px stack breakpoint
   CreatePasswordPage.tsx    Reuses LoginPage's layout/CSS; renders CreatePasswordBlock
-  LoadingPage.tsx           Centered LogoLoop placeholder for "post-login"
-  LoadingPage.module.css
+  LoadingPage.tsx           Renders the DS `PageLoader` for "post-login" (2026-07-14 — was a hand-rolled centred LogoLoop)
   index.css                 Resets + base font/colour from design-system tokens
 ```
 
@@ -33,8 +32,10 @@ src/
 
 - **Login → loading transition.** Submitting a valid email + any password, OR
   clicking Continue with Google / Microsoft, swaps the view state to
-  `"loading"`, which renders `LoadingPage` (a centered `LogoLoop` at size
-  `"4xl"`, autoplay + loop). Invalid email keeps the user on the login page —
+  `"loading"`, which renders `LoadingPage` (the design-system `PageLoader` —
+  centred `LogoLoop` at the default `lg`/40px; was a hand-rolled `4xl` loop
+  until 2026-07-14, resized to match the standalone-loop convention).
+  Invalid email keeps the user on the login page —
   the validation logic itself lives inside the design-system `LoginBlock`
   component (see its CLAUDE.md note).
 - **Login ↔ Forgot-password in-page swap.** `LoginPage` owns a `block` state

@@ -35,8 +35,7 @@ src/
   LoginPage.tsx               Login ↔ forgot two-column page (ported from login-flow)
   LoginPage.module.css        Login layout + waterfall cascade (shared by CreatePasswordPage)
   CreatePasswordPage.tsx      Reset/create-password view (reuses LoginPage layout)
-  LoadingPage.tsx             Centred LogoLoop shown between login and the app (size lg — standalone loops are always lg/40px, 2026-07-02)
-  LoadingPage.module.css
+  LoadingPage.tsx             Renders the DS `PageLoader` between login and the app (2026-07-14 — was a hand-rolled centred lg LogoLoop)
   JobDescriptionDoc.tsx       The generated job post — full Figma prose, word/block reveal
   playbooks.data.ts           FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
   index.css                   Resets + base font/colour + ::view-transition rules

@@ -1,10 +1,5 @@
-import { LogoLoop } from "@design-system";
-import styles from "./LoadingPage.module.css";
+import { PageLoader } from "@design-system";
 
 export function LoadingPage() {
-  return (
-    <div className={styles.page}>
-      <LogoLoop size="lg" aria-label="Loading" />
-    </div>
-  );
+  return <PageLoader />;
 }
