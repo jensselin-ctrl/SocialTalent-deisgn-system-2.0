@@ -319,12 +319,13 @@
       },
       "sleep": {
         "bg": {
-          "light": "#E2E2E2",
+          "light": "#F3F3F2",
           "dark": "#545452"
         },
         "text": {
-          "light": "#545452",
-          "dark": "#E2E2E2"
+          "light": "#8A8A89",
+          "dark": "#8A8A89",
+          "_note": "Same in both modes since the 2026-07-14 semantic re-point (pulled from 55:1913 light + 305:488 dark)."
         }
       }
     },

@@ -226,8 +226,8 @@
   --color-button-stop-bg-hover: var(--color-status-stop-hover);
   --color-button-stop-text:     var(--color-brand-white);
 
-  --color-button-sleep-bg:   var(--color-neutral-10);
-  --color-button-sleep-text: var(--color-neutral-75);
+  --color-button-sleep-bg:   var(--color-neutral-2-5);
+  --color-button-sleep-text: var(--color-neutral-50);
 
   /* ---------- Component: Tooltip ---------- */
   --color-tooltip-bg:   var(--color-brand-ocean);
@@ -520,8 +520,8 @@
 
   /* Stop: same per Figma */
 
-  --color-button-sleep-bg:   var(--color-neutral-75);
-  --color-button-sleep-text: var(--color-neutral-10);
+  --color-button-sleep-bg: var(--color-neutral-75);
+  /* sleep/text: neutral-50 in BOTH modes (2026-07-14 pull) — inherits light */
 
   /* ---------- Component: Card / Playbook option (dark) ----------
      Verified 2026-07-02 by resolving the redesigned gradient-card symbols
@@ -659,7 +659,6 @@
     --color-button-ghost-bg-hover:       var(--color-green-forest);
     --color-button-ghost-text:           var(--color-brand-white);
     --color-button-sleep-bg:             var(--color-neutral-75);
-    --color-button-sleep-text:           var(--color-neutral-10);
 
     --color-card-icon-fg:             var(--color-brand-ocean);
     --color-card-icon-bg:             var(--color-green-lime);
