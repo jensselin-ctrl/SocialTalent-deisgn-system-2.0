@@ -14,6 +14,14 @@ export interface SidebarItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   label: string;
   /** Marks the item as the current page (persistent pear background). */
   selected?: boolean;
+  /**
+   * Disabled / placeholder state — a rail slot for a not-yet-available page.
+   * Renders the glyph in `icon/disabled` with no hover fill, blocks activation,
+   * and ignores `selected`. Uses `aria-disabled` (not the native attribute) so
+   * hover/focus still fire and the tooltip can say why (e.g. "Coming soon").
+   * Code-side state — no Figma spec yet.
+   */
+  disabled?: boolean;
   /** Button size (Figma "Size = Normal / Small"). Defaults to `"normal"`. */
   size?: SidebarItemSize;
   /** Tooltip content. Defaults to `label`. Pass `null` to suppress the tooltip. */
@@ -33,16 +41,24 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * the label, placed to the right (Hover side) or on top (Hover top).
  */
 export const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(function SidebarItem(
-  { icon, label, selected = false, size = "normal", tooltip, tooltipPlacement = "right", className, type = "button", ...rest },
+  { icon, label, selected = false, size = "normal", disabled = false, tooltip, tooltipPlacement = "right", className, type = "button", onClick, ...rest },
   ref,
 ) {
   const button = (
     <button
       ref={ref}
       type={type}
-      className={clsx(styles.item, size === "small" && styles.small, selected && styles.selected, className)}
+      className={clsx(
+        styles.item,
+        size === "small" && styles.small,
+        selected && !disabled && styles.selected,
+        disabled && styles.disabled,
+        className,
+      )}
       aria-label={label}
-      aria-current={selected ? "page" : undefined}
+      aria-current={selected && !disabled ? "page" : undefined}
+      aria-disabled={disabled || undefined}
+      onClick={disabled ? undefined : onClick}
       {...rest}
     >
       <Icon name={icon} size={size === "small" ? 14 : 16} className={styles.icon} decorative />

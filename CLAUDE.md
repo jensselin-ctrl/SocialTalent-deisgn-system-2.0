@@ -209,7 +209,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `UploadStatus` | ✓ | `Components/UploadStatus/Playground`, `…/States`, `…/ProgressScale` | `503:1496` (Ready) + `503:1495` (Loading) |
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
-| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
+| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
@@ -223,6 +223,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PopupMessage` | ✓ | `Components/PopupMessage/Default`, `…/WithoutClose`, `…/CustomCopy` | `590:2722` ("Popup message" — composes `SuccessBadge` `590:2714` + text + close `590:1154`) |
 | `RubricBlock` | ✓ | `Components/RubricBlock/Default`, `…/Scale`, `…/ScoreOnly` | `637:5159` ("Rubric block"; variant `637:5158`) |
 | `ScoringRubric` | ✓ | `Components/ScoringRubric/SingleRow`, `…/ZeroToTen`, `…/NoTitle` | `637:5400` ("Scoring Rubric" — "2-5" `637:5399` + "6-10" `637:5398`; composes `RubricBlock`) |
+| `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 
 ### Behaviour beyond Figma
 
@@ -239,6 +240,22 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   symbol says "Candidate don't have this criteria" — the designer confirmed
   "doesn't" on 2026-07-08 and all story/prototype copy now uses it; update
   the Figma text when convenient.)
+
+- **`PageLoader` — full-page loading view (no Figma frame; added 2026-07-14).**
+  Centres a `LogoLoop` (`size="lg"` 40px default — the standalone-loop
+  convention — forwardable via `size`/`speed`) on `bg/default`, filling the
+  viewport (`min-height: 100dvh`, `100vh` fallback). Promoted from the
+  identical `LoadingPage` both prototypes hand-rolled; both now consume it
+  (their local `LoadingPage.module.css` files are deleted — note login-flow's
+  loader dropped 4xl → lg in the process, aligning it with the 2026-07-02
+  convention). A11y: root is `role="status"` with a visually-hidden `label`
+  (default "Loading") announced by screen readers; the logo itself is
+  decorative. `overlay` renders it `position: fixed; inset: 0; z-index: 1000`
+  over existing content (route transitions) instead of in-flow. Optional
+  `children` render under the logo (16px gap) for a short status line.
+  **Mode-aware with no new tokens** (dark bg → neutral-90 `#343432`,
+  verified). Verified: geometry/tokens in both modes + axe 0 violations on
+  all three stories.
 
 - **`SuccessBadge` — circular success badge (Figma "Cuccess component"
   `590:1938`; typo for "Success" corrected in the code).** A `button/primary/bg`
@@ -539,6 +556,13 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   added for the Playbooks landing page's "Close" section (Agent 2.0 file,
   frame `423:9305`). Registered via `npm run icons:generate` (144 icons).
 
+- **Icons `playbook` + `lightning-bolt` (2026-07-14).** Two new monochrome
+  60×60 SVGs (`#1D1D1B` → currentColor) dropped into `src/Icons/svg/` by the
+  user. The bolt file arrived as "Lighting bolt.svg" (typo) — renamed to
+  "Lightning bolt.svg" before generating so the icon name is `lightning-bolt`.
+  Registered via `npm run icons:generate` (146 icons); verified rendering in
+  the `Foundations/Icons` gallery.
+
 - **`PreviewHeader` — preview/output header bar (Figma "Header left and right
   blocks" `509:582`; restructured 2026-07-07).** One row, left region (leading
   eye icon + a **title/subtitle column** + optional `control` slot) and a right
@@ -811,6 +835,21 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   right tooltip with the full name — composed in the story, not baked into the
   component. Icons are passed via the `icon` prop, so the component is generic;
   the story's specific glyphs are illustrative.
+
+- **`SidebarItem` — `disabled` placeholder state (code-side, no Figma spec —
+  added 2026-07-14 on user request).** A rail slot for a not-yet-available
+  page: glyph → `icon/disabled` (`--color-icon-disabled`, neutral-50 — no dark
+  override, per the token), no hover fill (bg pinned to `button/ghost/bg`),
+  `cursor: default`, `selected`/`aria-current` ignored. Uses **`aria-disabled`
+  + an onClick guard, NOT the native `disabled` attribute** — a natively
+  disabled button swallows hover/focus events, which would kill the tooltip;
+  keeping them alive lets the tooltip explain the state (pass e.g.
+  `tooltip="Coming soon"`). The item stays keyboard-focusable (standard
+  aria-disabled pattern) and keeps the focus-visible fill as its focus
+  indicator. Story `Components/Sidebar/PlaceholderItem` — verified both modes
+  (glyph `#8A8A89` vs ocean/white enabled; hover shows tooltip, no fill) +
+  axe 0 violations. When the designer adds this state to the Figma ghost
+  button (`152:15`), re-pull and reconcile.
 
 - **`FileUploadCard` — composition of `UploadStatus` + `RemoveButton`.** The
   Figma "Document upload" component (`503:2333`) nests both smaller components,
@@ -1259,6 +1298,11 @@ without credentials.
   were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
   dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
   the REST sync to confirm).
+- **Designer task (2026-07-14):** add a Disabled/placeholder variant to the
+  Figma ghost-button component (`152:15`) — code shipped one ahead of spec
+  (glyph `icon/disabled` neutral-50, no hover fill, tooltip retained). Once
+  it exists in Figma, re-pull and reconcile the code state with the authored
+  values.
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.
