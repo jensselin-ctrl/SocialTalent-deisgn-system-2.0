@@ -223,6 +223,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PopupMessage` | ✓ | `Components/PopupMessage/Default`, `…/WithoutClose`, `…/CustomCopy` | `590:2722` ("Popup message" — composes `SuccessBadge` `590:2714` + text + close `590:1154`) |
 | `RubricBlock` | ✓ | `Components/RubricBlock/Default`, `…/Scale`, `…/ScoreOnly` | `637:5159` ("Rubric block"; variant `637:5158`) |
 | `ScoringRubric` | ✓ | `Components/ScoringRubric/SingleRow`, `…/ZeroToTen`, `…/NoTitle` | `637:5400` ("Scoring Rubric" — "2-5" `637:5399` + "6-10" `637:5398`; composes `RubricBlock`) |
+| `Pill` | ✓ | `Components/Pill/Variants` | `674:3381` ("Pill" — variants neutral/brand/strong; frame pulled in DARK mode 2026-07-14, light values from codegen fallbacks) |
 | `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 
 ### Behaviour beyond Figma
@@ -1194,6 +1195,7 @@ without credentials.
    | `512:2129` | PlaybookOption featured hover  | light *or* dark (ditto) |
    | `523:720`  | PlaybookOption small           | light *or* dark (ditto) |
    | `523:719`  | PlaybookOption small hover     | light *or* dark (ditto) |
+   | `674:3381` | Pill (neutral/brand/strong)    | light *or* dark (current Figma mode — resolved DARK on 2026-07-14) |
 
    Skip node `12:2` — it's a page, not a frame, and the tool errors with
    "you need to select a layer first."
@@ -1298,6 +1300,13 @@ without credentials.
   were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
   dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
   the REST sync to confirm).
+- **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
+  AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`
+  `#545452` (neutral-75) is **4.21:1**; 12px body/xs text needs 4.5:1. Axe
+  flags it on `Components/Pill/Variants` in dark (the only axe violation in
+  the suite). Suggest re-pointing the dark text to neutral-10 `#E2E2E2`
+  (≈5.8:1). Light mode passes (6.9:1). Code ships the Figma-authored values
+  unchanged per the no-invented-values rule.
 - **Designer task (2026-07-14):** add a Disabled/placeholder variant to the
   Figma ghost-button component (`152:15`) — code shipped one ahead of spec
   (glyph `icon/disabled` neutral-50, no hover fill, tooltip retained). Once

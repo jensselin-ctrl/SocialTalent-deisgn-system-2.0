@@ -1,0 +1,27 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-3); /* 2px 8px */
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+  white-space: nowrap;
+}
+
+.neutral {
+  background-color: var(--color-pill-neutral-bg);
+  color: var(--color-pill-neutral-text);
+}
+
+.brand {
+  background-color: var(--color-pill-brand-bg);
+  color: var(--color-pill-brand-text);
+}
+
+.strong {
+  background-color: var(--color-pill-strong-bg);
+  color: var(--color-pill-strong-text);
+}

@@ -329,6 +329,39 @@
         }
       }
     },
+    "pill": {
+      "_note": "Added 2026-07-14 from the Pill component frame (674:3381). The frame was in DARK mode when pulled, so dark values come from the live get_variable_defs read and light values from the codegen fallbacks (= default/light mode resolutions). Jens calls this group 'semantics' in Figma; it maps to component-level here like menuItem/tooltip.",
+      "neutral": {
+        "bg": {
+          "light": "#F3F3F2",
+          "dark": "#545452"
+        },
+        "text": {
+          "light": "#545452",
+          "dark": "#C1C1C1"
+        }
+      },
+      "brand": {
+        "bg": {
+          "light": "#147D5C",
+          "dark": "#97F881"
+        },
+        "text": {
+          "light": "#FFFFFF",
+          "dark": "#02271F"
+        }
+      },
+      "strong": {
+        "bg": {
+          "light": "#124035",
+          "dark": "#CBE8C5"
+        },
+        "text": {
+          "light": "#FFFFFF",
+          "dark": "#1D1D1B"
+        }
+      }
+    },
     "tooltip": {
       "bg": {
         "light": "#02271F",

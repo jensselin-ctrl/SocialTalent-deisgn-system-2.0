@@ -147,6 +147,9 @@ export type { RubricBlockProps } from "./components/RubricBlock";
 export { ScoringRubric } from "./components/ScoringRubric";
 export type { ScoringRubricProps, ScoringRubricItem } from "./components/ScoringRubric";
 
+export { Pill } from "./components/Pill";
+export type { PillProps, PillVariant } from "./components/Pill";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,
