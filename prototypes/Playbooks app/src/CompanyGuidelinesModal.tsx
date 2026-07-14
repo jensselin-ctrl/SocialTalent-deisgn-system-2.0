@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type JSX } from "react";
-import { Modal, PreviewHeader, Button, GeneratedSection, ChatInput } from "@design-system";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Modal,
+  PreviewHeader,
+  Button,
+  GeneratedSection,
+  ChatInput,
+  WordReveal,
+  WordRevealSequence,
+  countRevealWords,
+} from "@design-system";
 import styles from "./CompanyGuidelinesModal.module.css";
 
 interface SectionMeta {
@@ -72,29 +81,11 @@ const OFF_NOTE = "This block is currently turned off.";
 const NO_INSTRUCTION = "No instruction has been given.";
 
 const THINK_MS = 1200; // logo runs briefly before the first section resolves
-const WORD_MS = 13; // per-word reveal stagger — MUST match .word in the CSS module
-const REVEAL_TAIL_MS = 300; // last word's fade duration
+const WORD_MS = 13; // per-word reveal stagger — passed to WordRevealSequence
+const REVEAL_TAIL_MS = 420; // last word's fade duration (WordReveal's animation)
 
 const norm = (s: string): string => s.trim().toLowerCase();
-const wordCount = (t: string): number => t.split(/\s+/).filter(Boolean).length;
-
-/** Render text as word spans with a staggered reveal delay (continuous from `start`). */
-function RevealWords({ text, start }: { text: string; start: number }): JSX.Element {
-  let i = start;
-  return (
-    <>
-      {text.split(/(\s+)/).map((token, k) => {
-        if (token === "" || /^\s+$/.test(token)) return <span key={k}>{token}</span>;
-        const idx = i++;
-        return (
-          <span key={k} className={styles.word} style={{ "--i": idx } as CSSProperties}>
-            {token}
-          </span>
-        );
-      })}
-    </>
-  );
-}
+const wordCount = countRevealWords;
 
 export interface CompanyGuidelinesModalProps {
   open: boolean;
@@ -249,12 +240,15 @@ export function CompanyGuidelinesModal({
               />
             );
           }
-          // This section's turn: title + content typewrite out.
+          // This section's turn: title + content typewrite out. One sequence
+          // per section, so the sweep runs title → content continuously.
           if (pos !== -1 && phase === "writing" && pos === step) {
             return (
-              <GeneratedSection key={i} title={<RevealWords text={sec.title} start={0} />}>
-                <RevealWords text={sec.content} start={wordCount(sec.title)} />
-              </GeneratedSection>
+              <WordRevealSequence key={i} stepMs={WORD_MS}>
+                <GeneratedSection title={<WordReveal>{sec.title}</WordReveal>}>
+                  <WordReveal>{sec.content}</WordReveal>
+                </GeneratedSection>
+              </WordRevealSequence>
             );
           }
           // Static: already written, or never animated.

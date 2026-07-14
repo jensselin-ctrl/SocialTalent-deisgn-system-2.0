@@ -150,6 +150,28 @@ export type { ScoringRubricProps, ScoringRubricItem } from "./components/Scoring
 export { Pill } from "./components/Pill";
 export type { PillProps, PillVariant } from "./components/Pill";
 
+export { Cascade } from "./components/Cascade";
+export type { CascadeProps } from "./components/Cascade";
+
+export { Confetti } from "./components/Confetti";
+export type { ConfettiProps } from "./components/Confetti";
+
+export { ReorderableToggleList } from "./components/ReorderableToggleList";
+export type { ReorderableToggleListProps, ToggleBlock } from "./components/ReorderableToggleList";
+
+export {
+  WordReveal,
+  WordRevealBlock,
+  WordRevealSequence,
+  countRevealWords,
+  wordRevealMs,
+} from "./components/WordReveal";
+export type {
+  WordRevealProps,
+  WordRevealBlockProps,
+  WordRevealSequenceProps,
+} from "./components/WordReveal";
+
 export { tokens, cssVar } from "./tokens/tokens";
 export type {
   Theme,

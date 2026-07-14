@@ -1,8 +1,10 @@
 import {
+  Cascade,
   CreatePasswordBlock,
   LoginPageFooter,
   LoginWelcomeImage,
 } from "@design-system";
+import { LOGIN_CASCADE_SELECTOR } from "./LoginPage";
 import styles from "./LoginPage.module.css";
 
 interface CreatePasswordPageProps {
@@ -18,9 +20,9 @@ export function CreatePasswordPage({ onSuccess }: CreatePasswordPageProps) {
   return (
     <div className={styles.page}>
       <div className={styles.leftColumn}>
-        <div className={styles.blockSlot}>
+        <Cascade className={styles.blockSlot} selector={LOGIN_CASCADE_SELECTOR}>
           <CreatePasswordBlock onSubmit={onSuccess} />
-        </div>
+        </Cascade>
         <div className={styles.footerSlot}>
           <LoginPageFooter />
         </div>

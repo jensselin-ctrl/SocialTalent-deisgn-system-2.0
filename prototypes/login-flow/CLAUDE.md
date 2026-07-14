@@ -65,10 +65,11 @@ src/
 
 ## Animations
 
-- **Login mount — waterfall cascade.** Each leaf inside the current block
-  falls from `translateY(-60px)` to `0` over 420ms with
-  `cubic-bezier(0.22, 1, 0.36, 1)` (smooth ease-out, no overshoot). Stagger
-  is 60ms between leaves. The selectors target two DOM shapes:
+- **Login mount — waterfall cascade (the DS `Cascade` since 2026-07-14).**
+  The block slot is wrapped in the design system's `Cascade` with
+  `LOGIN_CASCADE_SELECTOR` (exported from `LoginPage.tsx`); each leaf falls
+  from −60px over 420ms (`cubic-bezier(0.22, 1, 0.36, 1)`), 60ms apart in
+  DOM order — matching the old hand-authored delays exactly. Two shapes:
   - **LoginBlock**: title → email → password → submit → forgot → eula →
     google → microsoft (8 elements, total ~840ms).
   - **ForgotPasswordBlock**: title → email → request-button → go-back

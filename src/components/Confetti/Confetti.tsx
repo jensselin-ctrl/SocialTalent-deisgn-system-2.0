@@ -22,6 +22,10 @@ export interface ConfettiProps {
   duration?: number;
   /** Number of pieces. */
   count?: number;
+  /** Stacking position of the fixed overlay. Defaults to 1090 — one step
+   *  below the Playbooks toast layer (1100), so a centred success card stays
+   *  readable through the burst. */
+  zIndex?: number;
 }
 
 interface Piece {
@@ -43,7 +47,7 @@ interface Piece {
  * (`aria-hidden`) and click-through; skipped entirely under
  * `prefers-reduced-motion`.
  */
-export function Confetti({ duration = 1900, count = 150 }: ConfettiProps) {
+export function Confetti({ duration = 1900, count = 150, zIndex = 1090 }: ConfettiProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -145,7 +149,7 @@ export function Confetti({ duration = 1900, count = 150 }: ConfettiProps) {
         width: "100%",
         height: "100%",
         pointerEvents: "none",
-        zIndex: 1090, // behind the success toast (1100), above page content
+        zIndex,
       }}
     />
   );

@@ -1,0 +1,40 @@
+/* Word/block reveal — fades in from the brand shimmer colour and settles to
+   the inherited text colour. Delay is set inline per word (index × stepMs),
+   so the emerald (lime in dark) leading edge sweeps through the text like
+   ThinkingAgent's shimmer. Code-side animation — no Figma spec. */
+.word,
+.block {
+  --word-reveal-shimmer: var(--color-brand-emerald);
+  opacity: 0;
+  animation: word-reveal 420ms ease forwards;
+}
+
+@keyframes word-reveal {
+  from {
+    opacity: 0;
+    color: var(--word-reveal-shimmer);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global([data-theme="dark"]) .word,
+:global([data-theme="dark"]) .block {
+  --word-reveal-shimmer: var(--color-green-lime);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .word,
+  :global(:root:not([data-theme="light"])) .block {
+    --word-reveal-shimmer: var(--color-green-lime);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .block {
+    opacity: 1;
+    animation: none;
+  }
+}

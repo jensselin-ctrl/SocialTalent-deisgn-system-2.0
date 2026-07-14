@@ -31,16 +31,13 @@ src/
   InterviewKitEditorPage.tsx  The Interview Kit editor — opened by the "Interview kit generator" card
   InterviewPlanDoc.tsx        The generated interview plan — Figma prose + ScoringRubric legends, word reveal
   CompanyGuidelinesModal.tsx  The "Preview of your company guidelines" popup (Send from Make It Yours)
-  CompanyGuidelinesModal.module.css  Per-word reveal + fade-in for the generating sequence
-  DraggableToggleList.tsx     Drag-to-reorder Job Post Blocks (pointer + keyboard, dependency-free)
-  Confetti.tsx                Canvas confetti burst (brand-green palette) for the deploy success
+  CompanyGuidelinesModal.module.css  Fade-in for the generating sequence (word reveal = DS WordReveal)
   LoginPage.tsx               Login ↔ forgot two-column page (ported from login-flow)
   LoginPage.module.css        Login layout + waterfall cascade (shared by CreatePasswordPage)
   CreatePasswordPage.tsx      Reset/create-password view (reuses LoginPage layout)
   LoadingPage.tsx             Centred LogoLoop shown between login and the app (size lg — standalone loops are always lg/40px, 2026-07-02)
   LoadingPage.module.css
   JobDescriptionDoc.tsx       The generated job post — full Figma prose, word/block reveal
-  JobDescriptionDoc.module.css  Shimmer word-reveal animation
   playbooks.data.ts           FEATURED + SECTIONS data (titles, descriptions, icons, `mine` flag)
   index.css                   Resets + base font/colour + ::view-transition rules
 ```
@@ -104,7 +101,7 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
 `AgentBlock`s:
 - **Job Post Blocks** — open; a 4px-gap **drag-to-reorder** `ToggleOptionChat`
   list (Preferred qualifications off, rest on). Reorder is owned by
-  `DraggableToggleList.tsx` (dependency-free), wiring the design-system handle
+  the DS `ReorderableToggleList` (dependency-free), wiring the design-system handle
   via `dragHandleProps`. **Pointer drag is "commit on drop":** the array order
   is not mutated mid-drag (stable coordinate system → no oscillation/stick); the
   grabbed row lifts and follows the cursor freely up AND down in one drag, the
@@ -123,7 +120,7 @@ selected); a **445px config panel** (white, right border) = `PreviewHeader`
   typed text on the new field (`ToggleBlock.guidelines`), closes the add-chat,
   and fires `onOpenPreview` → the editor opens the `CompanyGuidelinesModal`,
   where the new field appears as its own section with the typed instruction as
-  its copy. `DraggableToggleList` owns the field list (order + toggle + label +
+  its copy. `ReorderableToggleList` owns the field list (order + toggle + label +
   guidelines + the add/adding state).
   **Only user-added blocks are removable (2026-07-07).** `addField` marks new
   rows `custom: true`; only those get `ToggleOptionChat`'s `onRemove` → the
@@ -154,7 +151,7 @@ The **Interview Kit editor** (`InterviewKitEditorPage`, Figma Agent 2.0
 flows, and differs in content:
 
 - **Config panel**: "Interview kit Playbook" header (+ Saved) → **Interview
-  types** `AgentBlock` (open) — a `DraggableToggleList` of 7 rows (Screening
+  types** `AgentBlock` (open) — a `ReorderableToggleList` of 7 rows (Screening
   round / Technical / Behavioural / Leadership / Culture Add (off) / Roleplay
   · Presentation / Case) with the same drag / rename / add-field flow →
   **Scoring rubric** `AgentBlock` (**closed** by default, per Figma) — the DS
@@ -168,7 +165,7 @@ flows, and differs in content:
 - **Preview**: the `JobDescriptionWindow` **Interview plan** variant — hug
   rounds `SegmentedToggle` in the `toolbar` slot, `contentWidth={672}`,
   `InterviewPlanDoc` prose (h3 + `data-goal` lines + questions, word-reveal
-  via the shared `JobDescriptionDoc.module.css`) with `ScoringRubric` legends
+  via the DS `WordReveal`) with `ScoringRubric` legends
   under the two scored sections. Same phase machine as the job post (empty →
   thinking 4s → ready; panel edits regenerate with the 1.5s short pass).
 - **Cross-links beyond the static frame**: the preview's rubric legends mirror
@@ -245,7 +242,7 @@ flows, and differs in content:
   (`BLOCKS_LOADING_MS` 1500ms vs 4000ms for role picks) — the doc renders a
   `docBlocks` snapshot frozen when each generation completes, so live edits
   never mutate the visible doc mid-dissolve. The initial mount echo from
-  `DraggableToggleList.onItemsChange` is skipped via a ref comparison in
+  `ReorderableToggleList.onItemsChange` is skipped via a ref comparison in
   `onBlocksChange`.
 
 - **Make It Yours file upload (`onAddFile` in `PlaybookEditorPage`).** Clicking
@@ -261,7 +258,7 @@ flows, and differs in content:
   your company guidelines" + Approve + close) over a scrollable
   `GeneratedSection` stack, `ChatInput` footer ("Feel free to suggest any
   changes…."). **Built 1:1 from the live Job Post Blocks** via the `blocks` prop
-  (lifted out of `DraggableToggleList` through its `onItemsChange` callback into
+  (lifted out of `ReorderableToggleList` through its `onItemsChange` callback into
   the editor's `jobBlocks` state): same set, same order, same on/off. Content
   per section (precedence):
   - block **off** → muted-italic "This block is currently turned off."
@@ -288,7 +285,7 @@ flows, and differs in content:
   `THINK_MS` 1200ms, "Generating rules for …"), then its title + guidelines type
   out word-by-word (`WORD_MS` 13ms CSS per-word reveal, mirroring
   `JobDescriptionDoc`); **every other section is already visible (static)**. Set
-  from the add-field flow (`DraggableToggleList.onOpenPreview(label)`); Make It
+  from the add-field flow (`ReorderableToggleList.onOpenPreview(label)`); Make It
   Yours Send and Edit pass `null` → all static. Respects
   `prefers-reduced-motion`.
   **Approve** (`onApproveGuidelines`) closes the popup, flips Make It Yours to
@@ -313,7 +310,7 @@ flows, and differs in content:
 - **Deploy success toast (`PopupMessage`) + confetti.** After the overlay, the
   prototype shows the design-system `PopupMessage` card (Figma "Popup message"
   `590:2722`) — a success badge + "Success!" + message + close X — together with
-  a `Confetti` burst (`Confetti.tsx`). The confetti is a dependency-free
+  a `Confetti` burst (the DS `Confetti` component since 2026-07-14). The confetti is a dependency-free
   `<canvas>` overlay (`z-index` 1090 — BEHIND the toast (1100) so the card stays
   readable; click-through) that reads the brand-green palette from the design
   tokens at runtime (Emerald, Ocean, Forest, Leaf, Moss, Lime, Pistache, Pastel,

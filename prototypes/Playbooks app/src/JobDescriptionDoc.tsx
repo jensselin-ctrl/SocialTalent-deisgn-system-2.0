@@ -1,5 +1,5 @@
-import { type CSSProperties, type JSX } from "react";
-import styles from "./JobDescriptionDoc.module.css";
+import { type JSX } from "react";
+import { WordReveal, WordRevealBlock, WordRevealSequence } from "@design-system";
 
 /** One text block of the job description, in render order. */
 type Seg = { tag: "h3" | "h4" | "p" | "li"; text: string };
@@ -99,21 +99,15 @@ const customFieldSegs = (block: JobDocBlock): Seg[] => [
 ];
 
 /**
- * Renders the job description as real prose (h3/h4/p/ul·li) and reveals it
- * word-by-word with the ThinkingAgent emerald→lime shimmer: each word fades in
- * starting from the brand colour and settling to the text colour, so the
- * leading edge reads as a shimmer sweeping through the text.
+ * Renders the job description as real prose (h3/h4/p/ul·li) revealed with the
+ * design system's `WordReveal` — one `WordRevealSequence` across the whole
+ * document, so the emerald→lime edge sweeps continuously; list items reveal
+ * as whole `WordRevealBlock`s (the bullet never precedes its text).
  *
  * The document MIRRORS the Job Post Blocks panel via `blocks`: sections render
  * in panel order, only blocks that are toggled ON appear, and each section's
  * h3 title is the block's (possibly renamed) label.
- *
- * Reveal is pure CSS (one animation-delay per word, set at mount) — the whole
- * document lays out once, so the JobDescriptionWindow's ScrollArea never
- * recomputes mid-reveal. Respects prefers-reduced-motion (everything visible).
  */
-const wordCount = (text: string): number => text.split(/\s+/).filter(Boolean).length;
-
 export function JobDescriptionDoc({ blocks = DEFAULT_BLOCKS }: { blocks?: JobDocBlock[] }) {
   // Build the document from the live panel state: on-blocks only, panel order,
   // titles from the labels.
@@ -124,48 +118,32 @@ export function JobDescriptionDoc({ blocks = DEFAULT_BLOCKS }: { blocks?: JobDoc
     doc.push(...(SECTION_CONTENT[block.id] ?? customFieldSegs(block)));
   }
 
-  let wordIndex = 0;
-
-  // Prose (headings + paragraphs) reveal word-by-word.
-  const renderWords = (text: string): JSX.Element[] =>
-    text.split(/(\s+)/).map((token, k) => {
-      if (token === "" || /^\s+$/.test(token)) {
-        return <span key={k}>{token}</span>;
-      }
-      const i = wordIndex++;
-      return (
-        <span key={k} className={styles.word} style={{ "--i": i } as CSSProperties}>
-          {token}
-        </span>
-      );
-    });
-
   const out: JSX.Element[] = [];
   let i = 0;
   let key = 0;
   while (i < doc.length) {
     const seg = doc[i];
     if (seg.tag === "li") {
-      // List items reveal as whole blocks so the bullet and its text appear
-      // together (never an empty bullet before its text).
       const lis: JSX.Element[] = [];
       while (i < doc.length && doc[i].tag === "li") {
-        const start = wordIndex;
-        wordIndex += wordCount(doc[i].text);
         lis.push(
-          <li key={key++} className={styles.block} style={{ "--i": start } as CSSProperties}>
+          <WordRevealBlock key={key++} as="li">
             {doc[i].text}
-          </li>,
+          </WordRevealBlock>,
         );
         i++;
       }
       out.push(<ul key={key++}>{lis}</ul>);
     } else {
       const Tag = seg.tag;
-      out.push(<Tag key={key++}>{renderWords(seg.text)}</Tag>);
+      out.push(
+        <Tag key={key++}>
+          <WordReveal>{seg.text}</WordReveal>
+        </Tag>,
+      );
       i++;
     }
   }
 
-  return <>{out}</>;
+  return <WordRevealSequence>{out}</WordRevealSequence>;
 }

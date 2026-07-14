@@ -224,6 +224,10 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `RubricBlock` | ✓ | `Components/RubricBlock/Default`, `…/Scale`, `…/ScoreOnly` | `637:5159` ("Rubric block"; variant `637:5158`) |
 | `ScoringRubric` | ✓ | `Components/ScoringRubric/SingleRow`, `…/ZeroToTen`, `…/NoTitle` | `637:5400` ("Scoring Rubric" — "2-5" `637:5399` + "6-10" `637:5398`; composes `RubricBlock`) |
 | `Pill` | ✓ | `Components/Pill/Variants` | `674:3381` ("Pill" — variants neutral/brand/strong; frame pulled in DARK mode 2026-07-14, light values from codegen fallbacks) |
+| `WordReveal` (+ `WordRevealBlock`, `WordRevealSequence`) | ✓ | `Components/WordReveal/Document`, `…/SingleLine` | n/a — code-side motion, extracted from the Playbooks prototype 2026-07-14 |
+| `Cascade` | ✓ | `Components/Cascade/Basic`, `…/LoginWaterfall` | n/a — code-side motion, extracted from the login prototypes 2026-07-14 |
+| `Confetti` | ✓ | `Components/Confetti/DeployCelebration` | n/a — code-side celebration, extracted from the Playbooks prototype 2026-07-14 |
+| `ReorderableToggleList` | ✓ | `Components/ReorderableToggleList/JobPostBlocks` | add-field flows `605:2847` + `629:3253`; reorder itself is code-side (extracted from the Playbooks editors 2026-07-14) |
 | `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 
 ### Behaviour beyond Figma
@@ -848,6 +852,39 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   right tooltip with the full name — composed in the story, not baked into the
   component. Icons are passed via the `icon` prop, so the component is generic;
   the story's specific glyphs are illustrative.
+
+- **Motion/interaction components extracted from the prototypes (2026-07-14,
+  all code-side — no Figma specs).** Four behaviours that lived only in
+  `prototypes/` were promoted; the prototypes now consume them:
+  - **`WordReveal` / `WordRevealBlock` / `WordRevealSequence`** — per-word
+    brand-colour reveal sweep (emerald → settles to text colour; lime in dark),
+    pure CSS delays (default 8ms/word; `stepMs` prop — the guidelines modal
+    uses 13). `WordRevealSequence` shares ONE counter across a document so the
+    sweep runs continuously; children claim indices in render order (the
+    counter resets during provider render, so StrictMode double-renders are
+    safe). `WordRevealBlock` claims N indices and reveals as one unit (list
+    items, embedded rubric legends). Exports `countRevealWords` +
+    `wordRevealMs` for consumers that sequence UI after a reveal.
+  - **`Cascade`** — waterfall mount entrance: elements matching `selector`
+    (default direct children) drop from `fromY` (−60px) staggered `stepMs`
+    (60ms) apart in document order. Delays are assigned in a pre-paint layout
+    effect (no flash); remount (key change) replays. The login pages pass a
+    deeper selector reaching the leaves inside LoginBlock et al — the DOM-order
+    × 60ms result reproduces the old hand-authored delays exactly.
+  - **`Confetti`** — dependency-free canvas burst reading the 11 brand-green
+    tokens at runtime; decorative (`aria-hidden`), click-through, `zIndex`
+    prop (default 1090 = under the Playbooks toast at 1100). Skipped under
+    reduced-motion.
+  - **`ReorderableToggleList`** — the editors' drag-to-reorder
+    `ToggleOptionChat` list (commit-on-drop pointer drag, keyboard
+    Space/↑↓/Escape with aria-live announcements, rename/add-field/remove
+    flows; add-field per Figma `605:2847`/`629:3253`). The AgentBlock
+    `JobPost (draggable)` story keeps its own minimal controller as
+    documentation of the raw `dragHandleProps` contract.
+  All respect `prefers-reduced-motion`. Verified 2026-07-14: Storybook axe
+  clean, and the Playbooks app exercised end-to-end on the extracted
+  versions (login cascade → landing → editor → generation reveal → reorder)
+  with zero console errors.
 
 - **`SidebarItem` — `disabled` placeholder state (code-side, no Figma spec —
   added 2026-07-14 on user request).** A rail slot for a not-yet-available
