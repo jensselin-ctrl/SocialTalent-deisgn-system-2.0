@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type ElementType, type ReactNode } from "react";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../../Icons/icons.generated";
 import { TooltipTrigger, type TooltipPlacement } from "../Tooltip/TooltipTrigger";
@@ -28,6 +28,19 @@ export interface SidebarItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   tooltip?: ReactNode | null;
   /** Where the tooltip appears — `"right"` (Hover side) or `"top"` (Hover top). Defaults to `"right"`. */
   tooltipPlacement?: TooltipPlacement;
+  /**
+   * Element or component to render as. Defaults to `"button"`. Pass `"a"` or a
+   * router link (e.g. Next.js `Link`) together with `href` to make the item a
+   * real link — full anchor semantics (cmd-click, middle-click, aria) preserved.
+   * `type="button"` is only applied when rendering a native button.
+   */
+  as?: ElementType;
+  /**
+   * Link target, forwarded when `as` renders an anchor-like element. Always
+   * stripped while `disabled` (a disabled item never navigates) — placeholder
+   * slots should keep the default button rendering instead of a link.
+   */
+  href?: string;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -39,15 +52,21 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * hover/focus/selected. Two sizes — `normal` (40×34, 16px glyph) and `small`
  * (30×24, 14px glyph). Shows a `sm` tooltip (the existing `TooltipTrigger`) with
  * the label, placed to the right (Hover side) or on top (Hover top).
+ *
+ * Renders a `<button>` by default; pass `as` (+ `href`) to render a real link
+ * for router navigation — e.g. `<SidebarItem as={Link} href="/playbooks" …/>`.
  */
-export const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(function SidebarItem(
-  { icon, label, selected = false, size = "normal", disabled = false, tooltip, tooltipPlacement = "right", className, type = "button", onClick, ...rest },
+export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarItem(
+  { icon, label, selected = false, size = "normal", disabled = false, tooltip, tooltipPlacement = "right", className, type = "button", onClick, as, href, ...rest },
   ref,
 ) {
-  const button = (
-    <button
+  const Comp = (as ?? "button") as ElementType;
+  const isButton = Comp === "button";
+  const item = (
+    <Comp
       ref={ref}
-      type={type}
+      type={isButton ? type : undefined}
+      href={disabled ? undefined : href}
       className={clsx(
         styles.item,
         size === "small" && styles.small,
@@ -62,14 +81,14 @@ export const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(funct
       {...rest}
     >
       <Icon name={icon} size={size === "small" ? 14 : 16} className={styles.icon} decorative />
-    </button>
+    </Comp>
   );
 
-  if (tooltip === null) return button;
+  if (tooltip === null) return item;
 
   return (
     <TooltipTrigger content={tooltip ?? label} placement={tooltipPlacement} size="sm">
-      {button}
+      {item}
     </TooltipTrigger>
   );
 });

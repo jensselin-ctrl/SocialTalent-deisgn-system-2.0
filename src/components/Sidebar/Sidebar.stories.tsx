@@ -113,6 +113,21 @@ export const PlaceholderItem: Story = {
   ),
 };
 
+/**
+ * Items as real links (`as` + `href`) — the rail for apps that navigate with a
+ * router. Renders `<a>` (or a framework Link) instead of `<button>`: cmd-click,
+ * middle-click and `aria-current="page"` all behave like genuine anchors.
+ */
+export const LinkItems: Story = {
+  render: () => (
+    <Sidebar>
+      {NAV.map((n, i) => (
+        <SidebarItem key={n.id} as="a" href={`#${n.id}`} icon={n.icon} label={n.label} selected={i === 0} />
+      ))}
+    </Sidebar>
+  ),
+};
+
 /** All nav items with the first selected — hover any item to see its tooltip. */
 export const Static: Story = {
   render: () => (

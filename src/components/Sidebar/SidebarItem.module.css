@@ -11,6 +11,8 @@
   color: var(--button-ghost-text);
   cursor: pointer;
   transition: background-color 120ms ease;
+  /* Anchor rendering (`as` prop): kill the UA underline; icon-only content. */
+  text-decoration: none;
 }
 
 /* Small size (Figma "Size = Small" — 30×24, 8/4 padding, 14px glyph). */
