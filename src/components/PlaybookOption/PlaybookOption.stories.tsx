@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PlaybookOption } from "./PlaybookOption";
+import { Icon } from "../Icon/Icon";
+import { Pill } from "../Pill";
 
 const meta: Meta<typeof PlaybookOption> = {
   title: "Components/PlaybookOption",
@@ -11,7 +13,7 @@ const meta: Meta<typeof PlaybookOption> = {
     description: "Instantly produce market-ready job posts for any new intake or req raised.",
   },
   argTypes: {
-    variant: { control: "radio", options: ["featured", "small"] },
+    variant: { control: "radio", options: ["featured", "small", "connector"] },
     scheme: { control: "radio", options: [1, 2, 3] },
     icon: { control: "text" },
     title: { control: "text" },
@@ -71,6 +73,33 @@ export const SmallList: Story = {
       <PlaybookOption variant="small" icon="edit-pencil" title="Job post generator" description="Instantly produce market-ready job posts for any new intake or req raised." onClick={() => {}} />
       <PlaybookOption variant="small" icon="email" title="Outreach sequences" description="Draft multi-step candidate outreach in your tone of voice." onClick={() => {}} />
       <PlaybookOption variant="small" icon="content" title="Screening questions" description="Generate role-specific screening questions in seconds." onClick={() => {}} />
+    </main>
+  ),
+};
+
+/**
+ * Connector card (Figma "Connecters block" `678:3775` / hover `678:3781`,
+ * added 2026-07-15): the featured layout in the small-card colour family —
+ * white card, neutral badge, dark text — with a `footer` row composing a
+ * brand `Pill` ("Live") and 20px brand connector `Icon`s (Microsoft Teams,
+ * Zoom). Hover shifts the bg/badge a step darker and reveals the 24px arrow.
+ */
+export const Connector: Story = {
+  render: (args) => (
+    <main style={{ padding: 16, maxWidth: 310 }}>
+      <h1 style={headingStyle}>Connector (hover to reveal arrow)</h1>
+      <PlaybookOption
+        {...args}
+        variant="connector"
+        footer={
+          <>
+            <Pill variant="brand">Live</Pill>
+            <Icon name="microsoft-teams" size={20} decorative />
+            <Icon name="zoom" size={20} decorative />
+          </>
+        }
+        onClick={() => {}}
+      />
     </main>
   ),
 };

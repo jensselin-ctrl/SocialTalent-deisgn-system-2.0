@@ -69,6 +69,37 @@
   background-color: var(--card-icon-bg-hover);
 }
 
+/* ---------- Connector (Figma "Connecters block" 678:3775 / 678:3781) ----------
+   The featured geometry (column, 24px gap/padding, radius/xl) in the
+   small-card colour family. Hover bg: Figma binds the hover fill to
+   card/small/iconBg/default (#f3f3f2 light) — same light value as
+   card/small/bg/hover, which is used here instead so dark mode follows the
+   established small-card hover (forest), not the badge colour; see CLAUDE.md. */
+.connector {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7); /* 24px */
+  padding: var(--space-7); /* 24px */
+  border-radius: var(--radius-xl); /* 12px */
+  background-color: var(--card-small-bg);
+  color: var(--card-small-text);
+}
+
+.connector:hover,
+.connector:focus-visible {
+  background-color: var(--card-small-bg-hover);
+}
+
+.connector .badge {
+  background-color: var(--card-small-icon-bg);
+  color: var(--card-small-icon-fg);
+}
+
+.connector:hover .badge,
+.connector:focus-visible .badge {
+  background-color: var(--card-small-icon-bg-hover);
+}
+
 /* ---------- Small ---------- */
 .small {
   position: relative; /* anchors the hover arrow in the right padding zone */
@@ -128,6 +159,15 @@
   opacity: 1;
 }
 
+.connector .arrow {
+  color: var(--card-small-text);
+}
+
+.connector:hover .arrow,
+.connector:focus-visible .arrow {
+  opacity: 1;
+}
+
 /* Small-block hover arrow (Figma 523:719) — 12px arrow-right revealed top-right.
    Absolutely positioned in the right padding zone, so it adds no layout shift
    and never overlaps the text. */
@@ -153,9 +193,17 @@
   min-width: 0;
 }
 
-.featured .text {
+.featured .text,
+.connector .text {
   width: 100%;
   gap: var(--space-2); /* 4px */
+}
+
+/* Connector footer row (Figma 684:3875) — status Pill + 20px connector logos. */
+.footerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5); /* 16px */
 }
 
 .small .text {
@@ -163,18 +211,19 @@
   gap: var(--space-3); /* 8px — re-pulled 523:720 on 2026-07-14 (was 2px) */
 }
 
-/* Title + "Coming soon" pill on one line (Figma 675:3389) — pill hugs right. */
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3); /* 8px */
-  width: 100%;
+/* Coming-soon text stack (re-pulled 675:3389 on 2026-07-15): the pill sits
+   BELOW the description, left-aligned — outer column 16px gap, title/desc in
+   a nested 8px-gap column (was pill-beside-title on the first 07-14 read). */
+.small.comingSoon .text {
+  gap: var(--space-5); /* 16px */
 }
 
-.titleRow .title {
-  width: auto;
-  flex: 0 1 auto;
+.textInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3); /* 8px */
+  width: 100%;
 }
 
 /* ---------- Coming soon (small only, Figma 675:3389) ----------
@@ -200,13 +249,15 @@
   word-break: break-word;
 }
 
-.featured .title {
+.featured .title,
+.connector .title {
   font-size: var(--font-h6-size); /* 16 */
   line-height: var(--font-h6-lh); /* 22 */
   font-weight: var(--font-h6-weight); /* 600 */
 }
 
-.featured .desc {
+.featured .desc,
+.connector .desc {
   font-size: var(--font-body-sm-size); /* 14 */
   line-height: var(--font-body-sm-lh); /* 20 */
   font-weight: var(--font-body-sm-weight); /* 400 */

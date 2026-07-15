@@ -211,7 +211,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
-| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) |
+| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/Connector`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) + `678:3775`/`678:3781` ("Connecters block", added 2026-07-15) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
@@ -764,10 +764,32 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `accent/sm` has no font token, so the small title is composed from
   primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
 
+- **`PlaybookOption` — `connector` variant (Figma "Connecters block"
+  `678:3775` default / `678:3781` hover, added 2026-07-15).** The featured
+  geometry (310px example width, flex-col, 24px gap/padding, `radius/xl` 12,
+  44px badge circle with 20px glyph, hover-reveal 24px arrow) in the
+  **small-card colour family**: bg `card/small/bg/default` (white →
+  neutral-90), badge `card/small/iconBg/default` → `…/hover` on hover
+  (#f3f3f2 → #e2e2e2 light; moss → pistache dark), text `card/small/text`,
+  title heading/h6 + desc body/sm (featured sizes). A **`footer` prop**
+  renders a 16px-gap flex row below the text in both states — the Figma
+  block composes a brand `Pill` ("Live") + 20px brand `Icon`s
+  (`microsoft-teams`, `zoom`), so the story does too; the row is a slot,
+  not baked in (rendered for any variant when set). **Binding quirk:** Figma
+  binds the hover *card* fill to `card/small/iconBg/default` (#f3f3f2 light —
+  visually identical to `card/small/bg/hover` in light but resolves to MOSS
+  in dark, i.e. the badge colour); code uses `--card-small-bg-hover` instead
+  so dark hover follows the established small-card forest — flag to the
+  designer (see TODO). No new tokens. Verified vs Figma (geometry + all
+  colours, hover via :hover/:focus-visible, dark mode) + axe 0 violations.
+
 - **`PlaybookOption` — `comingSoon` state (Figma `675:3389`, small only,
-  added 2026-07-14).** A neutral `Pill` (composed — the Figma symbol nests the
-  Pill component) sits right of the title in a justify-between `titleRow`;
-  hover styles are pinned to resting values, the reveal arrow isn't rendered,
+  added 2026-07-14; layout re-pulled 2026-07-15).** A neutral `Pill`
+  (composed — the Figma symbol nests the Pill component) sits **below the
+  description, left-aligned** — the text column becomes 16px-gap with
+  title+desc in a nested 8px `textInner` column (the original 07-14 read had
+  the pill right of the title in a `titleRow`; the frame was re-authored).
+  Hover styles are pinned to resting values, the reveal arrow isn't rendered,
   and the card is inert via `aria-disabled` + click guard (same pattern as the
   SidebarItem placeholder — NOT the native `disabled` attribute). Pill copy
   overridable via `comingSoonLabel`. Same pull fixed drift on the small text
@@ -852,6 +874,26 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   right tooltip with the full name — composed in the story, not baked into the
   component. Icons are passed via the `icon` prop, so the component is generic;
   the story's specific glyphs are illustrative.
+  **2026-07-15 re-pull of `153:319`:** geometry + tokens all unchanged (64px
+  rail, 40/12 padding, 40px logo gap, 16px item gap, 40×34 items, ghost hover
+  `#EDEDED`, 34px Initials) — no component code change. The canonical rail
+  *content* changed: nav is now `playbook` (selected) / `lightning-bolt` /
+  `integrations` / `organisation` / `user`, and the footer is the avatar only
+  (the Agents/Settings ghost items are gone). Stories updated to mirror it.
+  Note the Figma "Sidebar options" variant type names ("Templates", "Search"…)
+  are STALE — icons are instance-swapped, so read the icon layers, not the
+  variant names, on future pulls. **Canonical labels** come from the hover
+  frame `153:119` tooltips (pulled 2026-07-15): playbook → "Playbooks",
+  lightning-bolt → "Automations", integrations → "Connect", organisation →
+  "Organisations", user → "Users"; the hover set also defines a sixth item —
+  audit-logs → "Audit logs" (variant "Settings") — not composed into the rail
+  frame, so it's not in the stories. **Icon colour variable:** the canonical
+  ghost CTA symbol (`142:1744`) binds the glyph to `color/button/ghost/text`
+  — exactly what `SidebarItem` uses (`--button-ghost-text`, ocean → white in
+  dark). Some swapped icon instances in `153:119` carry stray `icon/default` /
+  `brand/black` bindings — Figma inconsistencies, not the component's intent
+  (all three resolve near-black light / white dark anyway).
+  Verified both modes + axe 0 violations (Default + Static).
 
 - **Motion/interaction components extracted from the prototypes (2026-07-14,
   all code-side — no Figma specs).** Four behaviours that lived only in
@@ -965,6 +1007,17 @@ the next pull from Figma doesn't blow them away.
   Figma's "start" frame — and appears the moment the field becomes non-empty
   (the "entered" frame). The confirm field flips to error state with hint
   "Passwords do not match" the moment the two fields diverge.
+- **`LoginWelcomeImage` — default headline re-pulled 2026-07-15
+  (`406:1769`).** The copy is now three authored lines — "Building capacity. /
+  Stay compliant. / Hire consistently." (was "Finding the right candidate has
+  never been easier"). Shipped as the `headline` prop default with `\n`
+  breaks (the headline renders `white-space: pre-wrap`); all consumers use
+  the default, so they picked it up automatically. Everything else in the
+  frame is unchanged — the photo is the same bundled `Find_Talent.png`
+  (3701×2070 matches the Figma asset), and Figma's authored image crop
+  (left −386, 1566×876 in the 795 card) is exactly `object-fit: cover;
+  object-position: center`, which the code already uses. Position verified:
+  60px left/bottom, 635px wide, display/lg pear.
 - **`LoginWelcomeImage` — responsive headline at `<900px`.** The headline
   drops from `display/lg` (60/68) to `display/sm` (36/40) and switches from
   the fixed `width: 635px; left: 60px; bottom: 60px` to fluid
@@ -1356,6 +1409,12 @@ without credentials.
   the suite). Suggest re-pointing the dark text to neutral-10 `#E2E2E2`
   (≈5.8:1). Light mode passes (6.9:1). Code ships the Figma-authored values
   unchanged per the no-invented-values rule.
+- **Designer task (2026-07-15):** on the new "Connecters block"
+  (`678:3781`), the hover *card* fill is bound to `card/small/iconBg/default`
+  — same #f3f3f2 as `card/small/bg/hover` in light, but in dark it would
+  resolve to MOSS (the badge colour) instead of forest (the small-card hover).
+  Code ships `card/small/bg/hover`; re-bind the Figma hover fill to match (or
+  confirm moss is intended and update `PlaybookOption.module.css`).
 - **Designer task (2026-07-14):** add a Disabled/placeholder variant to the
   Figma ghost-button component (`152:15`) — code shipped one ahead of spec
   (glyph `icon/disabled` neutral-50, no hover fill, tooltip retained). Once

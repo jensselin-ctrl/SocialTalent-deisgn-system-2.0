@@ -22,28 +22,30 @@ export default meta;
 
 type Story = StoryObj<typeof Sidebar>;
 
+/*
+ * Mirrors the Figma "Sidebar agent" rail (153:319, re-pulled 2026-07-15).
+ * Labels are the canonical tooltip copy from the item hover frame (153:119):
+ * Playbooks / Automations / Connect / Organisations / Users (+ Audit logs,
+ * defined in the hover set but not composed into the rail frame).
+ */
 const NAV: { id: string; icon: IconName; label: string }[] = [
-  { id: "marketplace", icon: "home", label: "Playbook marketplace" },
-  { id: "editor", icon: "edit-pencil", label: "Playbook editor" },
-  { id: "campaigns", icon: "email", label: "Campaigns" },
-  { id: "data", icon: "content", label: "Data sources" },
-  { id: "integrations", icon: "integrations", label: "Integrations" },
+  { id: "playbooks", icon: "playbook", label: "Playbooks" },
+  { id: "automations", icon: "lightning-bolt", label: "Automations" },
+  { id: "connect", icon: "integrations", label: "Connect" },
+  { id: "organisations", icon: "organisation", label: "Organisations" },
+  { id: "users", icon: "user", label: "Users" },
 ];
 
 export const Default: Story = {
   render: () => {
     function Demo() {
-      const [active, setActive] = useState("marketplace");
+      const [active, setActive] = useState("playbooks");
       return (
         <Sidebar
           footer={
-            <>
-              <SidebarItem icon="ai-powered" label="Agents" onClick={() => {}} />
-              <SidebarItem icon="my-settings" label="Settings" onClick={() => {}} />
-              <TooltipTrigger content="Gavin Fogarty" placement="right" size="sm">
-                <Initials name="Gavin Fogarty" aria-label="Gavin Fogarty" tabIndex={0} role="button" />
-              </TooltipTrigger>
-            </>
+            <TooltipTrigger content="Gavin Fogarty" placement="right" size="sm">
+              <Initials name="Gavin Fogarty" aria-label="Gavin Fogarty" tabIndex={0} role="button" />
+            </TooltipTrigger>
           }
         >
           {NAV.map((n) => (
@@ -98,10 +100,10 @@ export const PlaceholderItem: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 48, alignItems: "flex-start" }}>
       <Sidebar>
-        <SidebarItem icon="home" label="Playbook marketplace" selected />
-        <SidebarItem icon="edit-pencil" label="Playbook editor" />
-        <SidebarItem icon="email" label="Campaigns" disabled tooltip="Campaigns — coming soon" />
-        <SidebarItem icon="content" label="Data sources" />
+        <SidebarItem icon="playbook" label="Playbooks" selected />
+        <SidebarItem icon="lightning-bolt" label="Automations" />
+        <SidebarItem icon="integrations" label="Connect" disabled tooltip="Connect — coming soon" />
+        <SidebarItem icon="organisation" label="Organisations" />
       </Sidebar>
       <div style={{ display: "flex", gap: 24, alignItems: "center", padding: 40 }}>
         <SidebarItem icon="add" label="Add item" disabled tooltip="Coming soon" />
@@ -116,13 +118,9 @@ export const Static: Story = {
   render: () => (
     <Sidebar
       footer={
-        <>
-          <SidebarItem icon="ai-powered" label="Agents" />
-          <SidebarItem icon="my-settings" label="Settings" />
-          <TooltipTrigger content="Gavin Fogarty" placement="right" size="sm">
-            <Initials name="Gavin Fogarty" aria-label="Gavin Fogarty" tabIndex={0} role="button" />
-          </TooltipTrigger>
-        </>
+        <TooltipTrigger content="Gavin Fogarty" placement="right" size="sm">
+          <Initials name="Gavin Fogarty" aria-label="Gavin Fogarty" tabIndex={0} role="button" />
+        </TooltipTrigger>
       }
     >
       {NAV.map((n, i) => (

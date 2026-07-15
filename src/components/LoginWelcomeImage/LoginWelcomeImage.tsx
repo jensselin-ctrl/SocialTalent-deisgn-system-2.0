@@ -3,7 +3,11 @@ import findTalent from "../../assets/Find_Talent.png";
 import styles from "./LoginWelcomeImage.module.css";
 
 export interface LoginWelcomeImageProps extends HTMLAttributes<HTMLDivElement> {
-  /** Headline overlaid on the image. Default matches Figma. */
+  /**
+   * Headline overlaid on the image. Renders with `white-space: pre-wrap`, so
+   * `\n` produces authored line breaks. Default matches Figma (re-pulled
+   * 2026-07-15 — three lines).
+   */
   headline?: string;
   /** Override the photo source. Defaults to the bundled Find_Talent.png. */
   imageSrc?: string;
@@ -23,7 +27,7 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 export const LoginWelcomeImage = forwardRef<HTMLDivElement, LoginWelcomeImageProps>(
   function LoginWelcomeImage(
     {
-      headline = "Finding the right candidate has never been easier",
+      headline = "Building capacity.\nStay compliant.\nHire consistently.",
       imageSrc = findTalent,
       imageAlt = "",
       className,
