@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type ElementType, type ReactNode } from "react";
 import { Icon } from "../Icon/Icon";
 import type { IconName } from "../../Icons/icons.generated";
 import { Pill } from "../Pill";
@@ -43,6 +43,18 @@ export interface PlaybookOptionProps extends Omit<ButtonHTMLAttributes<HTMLButto
    * `Icon`s (`microsoft-teams`, `zoom`, …). Rendered for any variant when set.
    */
   footer?: ReactNode;
+  /**
+   * Element or component to render as. Defaults to `"button"`. Pass `"a"` or a
+   * router link (e.g. Next.js `Link`) together with `href` to make the card a
+   * real link — full anchor semantics preserved. `type="button"` is only
+   * applied when rendering a native button. Same pattern as `SidebarItem`.
+   */
+  as?: ElementType;
+  /**
+   * Link target, forwarded when `as` renders an anchor-like element. Always
+   * stripped while `comingSoon` (an inert card never navigates).
+   */
+  href?: string;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -62,9 +74,11 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  *   connector logos; on hover the bg/badge shift a step darker and the arrow
  *   reveals top-right (Figma "Connecters block", added 2026-07-15).
  *
- * Renders as a `<button>`, so wire selection via `onClick`.
+ * Renders as a `<button>` by default — wire selection via `onClick`, or pass
+ * `as` (+ `href`) to render a real link for router navigation, e.g.
+ * `<PlaybookOption as={Link} href="/configure/job-post-writer" …/>`.
  */
-export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>(
+export const PlaybookOption = forwardRef<HTMLElement, PlaybookOptionProps>(
   function PlaybookOption(
     {
       variant = "featured",
@@ -78,11 +92,15 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
       className,
       type = "button",
       onClick,
+      as,
+      href,
       ...rest
     },
     ref,
   ) {
     const isComingSoon = variant === "small" && comingSoon;
+    const Comp = (as ?? "button") as ElementType;
+    const isButton = Comp === "button";
     // Featured badge glyph is 20px (44px circle); small is 16px (40px circle).
     const badge = (
       <span className={styles.badge}>
@@ -91,9 +109,10 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
     );
 
     return (
-      <button
+      <Comp
         ref={ref}
-        type={type}
+        type={isButton ? type : undefined}
+        href={isComingSoon ? undefined : href}
         className={clsx(
           styles.root,
           styles[variant],
@@ -133,7 +152,7 @@ export const PlaybookOption = forwardRef<HTMLButtonElement, PlaybookOptionProps>
         {variant === "small" && !isComingSoon && (
           <Icon name="arrow-right" size={12} className={styles.arrowSmall} decorative />
         )}
-      </button>
+      </Comp>
     );
   },
 );

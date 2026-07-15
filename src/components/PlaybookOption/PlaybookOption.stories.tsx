@@ -119,3 +119,20 @@ export const ComingSoon: Story = {
     </main>
   ),
 };
+
+/**
+ * Cards as real links (`as` + `href`) — for apps that navigate with a router.
+ * Renders `<a>` (or a framework Link) instead of `<button>`: cmd-click and
+ * middle-click behave like genuine anchors. `href` is stripped on a
+ * `comingSoon` card, which stays inert.
+ */
+export const LinkCards: Story = {
+  render: () => (
+    <main style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, maxWidth: 348 }}>
+      <h1 style={headingStyle}>Link cards</h1>
+      <PlaybookOption variant="featured" as="a" href="#job-post-generator" icon="edit-pencil" title="Job post generator" description="Instantly produce market-ready job posts for any new intake or req raised." />
+      <PlaybookOption variant="small" as="a" href="#screening-questions" icon="content" title="Screening questions" description="Generate role-specific screening questions in seconds." />
+      <PlaybookOption variant="small" as="a" href="#interview-planner" comingSoon icon="ai-powered" title="Interview planner" description="Build a structured interview plan for any role in minutes." />
+    </main>
+  ),
+};

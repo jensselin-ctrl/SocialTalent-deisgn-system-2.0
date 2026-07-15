@@ -6,6 +6,8 @@
   cursor: pointer;
   text-align: left;
   font-family: var(--font-sans);
+  /* Anchor rendering (`as` prop): kill the UA underline. */
+  text-decoration: none;
   transition: background-color 120ms ease;
 }
 
