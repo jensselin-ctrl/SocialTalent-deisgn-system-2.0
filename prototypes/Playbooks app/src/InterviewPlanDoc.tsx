@@ -1,6 +1,11 @@
 import { type CSSProperties, type JSX } from "react";
-import { ScoringRubric, type ScoringRubricItem } from "@design-system";
-import styles from "./JobDescriptionDoc.module.css";
+import {
+  ScoringRubric,
+  WordReveal,
+  WordRevealBlock,
+  WordRevealSequence,
+  type ScoringRubricItem,
+} from "@design-system";
 
 /**
  * The generated interview plan shown in the Interview Kit editor's preview
@@ -9,45 +14,31 @@ import styles from "./JobDescriptionDoc.module.css";
  * `<h3>` heading + `<p data-goal>` goal line + questions — with a
  * `ScoringRubric` legend under the sections that are scored.
  *
- * Reveals with the same pure-CSS word-by-word shimmer as `JobDescriptionDoc`
- * (shared `JobDescriptionDoc.module.css`); each rubric legend fades in as one
- * block at its place in the sequence. Respects prefers-reduced-motion.
+ * Reveals with the design system's `WordReveal` (one `WordRevealSequence`
+ * across the plan, same as `JobDescriptionDoc`); each rubric legend fades in
+ * as one `WordRevealBlock` at its place in the sequence.
  *
  * The rubric legend mirrors the Scoring rubric panel via `rubric` — renaming a
  * score or changing the number of options re-renders the legend. The prose is
  * fixed Figma content (any role/round shows the same plan — prototype).
  */
 export function InterviewPlanDoc({ rubric }: { rubric: ScoringRubricItem[] }) {
-  let wordIndex = 0;
+  const words = (text: string): JSX.Element => <WordReveal>{text}</WordReveal>;
 
-  const words = (text: string): JSX.Element[] =>
-    text.split(/(\s+)/).map((token, k) => {
-      if (token === "" || /^\s+$/.test(token)) return <span key={k}>{token}</span>;
-      const i = wordIndex++;
-      return (
-        <span key={k} className={styles.word} style={{ "--i": i } as CSSProperties}>
-          {token}
-        </span>
-      );
-    });
-
-  // The legend appears as one block at its position in the reveal; advancing
-  // the counter keeps the sections after it staggering in sequence.
-  const legend = () => {
-    const i = wordIndex;
-    wordIndex += 24;
-    return (
-      <div className={styles.block} style={{ "--i": i } as CSSProperties}>
-        {/* Overflow rows (scales past 5) start one column in — under "1". */}
-        <ScoringRubric items={rubric} overflowAlign={1} />
-      </div>
-    );
-  };
+  // The legend appears as one block at its position in the reveal; claiming 24
+  // indices keeps the sections after it staggering in sequence.
+  const legend = () => (
+    <WordRevealBlock words={24}>
+      {/* Overflow rows (scales past 5) start one column in — under "1". */}
+      <ScoringRubric items={rubric} overflowAlign={1} />
+    </WordRevealBlock>
+  );
 
   const sectionStack: CSSProperties = { display: "flex", flexDirection: "column", gap: 48 };
   const section: CSSProperties = { display: "flex", flexDirection: "column", gap: 24 };
 
   return (
+    <WordRevealSequence>
     <div style={sectionStack}>
       <div style={section}>
         <div>
@@ -126,5 +117,6 @@ export function InterviewPlanDoc({ rubric }: { rubric: ScoringRubricItem[] }) {
         </p>
       </div>
     </div>
+    </WordRevealSequence>
   );
 }

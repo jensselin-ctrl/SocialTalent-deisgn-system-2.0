@@ -209,9 +209,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `UploadStatus` | ✓ | `Components/UploadStatus/Playground`, `…/States`, `…/ProgressScale` | `503:1496` (Ready) + `503:1495` (Loading) |
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
-| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
+| `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
 | `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
-| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) |
+| `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
 | `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
@@ -223,6 +223,12 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PopupMessage` | ✓ | `Components/PopupMessage/Default`, `…/WithoutClose`, `…/CustomCopy` | `590:2722` ("Popup message" — composes `SuccessBadge` `590:2714` + text + close `590:1154`) |
 | `RubricBlock` | ✓ | `Components/RubricBlock/Default`, `…/Scale`, `…/ScoreOnly` | `637:5159` ("Rubric block"; variant `637:5158`) |
 | `ScoringRubric` | ✓ | `Components/ScoringRubric/SingleRow`, `…/ZeroToTen`, `…/NoTitle` | `637:5400` ("Scoring Rubric" — "2-5" `637:5399` + "6-10" `637:5398`; composes `RubricBlock`) |
+| `Pill` | ✓ | `Components/Pill/Variants` | `674:3381` ("Pill" — variants neutral/brand/strong; frame pulled in DARK mode 2026-07-14, light values from codegen fallbacks) |
+| `WordReveal` (+ `WordRevealBlock`, `WordRevealSequence`) | ✓ | `Components/WordReveal/Document`, `…/SingleLine` | n/a — code-side motion, extracted from the Playbooks prototype 2026-07-14 |
+| `Cascade` | ✓ | `Components/Cascade/Basic`, `…/LoginWaterfall` | n/a — code-side motion, extracted from the login prototypes 2026-07-14 |
+| `Confetti` | ✓ | `Components/Confetti/DeployCelebration` | n/a — code-side celebration, extracted from the Playbooks prototype 2026-07-14 |
+| `ReorderableToggleList` | ✓ | `Components/ReorderableToggleList/JobPostBlocks` | add-field flows `605:2847` + `629:3253`; reorder itself is code-side (extracted from the Playbooks editors 2026-07-14) |
+| `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 
 ### Behaviour beyond Figma
 
@@ -239,6 +245,22 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   symbol says "Candidate don't have this criteria" — the designer confirmed
   "doesn't" on 2026-07-08 and all story/prototype copy now uses it; update
   the Figma text when convenient.)
+
+- **`PageLoader` — full-page loading view (no Figma frame; added 2026-07-14).**
+  Centres a `LogoLoop` (`size="lg"` 40px default — the standalone-loop
+  convention — forwardable via `size`/`speed`) on `bg/default`, filling the
+  viewport (`min-height: 100dvh`, `100vh` fallback). Promoted from the
+  identical `LoadingPage` both prototypes hand-rolled; both now consume it
+  (their local `LoadingPage.module.css` files are deleted — note login-flow's
+  loader dropped 4xl → lg in the process, aligning it with the 2026-07-02
+  convention). A11y: root is `role="status"` with a visually-hidden `label`
+  (default "Loading") announced by screen readers; the logo itself is
+  decorative. `overlay` renders it `position: fixed; inset: 0; z-index: 1000`
+  over existing content (route transitions) instead of in-flow. Optional
+  `children` render under the logo (16px gap) for a short status line.
+  **Mode-aware with no new tokens** (dark bg → neutral-90 `#343432`,
+  verified). Verified: geometry/tokens in both modes + axe 0 violations on
+  all three stories.
 
 - **`SuccessBadge` — circular success badge (Figma "Cuccess component"
   `590:1938`; typo for "Success" corrected in the code).** A `button/primary/bg`
@@ -539,6 +561,13 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   added for the Playbooks landing page's "Close" section (Agent 2.0 file,
   frame `423:9305`). Registered via `npm run icons:generate` (144 icons).
 
+- **Icons `playbook` + `lightning-bolt` (2026-07-14).** Two new monochrome
+  60×60 SVGs (`#1D1D1B` → currentColor) dropped into `src/Icons/svg/` by the
+  user. The bolt file arrived as "Lighting bolt.svg" (typo) — renamed to
+  "Lightning bolt.svg" before generating so the icon name is `lightning-bolt`.
+  Registered via `npm run icons:generate` (146 icons); verified rendering in
+  the `Foundations/Icons` gallery.
+
 - **`PreviewHeader` — preview/output header bar (Figma "Header left and right
   blocks" `509:582`; restructured 2026-07-07).** One row, left region (leading
   eye icon + a **title/subtitle column** + optional `control` slot) and a right
@@ -735,6 +764,18 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `accent/sm` has no font token, so the small title is composed from
   primitives (`font-size-sm` / `18px` lh / `font-weight-demibold`).
 
+- **`PlaybookOption` — `comingSoon` state (Figma `675:3389`, small only,
+  added 2026-07-14).** A neutral `Pill` (composed — the Figma symbol nests the
+  Pill component) sits right of the title in a justify-between `titleRow`;
+  hover styles are pinned to resting values, the reveal arrow isn't rendered,
+  and the card is inert via `aria-disabled` + click guard (same pattern as the
+  SidebarItem placeholder — NOT the native `disabled` attribute). Pill copy
+  overridable via `comingSoonLabel`. Same pull fixed drift on the small text
+  column: title↔description gap is `space/3` **8px** per `523:720` (code had
+  2px from the original read). Verified both modes + axe clean (light; dark
+  inherits the known neutral-pill contrast task). Story
+  `Components/PlaybookOption/ComingSoon`.
+
 - **`ToggleOptionChat` — reorderable toggle row composing `Toggle`.** Mirrors
   the Figma "Toggle option chat" (`475:1130`): bordered white card (0.5px
   `border/default`, radius/lg, `12/16/12/8` padding) with a `drag` handle
@@ -811,6 +852,54 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   right tooltip with the full name — composed in the story, not baked into the
   component. Icons are passed via the `icon` prop, so the component is generic;
   the story's specific glyphs are illustrative.
+
+- **Motion/interaction components extracted from the prototypes (2026-07-14,
+  all code-side — no Figma specs).** Four behaviours that lived only in
+  `prototypes/` were promoted; the prototypes now consume them:
+  - **`WordReveal` / `WordRevealBlock` / `WordRevealSequence`** — per-word
+    brand-colour reveal sweep (emerald → settles to text colour; lime in dark),
+    pure CSS delays (default 8ms/word; `stepMs` prop — the guidelines modal
+    uses 13). `WordRevealSequence` shares ONE counter across a document so the
+    sweep runs continuously; children claim indices in render order (the
+    counter resets during provider render, so StrictMode double-renders are
+    safe). `WordRevealBlock` claims N indices and reveals as one unit (list
+    items, embedded rubric legends). Exports `countRevealWords` +
+    `wordRevealMs` for consumers that sequence UI after a reveal.
+  - **`Cascade`** — waterfall mount entrance: elements matching `selector`
+    (default direct children) drop from `fromY` (−60px) staggered `stepMs`
+    (60ms) apart in document order. Delays are assigned in a pre-paint layout
+    effect (no flash); remount (key change) replays. The login pages pass a
+    deeper selector reaching the leaves inside LoginBlock et al — the DOM-order
+    × 60ms result reproduces the old hand-authored delays exactly.
+  - **`Confetti`** — dependency-free canvas burst reading the 11 brand-green
+    tokens at runtime; decorative (`aria-hidden`), click-through, `zIndex`
+    prop (default 1090 = under the Playbooks toast at 1100). Skipped under
+    reduced-motion.
+  - **`ReorderableToggleList`** — the editors' drag-to-reorder
+    `ToggleOptionChat` list (commit-on-drop pointer drag, keyboard
+    Space/↑↓/Escape with aria-live announcements, rename/add-field/remove
+    flows; add-field per Figma `605:2847`/`629:3253`). The AgentBlock
+    `JobPost (draggable)` story keeps its own minimal controller as
+    documentation of the raw `dragHandleProps` contract.
+  All respect `prefers-reduced-motion`. Verified 2026-07-14: Storybook axe
+  clean, and the Playbooks app exercised end-to-end on the extracted
+  versions (login cascade → landing → editor → generation reveal → reorder)
+  with zero console errors.
+
+- **`SidebarItem` — `disabled` placeholder state (code-side, no Figma spec —
+  added 2026-07-14 on user request).** A rail slot for a not-yet-available
+  page: glyph → `icon/disabled` (`--color-icon-disabled`, neutral-50 — no dark
+  override, per the token), no hover fill (bg pinned to `button/ghost/bg`),
+  `cursor: default`, `selected`/`aria-current` ignored. Uses **`aria-disabled`
+  + an onClick guard, NOT the native `disabled` attribute** — a natively
+  disabled button swallows hover/focus events, which would kill the tooltip;
+  keeping them alive lets the tooltip explain the state (pass e.g.
+  `tooltip="Coming soon"`). The item stays keyboard-focusable (standard
+  aria-disabled pattern) and keeps the focus-visible fill as its focus
+  indicator. Story `Components/Sidebar/PlaceholderItem` — verified both modes
+  (glyph `#8A8A89` vs ocean/white enabled; hover shows tooltip, no fill) +
+  axe 0 violations. When the designer adds this state to the Figma ghost
+  button (`152:15`), re-pull and reconcile.
 
 - **`FileUploadCard` — composition of `UploadStatus` + `RemoveButton`.** The
   Figma "Document upload" component (`503:2333`) nests both smaller components,
@@ -1155,6 +1244,7 @@ without credentials.
    | `512:2129` | PlaybookOption featured hover  | light *or* dark (ditto) |
    | `523:720`  | PlaybookOption small           | light *or* dark (ditto) |
    | `523:719`  | PlaybookOption small hover     | light *or* dark (ditto) |
+   | `674:3381` | Pill (neutral/brand/strong)    | light *or* dark (current Figma mode — resolved DARK on 2026-07-14) |
 
    Skip node `12:2` — it's a page, not a frame, and the tool errors with
    "you need to select a layer first."
@@ -1259,6 +1349,18 @@ without credentials.
   were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
   dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
   the REST sync to confirm).
+- **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
+  AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`
+  `#545452` (neutral-75) is **4.21:1**; 12px body/xs text needs 4.5:1. Axe
+  flags it on `Components/Pill/Variants` in dark (the only axe violation in
+  the suite). Suggest re-pointing the dark text to neutral-10 `#E2E2E2`
+  (≈5.8:1). Light mode passes (6.9:1). Code ships the Figma-authored values
+  unchanged per the no-invented-values rule.
+- **Designer task (2026-07-14):** add a Disabled/placeholder variant to the
+  Figma ghost-button component (`152:15`) — code shipped one ahead of spec
+  (glyph `icon/disabled` neutral-50, no hover fill, tooltip retained). Once
+  it exists in Figma, re-pull and reconcile the code state with the authored
+  values.
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.

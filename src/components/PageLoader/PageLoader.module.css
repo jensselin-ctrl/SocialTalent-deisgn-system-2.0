@@ -1,0 +1,31 @@
+/* Centred full-viewport loading view on the page-default surface. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5); /* 16 — only visible when children are passed */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg-default);
+}
+
+/* Overlay mode — covers the viewport above existing content. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  z-index: 1000;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

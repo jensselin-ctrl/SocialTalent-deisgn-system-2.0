@@ -1,10 +1,16 @@
 import { useState } from "react";
 import {
+  Cascade,
   ForgotPasswordBlock,
   LoginBlock,
   LoginPageFooter,
   LoginWelcomeImage,
 } from "@design-system";
+
+/** Reaches the leaves inside LoginBlock / ForgotPasswordBlock /
+ *  CreatePasswordBlock so the DS Cascade waterfalls them in DOM order. */
+export const LOGIN_CASCADE_SELECTOR =
+  ":scope > * > h1, :scope > * > form > *, :scope > * > a, :scope > * > p, :scope > * > div > *, :scope > * > button";
 import styles from "./LoginPage.module.css";
 
 interface LoginPageProps {
@@ -40,8 +46,9 @@ export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProp
   return (
     <div className={styles.page}>
       <div className={styles.leftColumn}>
-        <div
+        <Cascade
           className={`${styles.blockSlot} ${leaving ? styles.leaving : ""}`}
+          selector={LOGIN_CASCADE_SELECTOR}
           key={block}
         >
           {block === "login" ? (
@@ -57,7 +64,7 @@ export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProp
               onGoBack={() => swapTo("login")}
             />
           )}
-        </div>
+        </Cascade>
         <div className={styles.footerSlot}>
           <LoginPageFooter />
         </div>

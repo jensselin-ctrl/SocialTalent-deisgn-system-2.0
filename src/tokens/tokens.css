@@ -226,8 +226,16 @@
   --color-button-stop-bg-hover: var(--color-status-stop-hover);
   --color-button-stop-text:     var(--color-brand-white);
 
-  --color-button-sleep-bg:   var(--color-neutral-10);
-  --color-button-sleep-text: var(--color-neutral-75);
+  --color-button-sleep-bg:   var(--color-neutral-2-5);
+  --color-button-sleep-text: var(--color-neutral-50);
+
+  /* ---------- Component: Pill ---------- */
+  --color-pill-neutral-bg:   var(--color-neutral-2-5);
+  --color-pill-neutral-text: var(--color-neutral-75);
+  --color-pill-brand-bg:     var(--color-brand-emerald);
+  --color-pill-brand-text:   var(--color-brand-white);
+  --color-pill-strong-bg:    var(--color-green-forest);
+  --color-pill-strong-text:  var(--color-brand-white);
 
   /* ---------- Component: Tooltip ---------- */
   --color-tooltip-bg:   var(--color-brand-ocean);
@@ -520,8 +528,18 @@
 
   /* Stop: same per Figma */
 
-  --color-button-sleep-bg:   var(--color-neutral-75);
-  --color-button-sleep-text: var(--color-neutral-10);
+  --color-button-sleep-bg: var(--color-neutral-75);
+  /* sleep/text: neutral-50 in BOTH modes (2026-07-14 pull) — inherits light */
+
+  /* ---------- Component: Pill (dark) ----------
+     Pulled live from 674:3381 with the frame in dark mode (2026-07-14).
+     Brand follows the primary-button pattern (emerald -> lime). */
+  --color-pill-neutral-bg:   var(--color-neutral-75);
+  --color-pill-neutral-text: var(--color-neutral-25);
+  --color-pill-brand-bg:     var(--color-green-lime);
+  --color-pill-brand-text:   var(--color-brand-ocean);
+  --color-pill-strong-bg:    var(--color-green-pistache);
+  --color-pill-strong-text:  var(--color-brand-black);
 
   /* ---------- Component: Card / Playbook option (dark) ----------
      Verified 2026-07-02 by resolving the redesigned gradient-card symbols
@@ -659,7 +677,13 @@
     --color-button-ghost-bg-hover:       var(--color-green-forest);
     --color-button-ghost-text:           var(--color-brand-white);
     --color-button-sleep-bg:             var(--color-neutral-75);
-    --color-button-sleep-text:           var(--color-neutral-10);
+
+    --color-pill-neutral-bg:             var(--color-neutral-75);
+    --color-pill-neutral-text:           var(--color-neutral-25);
+    --color-pill-brand-bg:               var(--color-green-lime);
+    --color-pill-brand-text:             var(--color-brand-ocean);
+    --color-pill-strong-bg:              var(--color-green-pistache);
+    --color-pill-strong-text:            var(--color-brand-black);
 
     --color-card-icon-fg:             var(--color-brand-ocean);
     --color-card-icon-bg:             var(--color-green-lime);

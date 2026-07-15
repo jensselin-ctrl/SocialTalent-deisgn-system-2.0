@@ -74,3 +74,19 @@ export const SmallList: Story = {
     </main>
   ),
 };
+
+/**
+ * "Coming soon" state (Figma `675:3389`, small only): a neutral Pill sits
+ * right of the title, hover changes nothing, no reveal arrow, clicks are
+ * blocked (`aria-disabled`). Shown here in a list between live options.
+ */
+export const ComingSoon: Story = {
+  render: () => (
+    <main style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, maxWidth: 348 }}>
+      <h1 style={headingStyle}>Coming soon</h1>
+      <PlaybookOption variant="small" icon="edit-pencil" title="Job post generator" description="Instantly produce market-ready job posts for any new intake or req raised." onClick={() => {}} />
+      <PlaybookOption variant="small" comingSoon icon="ai-powered" title="Interview planner" description="Build a structured interview plan for any role in minutes." />
+      <PlaybookOption variant="small" icon="content" title="Screening questions" description="Generate role-specific screening questions in seconds." onClick={() => {}} />
+    </main>
+  ),
+};

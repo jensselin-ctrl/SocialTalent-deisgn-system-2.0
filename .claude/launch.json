@@ -13,6 +13,19 @@
       "port": 6006
     },
     {
+      "name": "storybook-alt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "storybook",
+        "--",
+        "--no-open",
+        "-p",
+        "6016"
+      ],
+      "port": 6016
+    },
+    {
       "name": "playbooks-app",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

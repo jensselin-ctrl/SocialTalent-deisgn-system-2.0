@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Confetti,
+  ReorderableToggleList,
+  type ToggleBlock,
   Sidebar,
   SidebarItem,
   Initials,
@@ -16,9 +19,7 @@ import {
   type ChatAttachment,
 } from "@design-system";
 import type { Playbook } from "./playbooks.data";
-import { DraggableToggleList, type ToggleBlock } from "./DraggableToggleList";
 import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
-import { Confetti } from "./Confetti";
 import { JobDescriptionDoc } from "./JobDescriptionDoc";
 import styles from "./PlaybookEditorPage.module.css";
 
@@ -82,7 +83,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const uploadTimer = useRef<number | null>(null);
 
-  // Live Job Post Blocks (mirrored from DraggableToggleList) — the guidelines
+  // Live Job Post Blocks (mirrored from ReorderableToggleList) — the guidelines
   // preview AND the job-post preview both reflect this list (order, on/off,
   // renamed titles).
   const [jobBlocks, setJobBlocks] = useState<ToggleBlock[]>(() =>
@@ -302,7 +303,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
             info="Pick the blocks the Playbook should generate and reorder them as needed. Everything else stays unchanged in your ATS."
             defaultOpen
           >
-            <DraggableToggleList
+            <ReorderableToggleList
               className={styles.toggleList}
               initial={jobBlocks}
               onItemsChange={onBlocksChange}

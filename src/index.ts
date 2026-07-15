@@ -10,6 +10,9 @@ export type { LoginButtonProps, LoginProvider } from "./components/LoginButton";
 export { LogoLoop, LOGO_SIZES } from "./components/LogoLoop";
 export type { LogoLoopProps, LogoLoopHandle, LogoLoopSize } from "./components/LogoLoop";
 
+export { PageLoader } from "./components/PageLoader";
+export type { PageLoaderProps } from "./components/PageLoader";
+
 export { Tooltip, TooltipTrigger } from "./components/Tooltip";
 export type { TooltipProps, TooltipSize, TooltipTriggerProps, TooltipPlacement } from "./components/Tooltip";
 
@@ -146,6 +149,31 @@ export type { RubricBlockProps } from "./components/RubricBlock";
 
 export { ScoringRubric } from "./components/ScoringRubric";
 export type { ScoringRubricProps, ScoringRubricItem } from "./components/ScoringRubric";
+
+export { Pill } from "./components/Pill";
+export type { PillProps, PillVariant } from "./components/Pill";
+
+export { Cascade } from "./components/Cascade";
+export type { CascadeProps } from "./components/Cascade";
+
+export { Confetti } from "./components/Confetti";
+export type { ConfettiProps } from "./components/Confetti";
+
+export { ReorderableToggleList } from "./components/ReorderableToggleList";
+export type { ReorderableToggleListProps, ToggleBlock } from "./components/ReorderableToggleList";
+
+export {
+  WordReveal,
+  WordRevealBlock,
+  WordRevealSequence,
+  countRevealWords,
+  wordRevealMs,
+} from "./components/WordReveal";
+export type {
+  WordRevealProps,
+  WordRevealBlockProps,
+  WordRevealSequenceProps,
+} from "./components/WordReveal";
 
 export { tokens, cssVar } from "./tokens/tokens";
 export type {

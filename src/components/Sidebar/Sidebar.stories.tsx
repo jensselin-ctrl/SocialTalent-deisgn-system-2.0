@@ -87,6 +87,30 @@ export const GhostButtonSizes: Story = {
   ),
 };
 
+/**
+ * Disabled / placeholder item — a rail slot for a page that isn't available
+ * yet. The glyph renders in `icon/disabled` (neutral-50), hover shows no fill,
+ * clicks are blocked, but the tooltip still works so it can say why ("Coming
+ * soon"). Code-side state — no Figma spec yet; `aria-disabled` (not the native
+ * attribute) keeps the tooltip reachable by hover and keyboard focus.
+ */
+export const PlaceholderItem: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 48, alignItems: "flex-start" }}>
+      <Sidebar>
+        <SidebarItem icon="home" label="Playbook marketplace" selected />
+        <SidebarItem icon="edit-pencil" label="Playbook editor" />
+        <SidebarItem icon="email" label="Campaigns" disabled tooltip="Campaigns — coming soon" />
+        <SidebarItem icon="content" label="Data sources" />
+      </Sidebar>
+      <div style={{ display: "flex", gap: 24, alignItems: "center", padding: 40 }}>
+        <SidebarItem icon="add" label="Add item" disabled tooltip="Coming soon" />
+        <SidebarItem icon="add" label="Add item" size="small" disabled tooltip="Coming soon" />
+      </div>
+    </div>
+  ),
+};
+
 /** All nav items with the first selected — hover any item to see its tooltip. */
 export const Static: Story = {
   render: () => (

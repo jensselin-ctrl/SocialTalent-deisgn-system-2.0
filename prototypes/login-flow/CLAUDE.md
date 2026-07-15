@@ -24,8 +24,7 @@ src/
   LoginPage.tsx             Two-column layout + block-swap state machine (login ↔ forgot)
   LoginPage.module.css      Page grid, fluid column-gap, <900px stack breakpoint
   CreatePasswordPage.tsx    Reuses LoginPage's layout/CSS; renders CreatePasswordBlock
-  LoadingPage.tsx           Centered LogoLoop placeholder for "post-login"
-  LoadingPage.module.css
+  LoadingPage.tsx           Renders the DS `PageLoader` for "post-login" (2026-07-14 — was a hand-rolled centred LogoLoop)
   index.css                 Resets + base font/colour from design-system tokens
 ```
 
@@ -33,8 +32,10 @@ src/
 
 - **Login → loading transition.** Submitting a valid email + any password, OR
   clicking Continue with Google / Microsoft, swaps the view state to
-  `"loading"`, which renders `LoadingPage` (a centered `LogoLoop` at size
-  `"4xl"`, autoplay + loop). Invalid email keeps the user on the login page —
+  `"loading"`, which renders `LoadingPage` (the design-system `PageLoader` —
+  centred `LogoLoop` at the default `lg`/40px; was a hand-rolled `4xl` loop
+  until 2026-07-14, resized to match the standalone-loop convention).
+  Invalid email keeps the user on the login page —
   the validation logic itself lives inside the design-system `LoginBlock`
   component (see its CLAUDE.md note).
 - **Login ↔ Forgot-password in-page swap.** `LoginPage` owns a `block` state
@@ -65,10 +66,11 @@ src/
 
 ## Animations
 
-- **Login mount — waterfall cascade.** Each leaf inside the current block
-  falls from `translateY(-60px)` to `0` over 420ms with
-  `cubic-bezier(0.22, 1, 0.36, 1)` (smooth ease-out, no overshoot). Stagger
-  is 60ms between leaves. The selectors target two DOM shapes:
+- **Login mount — waterfall cascade (the DS `Cascade` since 2026-07-14).**
+  The block slot is wrapped in the design system's `Cascade` with
+  `LOGIN_CASCADE_SELECTOR` (exported from `LoginPage.tsx`); each leaf falls
+  from −60px over 420ms (`cubic-bezier(0.22, 1, 0.36, 1)`), 60ms apart in
+  DOM order — matching the old hand-authored delays exactly. Two shapes:
   - **LoginBlock**: title → email → password → submit → forgot → eula →
     google → microsoft (8 elements, total ~840ms).
   - **ForgotPasswordBlock**: title → email → request-button → go-back

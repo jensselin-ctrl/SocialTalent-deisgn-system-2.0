@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Confetti,
+  ReorderableToggleList,
+  type ToggleBlock,
   Sidebar,
   SidebarItem,
   Initials,
@@ -20,9 +23,7 @@ import {
   type ScoringRubricItem,
 } from "@design-system";
 import type { Playbook } from "./playbooks.data";
-import { DraggableToggleList, type ToggleBlock } from "./DraggableToggleList";
 import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
-import { Confetti } from "./Confetti";
 import { InterviewPlanDoc } from "./InterviewPlanDoc";
 import styles from "./PlaybookEditorPage.module.css";
 
@@ -179,7 +180,7 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const uploadTimer = useRef<number | null>(null);
 
-  // Live Interview types rows (mirrored from DraggableToggleList) — the
+  // Live Interview types rows (mirrored from ReorderableToggleList) — the
   // guidelines preview popup reflects this list (order, on/off, renames).
   const [kitBlocks, setKitBlocks] = useState<ToggleBlock[]>(() =>
     INTERVIEW_TYPES.map((b) => ({ ...b, id: b.label })),
@@ -414,7 +415,7 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
             info="Pick the interview types this Playbook should prepare kits for and reorder them as needed."
             defaultOpen
           >
-            <DraggableToggleList
+            <ReorderableToggleList
               className={styles.toggleList}
               initial={kitBlocks}
               onItemsChange={onBlocksChange}

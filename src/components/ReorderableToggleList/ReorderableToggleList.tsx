@@ -7,7 +7,10 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { ToggleOptionChat, ChatInput, Button, TooltipTrigger } from "@design-system";
+import { ToggleOptionChat } from "../ToggleOptionChat";
+import { ChatInput } from "../ChatInput";
+import { Button } from "../Button";
+import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
 
 export interface ToggleBlock {
   id: string;
@@ -21,7 +24,7 @@ export interface ToggleBlock {
   custom?: boolean;
 }
 
-export interface DraggableToggleListProps {
+export interface ReorderableToggleListProps {
   /** Initial rows (order + toggle state). The list owns ordering after mount. */
   initial: ToggleBlock[];
   /** Optional className on the list container. */
@@ -54,6 +57,8 @@ const srOnly: CSSProperties = {
 
 /**
  * Drag-to-reorder list of `ToggleOptionChat` rows — dependency-free.
+ * Extracted from the Playbooks editors (2026-07-14); covers the Figma
+ * add-new-field flows `605:2847` (Job post) + `629:3253` (Interview types).
  *
  * Pointer drag is "commit on drop": the array order is NOT changed mid-drag, so
  * the coordinate system stays stable (no oscillation/stick). The grabbed row
@@ -67,7 +72,7 @@ const srOnly: CSSProperties = {
  *
  * Keyboard: Space/Enter lifts, ↑/↓ move, Space/Enter drops, Escape reverts.
  */
-export function DraggableToggleList({ initial, className, onItemsChange, onOpenPreview }: DraggableToggleListProps) {
+export function ReorderableToggleList({ initial, className, onItemsChange, onOpenPreview }: ReorderableToggleListProps) {
   const [items, setItems] = useState<ToggleBlock[]>(initial);
   const [addingId, setAddingId] = useState<string | null>(null);
   const nextId = useRef(0);

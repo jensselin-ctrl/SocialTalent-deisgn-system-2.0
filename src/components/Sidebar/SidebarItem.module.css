@@ -29,6 +29,21 @@
   cursor: default;
 }
 
+/*
+ * Disabled / placeholder item — code-side state, no Figma spec yet (see
+ * CLAUDE.md). aria-disabled keeps hover/focus events alive for the tooltip,
+ * so the hover fill is explicitly cancelled here; focus-visible keeps its
+ * fill as the keyboard focus indicator.
+ */
+.item.disabled {
+  color: var(--color-icon-disabled);
+  cursor: default;
+}
+
+.item.disabled:hover {
+  background-color: var(--button-ghost-bg);
+}
+
 .icon {
   display: block;
   flex-shrink: 0;

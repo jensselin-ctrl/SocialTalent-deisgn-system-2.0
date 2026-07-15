@@ -160,7 +160,37 @@
 
 .small .text {
   flex: 1 0 0;
-  gap: var(--space-1); /* 2px */
+  gap: var(--space-3); /* 8px — re-pulled 523:720 on 2026-07-14 (was 2px) */
+}
+
+/* Title + "Coming soon" pill on one line (Figma 675:3389) — pill hugs right. */
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3); /* 8px */
+  width: 100%;
+}
+
+.titleRow .title {
+  width: auto;
+  flex: 0 1 auto;
+}
+
+/* ---------- Coming soon (small only, Figma 675:3389) ----------
+   Inert placeholder: resting colours are pinned so :hover changes nothing,
+   and the reveal arrow isn't rendered. Interactivity is blocked in the TSX
+   (aria-disabled + click guard). */
+.small.comingSoon {
+  cursor: default;
+}
+
+.small.comingSoon:hover {
+  background-color: var(--card-small-bg);
+}
+
+.small.comingSoon:hover .badge {
+  background-color: var(--card-small-icon-bg);
 }
 
 .title,

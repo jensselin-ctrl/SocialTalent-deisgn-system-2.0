@@ -1,0 +1,33 @@
+import { forwardRef, type HTMLAttributes } from "react";
+import styles from "./Pill.module.css";
+
+/** Visual emphasis of the pill (Figma "Pill" `674:3381`). */
+export type PillVariant = "neutral" | "brand" | "strong";
+
+export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
+  /**
+   * `neutral` — muted status (e.g. "Coming soon"); `brand` — highlighted
+   * (emerald, lime in dark); `strong` — high-emphasis (forest, pistache in
+   * dark). Defaults to `"neutral"`.
+   */
+  variant?: PillVariant;
+}
+
+const clsx = (...c: Array<string | false | null | undefined>) =>
+  c.filter(Boolean).join(" ");
+
+/**
+ * A small status pill (Figma `674:3381`): fully-rounded label with `body/xs`
+ * text and 8/2 padding, hugging its content. Purely presentational — pass the
+ * label as `children` ("Live", "Next", "Coming soon", …).
+ */
+export const Pill = forwardRef<HTMLSpanElement, PillProps>(function Pill(
+  { variant = "neutral", className, children, ...rest },
+  ref,
+) {
+  return (
+    <span ref={ref} className={clsx(styles.pill, styles[variant], className)} {...rest}>
+      {children}
+    </span>
+  );
+});
