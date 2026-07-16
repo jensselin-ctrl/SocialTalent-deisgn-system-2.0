@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Icon } from "../Icon";
-import { TooltipTrigger } from "../Tooltip";
+import { TooltipTrigger, type TooltipPlacement } from "../Tooltip";
 import styles from "./AgentBlock.module.css";
 
 export interface AgentBlockProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
@@ -16,6 +16,11 @@ export interface AgentBlockProps extends Omit<HTMLAttributes<HTMLElement>, "titl
   /** Optional info affordance — renders an `info` icon after the title that
    *  shows this content in a tooltip on hover/focus. Omit to hide the icon. */
   info?: ReactNode;
+  /** Where the info tooltip appears. Defaults to `"top"` (the Figma/story
+   *  default). The Tooltip has no viewport-collision logic, so pass `"right"`
+   *  when the block sits near the top of the viewport — a top-placed bubble
+   *  would render off-screen there. */
+  infoPlacement?: TooltipPlacement;
   /** Controlled open state. Omit for uncontrolled. */
   open?: boolean;
   defaultOpen?: boolean;
@@ -44,7 +49,7 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * nested interactives).
  */
 export const AgentBlock = forwardRef<HTMLElement, AgentBlockProps>(function AgentBlock(
-  { title, info, open: controlledOpen, defaultOpen, onOpenChange, children, footer, className, ...rest },
+  { title, info, infoPlacement = "top", open: controlledOpen, defaultOpen, onOpenChange, children, footer, className, ...rest },
   ref,
 ) {
   const reactId = useId();
@@ -74,7 +79,7 @@ export const AgentBlock = forwardRef<HTMLElement, AgentBlockProps>(function Agen
             {title}
           </button>
           {info != null && (
-            <TooltipTrigger content={info} placement="top" size="md">
+            <TooltipTrigger content={info} placement={infoPlacement} size="md">
               <button type="button" className={styles.infoButton} aria-label={`About ${title}`}>
                 <Icon name="info" size={16} decorative />
               </button>
