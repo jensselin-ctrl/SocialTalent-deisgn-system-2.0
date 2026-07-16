@@ -45,10 +45,11 @@
   box-shadow: var(--shadow-xs);
 }
 
-/* Focus / filled → focus (moss) stroke; disabled keeps the muted subtle border.
-   Figma 266:1116: "Focus editing" + "Filled" states are border/focus. */
-.field:focus-within,
-.field.filled:not(.disabled) {
+/* Focus → focus (moss) stroke; disabled keeps the muted subtle border.
+   Re-pulled 266:1116 on 2026-07-15: the moss stroke is now FOCUS-ONLY —
+   "State=Filled" (text entered, unfocused, 266:1164) went back to
+   border/default; only "Focus editing" (266:1181) keeps border/focus. */
+.field:focus-within {
   border-color: var(--color-border-focus);
 }
 

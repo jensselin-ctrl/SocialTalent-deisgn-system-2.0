@@ -230,6 +230,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `ReorderableToggleList` | ✓ | `Components/ReorderableToggleList/JobPostBlocks` | add-field flows `605:2847` + `629:3253`; reorder itself is code-side (extracted from the Playbooks editors 2026-07-14) |
 | `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 | `MessageBox` | ✓ | `Components/MessageBox/Default`, `…/Variations` | `696:3877` ("Message box", added 2026-07-15) |
+| `AgentBlockEditing` | ✓ | `Components/AgentBlockEditing/Default`, `…/NoTitleField`, `…/Interactive` | `697:4101` ("Agent block editing", added 2026-07-15; `editTitleInput` boolean → `showBlockTitle`) |
 
 ### Behaviour beyond Figma
 
@@ -394,27 +395,29 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   than flush + too thin against the rounded panel edge — matches Figma
   `501:2961` (verified: 4px thumb `#124035`, 8px inset, axe clean).
 
-- **Text-field strokes — resting `border/default` + focus/filled `border/focus`
-  (moss) (2026-06-17).** `SearchBar` (`431:1045`), `Input`/`Textarea`
-  (`266:1116`) and `ChatInput` (`330:1503`) all share one stroke rule in Figma:
-  **resting/empty = `border/default` `#E2E2E2`; focused OR has-content =
-  `border/focus` (moss `#659A7E`); disabled = `border/subtle` `#EDEDED`.**
-  Previously these used the darker `border/strong` `#545452` at rest and had **no
-  focus stroke at all** (the focus-state border was missed on the first pass —
-  it lives on the component, it is NOT the planned global focus *ring*). Now:
-  - The bordered element gets `:focus-within → border/focus` (CSS-only, covers
-    live focus), **plus** a content class so the stroke also turns moss when
-    **filled but unfocused** (this is what makes the static "has value" story
-    states match Figma): `SearchBar.filled` (from its `hasValue`),
-    `Input`/`Textarea` `.filled` (a non-invasive value observer — tracks
-    content without seizing control of the native input; preserves the
-    error=hint-only + disabled behaviours), `ChatInput.active`
-    (`hasText || recording || hasAttachments`).
-  - Disabled is guarded (`.filled:not(.disabled)`; disabled inputs can't be
-    `:focus-within`) so it keeps the muted subtle border.
-  - `SearchBar` typed-text colour stays `border/strong` `#545452` (that's text,
-    not stroke). Verified all four in Storybook (empty grey / focused MOSS /
-    filled MOSS / disabled subtle), typecheck clean.
+- **Text-field strokes (2026-06-17; `Input`/`Textarea` revised 2026-07-15).**
+  Base rule across the text fields: **resting/empty = `border/default`
+  `#E2E2E2`; disabled = `border/subtle` `#EDEDED`; the moss `border/focus`
+  (`#659A7E` light / leaf dark) marks the ACTIVE stroke** (it lives on the
+  component; it is NOT the planned global focus *ring*). When "active"
+  applies now differs by component, matching each Figma frame:
+  - **`Input`/`Textarea` (`266:1116`, re-pulled 2026-07-15): moss is
+    FOCUS-ONLY.** The designer re-bound "State=Filled" (text entered,
+    unfocused — `266:1164` small / `266:1127` large) back to
+    `border/default`; only the "Focus editing" states keep `border/focus`.
+    Code is plain `:focus-within` — the old `.filled` content-observer class
+    (a non-invasive value tracker added 2026-06-17 so static filled states
+    read moss) was DELETED from both components. Verified: filled+unfocused
+    `#E2E2E2`, focused `#659A7E`, blur reverts, disabled unchanged.
+  - **`SearchBar` (`431:1045`) + `ChatInput` (`330:1503`): unchanged** —
+    their frames still bind `border/focus` on the has-content states
+    (checked `431:1064` "TApplied" on 2026-07-15: still moss), so
+    `SearchBar.filled` (from `hasValue`) and `ChatInput.active`
+    (`hasText || recording || hasAttachments`) keep the moss stroke when
+    filled-but-unfocused. If the designer re-authors those frames the same
+    way, mirror the Input change there.
+  - `SearchBar` typed-text colour stays `border/strong` `#545452` (that's
+    text, not stroke).
 
 - **`SearchBar` — `fullWidth` prop + search-input hygiene.** `fullWidth` makes
   the bar fill its container (`display:flex; width:100%`) instead of the
@@ -798,6 +801,51 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   2px from the original read). Verified both modes + axe clean (light; dark
   inherits the known neutral-pill contrast task). Story
   `Components/PlaybookOption/ComingSoon`.
+
+- **`Textarea` — auto-grow + DS scrollbar (2026-07-15, designer request:
+  "grow with max height 300px, after that scrollbar is introduced").**
+  `compact`/`default` now auto-grow with content from their min-heights
+  (60/120) up to a **`maxHeight` prop (default 300)**; past the cap the field
+  stops extending and the content scrolls behind the design-system
+  `ScrollArea` thumb (thin, forest `#124035`) instead of the native
+  scrollbar. Mechanics: every size now wraps the textarea in `ScrollArea`;
+  a `useLayoutEffect` + onChange resize pins the textarea's height to its
+  `scrollHeight` (min-height zeroed during measurement so deleting shrinks
+  the field back), the textarea itself is `overflow: hidden`, and the
+  ScrollArea VIEWPORT is what scrolls once the field's `--textarea-max-h`
+  cap clamps it. Growable sizes take the `extended`-style 4px right gutter
+  (the textarea re-adds 8px so text stays 12px from the edge and clear of
+  the thumb). This also FIXED `extended`: its DS thumb never actually
+  appeared before (nothing grew the inner textarea, so the native element
+  scrolled internally); now it tracks correctly. The textarea's `min-height:
+  100%` keeps click-anywhere-in-the-field focusing. `style` on `Textarea`
+  now lands on the root wrapper (was passed through to the native element
+  via rest — no consumer relied on it). Verified live: 120 → grows per line
+  → caps at 300 + thumb → shrinks back on delete; all sizes + extended
+  re-checked; axe 0 violations.
+
+- **`AgentBlockEditing` — block-editing panel (Figma "Agent block editing"
+  `697:4101`, added 2026-07-15).** The surface a `ToggleOptionChat` pencil
+  (`onEdit`) opens now that rows aren't inline-editable: a white `radius/xl`
+  card (40px padding + 40px gaps, fills its container — Figma shows 628px)
+  with a heading/h5 `title` + body/sm `description` (4px gap), an optional
+  "Block title" **`Input`** (`showBlockTitle`, the Figma `editTitleInput`
+  boolean — pass `false` for non-renamable blocks like Master instructions),
+  a "Custom instructions" **`Textarea`** (`size="default"` 120px min — the
+  fields are the same `266:1116` symbols the DS components implement), and a
+  right-aligned footer: ghost Cancel + primary "Add and preview" that sits in
+  the **sleep state via native `disabled`** until an input has been made in
+  EITHER field — active means a value differs from its seeded default, so
+  the CTA wakes on a title-only edit, and reverting both fields puts it back
+  to sleep (per the designer 2026-07-15; this is also why the Figma mock
+  shows a filled "About the role" with the CTA still asleep).
+  `onSubmit({blockTitle, instructions})` / `onCancel`; all copy overridable. Pure composition — no
+  new tokens, no new CSS values beyond layout. (The seeded "About the role"
+  input rests on `border/default`, matching the mock — the same-day
+  `Input`/`Textarea` focus-only stroke change; see the text-field strokes
+  bullet.) Verified vs Figma (628 card,
+  40/40, sleep CTA `#F3F3F2`/`#8A8A89` → emerald once valid, 42px input,
+  120px textarea) in both modes + axe 0 violations on all three stories.
 
 - **`AgentBlock` — 2026-07-15 re-pull of `488:1325`: five types, pinned
   Master row, new Model-and-data body.** The frame now has FIVE block types —

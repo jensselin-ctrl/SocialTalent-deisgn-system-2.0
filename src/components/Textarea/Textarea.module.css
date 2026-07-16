@@ -42,9 +42,19 @@
 }
 
 /* Size variants from Figma:
-   - compact: min 60px (266:1124 "Empty small")
-   - default: min 120px (266:1117, 266:1129, 266:1141 …)
-   - extended: fixed 300px with internal scrollbar (266:1134) */
+   - compact: min 60px (266:1124 "Empty small"), grows with content
+   - default: min 120px (266:1117, 266:1129, 266:1141 …), grows with content
+   - extended: fixed 300px with internal scrollbar (266:1134)
+   compact/default auto-grow up to `--textarea-max-h` (set from the
+   `maxHeight` prop, 300px default — per the designer 2026-07-15); past the
+   cap the ScrollArea viewport scrolls and the DS thumb appears. Their right
+   padding drops to 4px like `extended` so the thumb sits in a gutter clear
+   of the text (the textarea re-adds 8px, keeping text 12px from the edge). */
+.field.compact,
+.field.default {
+  max-height: var(--textarea-max-h, 300px);
+  padding-right: var(--space-2); /* 4px — scrollbar gutter */
+}
 .field.compact   { min-height: 60px;  }
 .field.default   { min-height: 120px; }
 .field.extended  {
@@ -52,10 +62,26 @@
   padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); /* reserve right gutter for the scrollbar */
 }
 
-/* Focus / filled → focus (moss) stroke; disabled keeps the muted subtle border.
-   Figma 266:1116: "Focus editing" + "Filled" large-area states are border/focus. */
-.field:focus-within,
-.field.filled:not(.disabled) {
+.field.compact .textarea,
+.field.default .textarea {
+  box-sizing: border-box;
+  padding-right: var(--space-3); /* 8px — text stays 12px from the field edge */
+}
+
+/* The ScrollArea wrapper fills the field; its viewport scrolls once the
+   auto-grown textarea outgrows the field's cap. */
+.scroll {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Focus → focus (moss) stroke; disabled keeps the muted subtle border.
+   Re-pulled 266:1116 on 2026-07-15: the moss stroke is now FOCUS-ONLY —
+   "State=Filled" (text entered, unfocused, 266:1127) went back to
+   border/default; only "Focus editing" states keep border/focus. */
+.field:focus-within {
   border-color: var(--color-border-focus);
 }
 
@@ -68,10 +94,15 @@
 /* ---------- Native textarea ---------- */
 
 .textarea {
-  flex: 1 1 0;
+  display: block;
   width: 100%;
   min-width: 0;
-  min-height: 0;
+  /* Fill the viewport so clicking anywhere in the field focuses the input;
+     zeroed during the auto-grow measurement (see Textarea.tsx resize). */
+  min-height: 100%;
+  /* Height is pinned to content by the auto-grow — the ScrollArea viewport
+     is what scrolls, so the textarea itself must never show a scrollbar. */
+  overflow: hidden;
   appearance: none;
   background: transparent;
   border: 0;

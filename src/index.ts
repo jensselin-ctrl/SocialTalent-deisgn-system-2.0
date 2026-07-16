@@ -147,6 +147,12 @@ export type { PopupMessageProps } from "./components/PopupMessage";
 export { MessageBox } from "./components/MessageBox";
 export type { MessageBoxProps } from "./components/MessageBox";
 
+export { AgentBlockEditing } from "./components/AgentBlockEditing";
+export type {
+  AgentBlockEditingProps,
+  AgentBlockEditingSubmit,
+} from "./components/AgentBlockEditing";
+
 export { RubricBlock } from "./components/RubricBlock";
 export type { RubricBlockProps } from "./components/RubricBlock";
 
