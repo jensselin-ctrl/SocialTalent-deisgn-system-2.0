@@ -85,6 +85,10 @@
   border-radius: var(--radius-xl); /* 12px */
   background-color: var(--card-small-bg);
   color: var(--card-small-text);
+  /* Fill the grid/flex cell so a row of cards reads as equal height
+     (Figma 580:8113: shorter instances are self-stretch). Inert outside a
+     stretching context — 100% of an auto parent resolves to auto. */
+  height: 100%;
 }
 
 .connector:hover,
@@ -206,6 +210,13 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-5); /* 16px */
+}
+
+/* Pin the footer to the card's bottom edge so footers align across a row of
+   stretched cards (Figma 580:8113: shorter instances justify-between). The
+   column gap still applies as the minimum distance on the tallest card. */
+.connector .footerRow {
+  margin-top: auto;
 }
 
 .small .text {
