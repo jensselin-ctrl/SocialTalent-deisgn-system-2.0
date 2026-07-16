@@ -1,12 +1,8 @@
 import {
   forwardRef,
-  useEffect,
   useId,
-  useRef,
-  useState,
   type ChangeEvent,
   type HTMLAttributes,
-  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import { Icon } from "../Icon/Icon";
@@ -16,7 +12,7 @@ import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
 import styles from "./ToggleOptionChat.module.css";
 
 export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
-  /** Row label (label/default). When `editable`, pass a string. */
+  /** Row label (label/default). */
   label: ReactNode;
   /** Controlled toggle state. Omit for uncontrolled. */
   checked?: boolean;
@@ -31,6 +27,12 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
    *  padding grows 8 → 16px (per the Figma "Scoring rubric" rows `632:4280`,
    *  which are px-16 — the 8px left padding only exists to hug the grip). */
   hideDragHandle?: boolean;
+  /** With `hideDragHandle`, keep the handle gutter instead: 40px left padding
+   *  (8 + 20px grip + 12px gap) so the label lines up with sibling rows that
+   *  have grips — the pinned "Master instructions" row in the Figma opened
+   *  Agent blocks (`488:1332` row `488:1339` is pl-40). No effect when the
+   *  handle is shown. */
+  keepHandleGutter?: boolean;
   /** Hide the `Toggle` switch (Figma "Scoring rubric" rows `632:4280` — label
    *  + edit pencil only). Defaults to `false`. */
   hideToggle?: boolean;
@@ -39,15 +41,13 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
    *  semantics (`role`, `tabIndex`, `aria-label`, `aria-hidden={undefined}`,
    *  pointer/key handlers) here to make it an operable reorder control. */
   dragHandleProps?: HTMLAttributes<HTMLSpanElement>;
-  /** Show an edit-pencil button that turns the title into an inline text field
-   *  (Figma "Toggle option chat" `475:1131`). Requires a string `label`. */
-  editable?: boolean;
-  /** Start in the inline-edit state (e.g. a freshly-added field — the Figma
-   *  "start typing" row). Requires `editable`. Defaults to `false`. */
-  defaultEditing?: boolean;
-  /** Fires when an inline title edit is committed (Enter or blur). */
-  onLabelChange?: (value: string) => void;
-  /** Accessible name + tooltip for the edit button. Defaults to `"Edit title"`. */
+  /** When set, renders the edit-pencil ghost button before the toggle (the
+   *  Figma `475:1131` pencil action) and fires on click. The row title is
+   *  static — what "edit" means (open a panel, chat, etc.) is the consumer's
+   *  call; the component no longer swaps the title for an inline input
+   *  (re-pulled 2026-07-15 — the typing variants were removed from Figma). */
+  onEdit?: () => void;
+  /** Accessible name + tooltip for the edit button. Defaults to `"Edit block"`. */
   editLabel?: string;
   /** When set, renders a small X `RemoveButton` after the toggle (the Figma
    *  `remove` variant, 2026-07-07 — "Remove file component" `631:2270`) and
@@ -62,13 +62,11 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 
 /**
  * A reorderable chat-option row. Mirrors the Figma "Toggle option chat"
- * (475:1130): bordered white card with a drag handle, a label, and the
- * `Toggle` switch on the right. The drag handle is a visual affordance — wire
- * actual drag-and-drop at the app level via `dragHandleProps`.
- *
- * With `editable` (Figma `475:1131`), an edit-pencil ghost button sits before
- * the toggle; clicking it turns the title into an inline text field (Enter or
- * blur commits, Escape cancels). Commits fire `onLabelChange`.
+ * (475:1130, re-pulled 2026-07-15): bordered white card with a drag handle, a
+ * static label, and an actions group — edit pencil (`onEdit`), the `Toggle`
+ * switch, and a remove X (`onRemove`), each rendered only when wired. The
+ * drag handle is a visual affordance — wire actual drag-and-drop at the app
+ * level via `dragHandleProps`.
  */
 export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps>(
   function ToggleOptionChat(
@@ -80,12 +78,11 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       disabled = false,
       id,
       hideDragHandle = false,
+      keepHandleGutter = false,
       hideToggle = false,
       dragHandleProps,
-      editable = false,
-      defaultEditing = false,
-      onLabelChange,
-      editLabel = "Edit title",
+      onEdit,
+      editLabel = "Edit block",
       onRemove,
       removeLabel = "Remove block",
       className,
@@ -96,96 +93,24 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
     const autoId = useId();
     const toggleId = id ?? autoId;
 
-    // Inline-title editing state (only used when `editable`). The committed
-    // title tracks the `label` prop but stays editable in place; external
-    // `label` changes re-seed it.
-    const labelStr = typeof label === "string" ? label : "";
-    const [title, setTitle] = useState(labelStr);
-    const lastLabel = useRef(labelStr);
-    if (labelStr !== lastLabel.current) {
-      lastLabel.current = labelStr;
-      setTitle(labelStr);
-    }
-    const [editing, setEditing] = useState(editable && defaultEditing);
-    const [draft, setDraft] = useState(labelStr);
-    const inputRef = useRef<HTMLInputElement>(null);
-    const cancelling = useRef(false);
-
-    // Focus the field and drop the caret at the end when editing begins.
-    useEffect(() => {
-      if (editing && inputRef.current) {
-        const el = inputRef.current;
-        el.focus();
-        const end = el.value.length;
-        el.setSelectionRange(end, end);
-      }
-    }, [editing]);
-
-    const startEditing = () => {
-      setDraft(title);
-      setEditing(true);
-    };
-    const commit = () => {
-      setEditing(false);
-      const next = draft.trim();
-      if (next && next !== title) {
-        setTitle(next);
-        onLabelChange?.(next);
-      }
-    };
-    const cancel = () => {
-      cancelling.current = true;
-      setEditing(false);
-      setDraft(title);
-    };
-    const handleBlur = () => {
-      if (cancelling.current) {
-        cancelling.current = false;
-        return;
-      }
-      commit();
-    };
-    const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        commit();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        cancel();
-      }
-    };
-
-    let titleContent: ReactNode;
-    if (editable && editing) {
-      titleContent = (
-        <input
-          ref={inputRef}
-          type="text"
-          className={styles.titleInput}
-          value={draft}
-          aria-label={editLabel}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onBlur={handleBlur}
-        />
-      );
-    } else if (editable) {
-      titleContent = <span className={styles.label}>{title}</span>;
-    } else if (hideToggle) {
-      // No toggle to point a <label htmlFor> at.
-      titleContent = <span className={styles.label}>{label}</span>;
-    } else {
-      titleContent = (
-        <label htmlFor={toggleId} className={styles.label}>
-          {label}
-        </label>
-      );
-    }
+    // With a visible toggle the title labels it (<label htmlFor>); without
+    // one there's nothing to label, so it's a plain <span>.
+    const titleContent = hideToggle ? (
+      <span className={styles.label}>{label}</span>
+    ) : (
+      <label htmlFor={toggleId} className={styles.label}>
+        {label}
+      </label>
+    );
 
     return (
       <div
         ref={ref}
-        className={clsx(styles.root, hideDragHandle && styles.noHandle, className)}
+        className={clsx(
+          styles.root,
+          hideDragHandle && (keepHandleGutter ? styles.noHandleGutter : styles.noHandle),
+          className,
+        )}
         {...rest}
       >
         <div className={styles.inner}>
@@ -202,13 +127,13 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
             <div className={styles.titleWrap}>{titleContent}</div>
           </div>
           <div className={styles.actions}>
-            {editable && (
+            {onEdit != null && (
               <TooltipTrigger content={editLabel} placement="top" size="sm">
                 <button
                   type="button"
                   className={styles.editButton}
                   aria-label={editLabel}
-                  onClick={startEditing}
+                  onClick={onEdit}
                 >
                   <Icon name="edit-pencil" size={14} decorative />
                 </button>
@@ -221,7 +146,6 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
                 defaultChecked={defaultChecked}
                 onChange={onChange}
                 disabled={disabled}
-                aria-label={editable ? title || editLabel : undefined}
               />
             )}
             {onRemove != null && (

@@ -10,12 +10,15 @@ export default meta;
 type Story = StoryObj<typeof ReorderableToggleList>;
 
 /**
- * The Job Post Blocks panel (Figma `605:2847`): drag the grip to reorder
- * (commit on drop — rows slide to open a gap at the live target), or focus a
- * grip and use Space/Enter to lift, ↑/↓ to move, Escape to revert; moves are
- * announced via aria-live. The edit pen renames a row in place. "Add field"
- * (+, bottom right) appends a row in edit mode and opens the per-field
- * guidelines input; only user-added rows get the remove X.
+ * The Job Post Blocks panel (Figma `605:2847`, re-pulled 2026-07-15): drag
+ * the grip to reorder (commit on drop — rows slide to open a gap at the live
+ * target), or focus a grip and use Space/Enter to lift, ↑/↓ to move, Escape
+ * to revert; moves are announced via aria-live. Rows are static — the pencil
+ * fires `onEditItem` (what editing means is the consumer's call). "Add field"
+ * (+, bottom right) appends a static "New block click to edit" row; only
+ * user-added rows get the remove X. The "Master instructions" row is
+ * `pinned` — no grip (gutter kept so labels align) and rows can't be moved
+ * above it.
  */
 export const JobPostBlocks: Story = {
   render: () => (
@@ -34,6 +37,7 @@ export const JobPostBlocks: Story = {
       <ReorderableToggleList
         className="story-rtl"
         initial={[
+          { id: "Master instructions", label: "Master instructions", on: true, pinned: true },
           { id: "About the company", label: "About the company", on: true },
           { id: "About the role", label: "About the role", on: true },
           { id: "Responsibilities", label: "Responsibilities", on: true },
@@ -41,6 +45,7 @@ export const JobPostBlocks: Story = {
           { id: "Preferred qualifications", label: "Preferred qualifications", on: false },
           { id: "Legal, data privacy and compliance", label: "Legal, data privacy and compliance", on: true },
         ]}
+        onEditItem={() => {}}
       />
       <style>{`.story-rtl { display: flex; flex-direction: column; gap: 4px; }`}</style>
     </main>

@@ -8,7 +8,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { ToggleOptionChat } from "../ToggleOptionChat";
-import { ChatInput } from "../ChatInput";
 import { Button } from "../Button";
 import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
 
@@ -16,12 +15,17 @@ export interface ToggleBlock {
   id: string;
   label: string;
   on: boolean;
-  /** Per-field guidelines typed when the block was added (shown as its section
-   *  copy in the guidelines preview). */
+  /** Per-field guidelines copy (shown as the block's section in the
+   *  guidelines preview). Carried as data — the list no longer collects it
+   *  (the add-field ChatInput was removed from Figma, re-pulled 2026-07-15). */
   guidelines?: string;
   /** True for user-added fields. Only custom blocks show the "Remove block" X —
    *  the default playbook blocks can be toggled off but not removed. */
   custom?: boolean;
+  /** Pinned row (the Figma "Master instructions" row in `488:1332` /
+   *  `629:3253`): no drag handle (gutter kept so the label aligns), cannot be
+   *  reordered, and other rows cannot be dropped above/onto its slot. */
+  pinned?: boolean;
 }
 
 export interface ReorderableToggleListProps {
@@ -29,19 +33,19 @@ export interface ReorderableToggleListProps {
   initial: ToggleBlock[];
   /** Optional className on the list container. */
   className?: string;
-  /** Notified whenever the rows change (reorder / toggle / rename / add), so a
+  /** Notified whenever the rows change (reorder / toggle / add / remove), so a
    *  parent can mirror the live list — e.g. the guidelines preview reflecting
    *  which blocks are on/off. */
   onItemsChange?: (items: ToggleBlock[]) => void;
-  /** Fired when a new field's guidelines are submitted (Enter in the per-field
-   *  ChatInput) — the consumer opens the guidelines preview so the new section
-   *  is visible. Passes the new field's label so only that section animates. */
-  onOpenPreview?: (newFieldLabel: string) => void;
+  /** When set, every row shows the edit pencil and clicking it fires this with
+   *  the row — what "edit" means (open a panel, chat, …) is the consumer's
+   *  call. The row title is static (Figma dropped the inline-input states,
+   *  re-pulled 2026-07-15). */
+  onEditItem?: (id: string, label: string) => void;
 }
 
-// Per-field guidelines placeholder shown while adding a new field (Figma 605:2847).
-const FIELD_GUIDELINES_PLACEHOLDER =
-  "Add guidelines to ensure every job post meets your company's standards on this field…";
+// Placeholder title for a freshly-added field (Figma 605:2847 / 629:3253).
+const NEW_BLOCK_LABEL = "New block click to edit";
 
 const srOnly: CSSProperties = {
   position: "absolute",
@@ -58,7 +62,10 @@ const srOnly: CSSProperties = {
 /**
  * Drag-to-reorder list of `ToggleOptionChat` rows — dependency-free.
  * Extracted from the Playbooks editors (2026-07-14); covers the Figma
- * add-new-field flows `605:2847` (Job post) + `629:3253` (Interview types).
+ * add-new-field flows `605:2847` (Job post) + `629:3253` (Interview types),
+ * re-pulled 2026-07-15: "Add" appends a static row titled "New block click
+ * to edit" (rows are no longer inline-editable and the per-field guidelines
+ * ChatInput is gone — wire row editing via `onEditItem`).
  *
  * Pointer drag is "commit on drop": the array order is NOT changed mid-drag, so
  * the coordinate system stays stable (no oscillation/stick). The grabbed row
@@ -72,9 +79,8 @@ const srOnly: CSSProperties = {
  *
  * Keyboard: Space/Enter lifts, ↑/↓ move, Space/Enter drops, Escape reverts.
  */
-export function ReorderableToggleList({ initial, className, onItemsChange, onOpenPreview }: ReorderableToggleListProps) {
+export function ReorderableToggleList({ initial, className, onItemsChange, onEditItem }: ReorderableToggleListProps) {
   const [items, setItems] = useState<ToggleBlock[]>(initial);
-  const [addingId, setAddingId] = useState<string | null>(null);
   const nextId = useRef(0);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragY, setDragY] = useState(0); // grabbed row's offset from its origin
@@ -105,20 +111,15 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onOpe
     });
   }, []);
 
-  const rename = useCallback((id: string, label: string) => {
-    setItems((prev) => prev.map((b) => (b.id === id ? { ...b, label } : b)));
-  }, []);
-
   const addField = () => {
     const id = `new-${nextId.current++}`;
-    setItems((prev) => [...prev, { id, label: "", on: true, custom: true }]);
-    setAddingId(id);
+    setItems((prev) => [...prev, { id, label: NEW_BLOCK_LABEL, on: true, custom: true }]);
+    setStatus(`${NEW_BLOCK_LABEL} added.`);
   };
 
   const removeField = (id: string) => {
     const removed = items.find((b) => b.id === id);
     setItems((prev) => prev.filter((b) => b.id !== id));
-    if (addingId === id) setAddingId(null);
     setStatus(`${removed?.label || "New field"} removed.`);
   };
 
@@ -160,6 +161,9 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onOpe
         if (ev.clientY < midpoints.current[i]) t = i;
         else break;
       }
+      // Pinned rows can't be displaced — walk the target back toward the
+      // origin until it lands on a reorderable slot.
+      while (t !== origin && items[t]?.pinned) t += t < origin ? 1 : -1;
       targetIndexRef.current = t;
       setTargetIndex(t);
     };
@@ -205,7 +209,7 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onOpe
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
       const to = e.key === "ArrowUp" ? index - 1 : index + 1;
-      if (to < 0 || to >= items.length) return;
+      if (to < 0 || to >= items.length || items[to].pinned) return;
       moveTo(id, to);
       setStatus(`${label} moved to position ${to + 1} of ${items.length}.`);
     } else if (e.key === "Escape") {
@@ -238,14 +242,14 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onOpe
         return (
           <ToggleOptionChat
             key={b.id}
-            editable
-            defaultEditing={b.id === addingId}
             label={b.label}
             checked={b.on}
+            hideDragHandle={b.pinned}
+            keepHandleGutter={b.pinned}
             onChange={(checked) =>
               setItems((prev) => prev.map((x) => (x.id === b.id ? { ...x, on: checked } : x)))
             }
-            onLabelChange={(label) => rename(b.id, label)}
+            onEdit={onEditItem ? () => onEditItem(b.id, b.label) : undefined}
             onRemove={b.custom ? () => removeField(b.id) : undefined}
             data-reorder-row={b.id}
             style={{
@@ -272,22 +276,6 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onOpe
           />
         );
       })}
-      {addingId && (
-        <ChatInput
-          hideRecord
-          placeholder={FIELD_GUIDELINES_PLACEHOLDER}
-          tooltips={{ add: "Add files" }}
-          onSend={(value) => {
-            const id = addingId;
-            const label = items.find((x) => x.id === id)?.label ?? "";
-            setItems((prev) =>
-              prev.map((x) => (x.id === id ? { ...x, guidelines: value } : x)),
-            );
-            setAddingId(null);
-            onOpenPreview?.(label);
-          }}
-        />
-      )}
       <div role="status" aria-live="polite" style={srOnly}>
         {status}
       </div>

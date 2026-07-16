@@ -15,6 +15,13 @@
   padding-left: var(--space-5);
 }
 
+/* Handle-less but gutter-aligned (keepHandleGutter) — 40px left padding
+   (8 + 20px grip + 12px gap) so the label lines up with gripped sibling rows;
+   the pinned "Master instructions" row (Figma 488:1339 is pl-40, space/9). */
+.root.noHandleGutter {
+  padding-left: var(--space-9);
+}
+
 .inner {
   display: flex;
   flex: 1 0 0;
@@ -27,11 +34,11 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--space-5); /* 16px */
+  gap: var(--space-4); /* 12px — re-pulled 475:1130 on 2026-07-15 (was 16px) */
   min-width: 0;
 }
 
-/* Title region — holds either the static label or the inline edit field. */
+/* Title region — holds the static label. */
 .titleWrap {
   display: flex;
   flex: 1 1 auto;
@@ -62,29 +69,7 @@
   cursor: pointer;
 }
 
-/* Inline title field (Figma "start typing" / "Typing" states) — same
-   label/default typography, borderless and transparent so it reads as the
-   title in place. */
-.titleInput {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: var(--font-label-default-size); /* 14 */
-  line-height: var(--font-label-default-lh); /* 18 */
-  font-weight: var(--font-label-default-weight); /* 500 */
-  color: var(--color-text-primary);
-  caret-color: var(--color-text-primary);
-}
-
-.titleInput:focus {
-  outline: none;
-}
-
-/* Right-side controls — edit pen + toggle, 12px apart (Figma space/4). */
+/* Right-side controls — edit pen + toggle + remove X, 12px apart (Figma space/4). */
 .actions {
   display: flex;
   flex-shrink: 0;

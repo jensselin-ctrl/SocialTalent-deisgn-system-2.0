@@ -307,7 +307,7 @@ export function PlaybookEditorPage({ onBack }: PlaybookEditorPageProps) {
               className={styles.toggleList}
               initial={jobBlocks}
               onItemsChange={onBlocksChange}
-              onOpenPreview={(label) => {
+              onEditItem={(_id, label) => {
                 setGuidelinesAnimateLabel(label);
                 setGuidelinesAnimateAll(false);
                 setGuidelinesOpen(true);

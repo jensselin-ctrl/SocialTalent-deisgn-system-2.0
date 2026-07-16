@@ -210,11 +210,11 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
-| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/Editable`, `…/Removable` | `475:1130` + `475:1131` (editable title — Default / start typing / Typing; `remove` variant → RemoveButton instance `631:2270`) |
+| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/EditAction`, `…/Removable` | `475:1130` + `475:1131` (re-authored 2026-07-15 — single Default variant, static title, `dragIcon`/`toggle`/`remove` booleans + pencil action; the inline-edit "start typing"/"Typing" states were removed; RemoveButton instance `631:2270`) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/Connector`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) + `678:3775`/`678:3781` ("Connecters block", added 2026-07-15) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
-| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData` (legacy), `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks" — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types (re-authored from Model & data 2026-07-08) + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks", re-pulled 2026-07-15 — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `696:3922` Model and data choice / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `696:3928` Model and data choice (body = `MessageBox`) + `494:958`/`503:2385`/`503:2475` Make it yours) |
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; the duplicate "Variant5" `640:2205` was removed from Figma 2026-07-08) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
@@ -229,6 +229,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `Confetti` | ✓ | `Components/Confetti/DeployCelebration` | n/a — code-side celebration, extracted from the Playbooks prototype 2026-07-14 |
 | `ReorderableToggleList` | ✓ | `Components/ReorderableToggleList/JobPostBlocks` | add-field flows `605:2847` + `629:3253`; reorder itself is code-side (extracted from the Playbooks editors 2026-07-14) |
 | `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
+| `MessageBox` | ✓ | `Components/MessageBox/Default`, `…/Variations` | `696:3877` ("Message box", added 2026-07-15) |
 
 ### Behaviour beyond Figma
 
@@ -798,10 +799,66 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   inherits the known neutral-pill contrast task). Story
   `Components/PlaybookOption/ComingSoon`.
 
-- **`ToggleOptionChat` — reorderable toggle row composing `Toggle`.** Mirrors
-  the Figma "Toggle option chat" (`475:1130`): bordered white card (0.5px
+- **`AgentBlock` — 2026-07-15 re-pull of `488:1325`: five types, pinned
+  Master row, new Model-and-data body.** The frame now has FIVE block types —
+  Job post ("Job post blocks customisation"), Interview types, Scoring
+  rubric, **Model and data choice** (back with new node ids `696:3922` closed
+  / `696:3928` opened — the body is a single full-width **`MessageBox`**, the
+  "Cara Anthropic" note; the legacy SearchBar + OptionList ModelAndData story
+  was replaced), and Make it yours (title now lowercase "Make it yours").
+  The opened Job post (`488:1332`) and both Interview-types opened states now
+  start with a **pinned "Master instructions" row** — no grip, but the label
+  stays aligned with gripped rows via a kept 40px gutter — and the plain
+  opened Job post includes the right-aligned "+" add button. Two component
+  additions support this:
+  - **`ToggleOptionChat.keepHandleGutter`** — with `hideDragHandle`, left
+    padding becomes 40px (8 + 20 grip + 12 gap; Figma row `488:1339` is
+    pl-40 `space/9`) instead of the 16px rubric-row default. Verified: 40px
+    computed, labels align with sibling rows.
+  - **`ReorderableToggleList` per-item `pinned`** — renders the row
+    handle-less + gutter-aligned, and the row can't be reordered NOR
+    displaced: keyboard moves onto a pinned slot are ignored and the
+    pointer-drag target index walks back toward the origin past pinned
+    slots. Verified: lift + ArrowUp against the pinned first row is blocked,
+    ArrowDown reorders normally.
+  All variant stories re-verified (axe 0 violations; JobPost + ModelAndData
+  + InterviewTypes + ReorderableToggleList checked live).
+
+- **`MessageBox` — subtle informational card (Figma "Message box" `696:3877`,
+  added 2026-07-15).** A `bg/subtle` surface (16px padding, `radius/lg` 8px,
+  4px gap) with an optional `title` (`label/default` Medium 14/18) over
+  `children` copy (`body/sm` Regular 14/20), both `text/primary`. Fills its
+  container (the Figma instance is a 286px example) — size from the consumer.
+  **Mode-aware with no new tokens** (dark: `bg/subtle` → brand-black
+  `#1D1D1B` on the neutral-90 page, white text — verified). Verified vs
+  Figma (286×~150, all values computed-match) + axe 0 violations both
+  stories. Purely presentational; no interactivity.
+
+- **`ToggleOptionChat` — reorderable toggle row composing `Toggle`
+  (re-authored in Figma 2026-07-15: NO LONGER AN INPUT).** Mirrors the Figma
+  "Toggle option chat" (`475:1130`): bordered white card (0.5px
   `border/default`, radius/lg, `12/16/12/8` padding) with a `drag` handle
-  (20px), a `label/default` label, and the existing `Toggle` on the right.
+  (20px), a **static** `label/default` label (12px gap to the handle — was
+  16px before the 07-15 re-pull), and the existing `Toggle` on the right.
+  **2026-07-15 re-pull of `475:1131`:** the inline-editing states ("start
+  typing" / "Typing") were REMOVED from Figma — the component set collapsed
+  to one Default variant with `dragIcon`/`toggle`/`remove` booleans and the
+  title is a plain text node. Code changes: `editable`/`defaultEditing`/
+  `onLabelChange` and the input-swap machinery are gone; the pencil is now an
+  action button rendered when **`onEdit`** is set (same pattern as
+  `onRemove`) — what "edit" means is the consumer's call. `editLabel`
+  default changed "Edit title" → **"Edit block"**. The add-field flows
+  (`605:2847` Job post / `629:3253` Interview types, re-pulled same day) now
+  append a **static row titled "New block click to edit"** with a remove X —
+  the per-field guidelines `ChatInput` is gone from both frames.
+  `ReorderableToggleList` followed: `onOpenPreview` was replaced by
+  **`onEditItem(id, label)`** (pencils render when set), add appends the
+  static placeholder row, and the ChatInput flow was deleted. The Playbooks
+  prototype wires `onEditItem` to open the guidelines preview (the old
+  onOpenPreview handler); the Interview-Kit rubric rows lost inline rename
+  (labels are now fixed to the seeded scale). Verified: stories + full
+  prototype flow (login → editor → pencil opens preview → add block) with
+  zero console errors, axe 0 violations.
   The `Toggle` renders its own label *after* the switch, so here the label is
   positioned on the left and linked to the toggle input via `htmlFor`/`id`
   (auto-generated with `useId`). The drag handle defaults to a visual affordance
@@ -813,22 +870,14 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `aria-hidden` element can't be focusable without tripping axe's
   `aria-hidden-focus`. Card is `width:100%` (Figma shows a fixed 400px example);
   `hideDragHandle` drops the grip.
-  **Editable title (Figma `475:1131`).** With `editable`, an edit-pencil ghost
-  button (the small "ghost hover with tooltip" CTA — 30×24, 14px glyph, ghost bg
-  → pear on hover/focus) sits before the toggle inside a 12px-gap `.actions`
-  group. Clicking it swaps the title for a borderless, transparent inline
-  `<input>` (same label/default typography, caret at end on open — the "Typing"
-  state; "start typing" is the empty variant). **Enter or blur commits** (fires
-  `onLabelChange(next)`, trims, ignores empty/unchanged); **Escape reverts** (a
-  `cancelling` ref suppresses the blur-commit the unmount would otherwise
-  trigger). The committed title tracks the `label` prop and re-seeds if `label`
-  changes externally. In editable mode the visible title is a `<span>` (not a
-  `<label htmlFor>`), so the `Toggle` gets an `aria-label` (the title) for its
-  accessible name; non-editable mode keeps the original `<label htmlFor>`.
-  `editLabel` sets the pen's tooltip + aria-label (default "Edit title").
-  `defaultEditing` starts the row in the edit state (for a freshly-added field —
-  the "start typing" row; requires `editable`).
-  Verified: focus/caret, Enter/blur commit, Escape revert, axe 0 violations.
+  **Edit pencil (Figma `475:1131` — inline editing REMOVED 2026-07-15, see
+  the re-pull note above).** With `onEdit`, an edit-pencil ghost button (the
+  small "ghost hover with tooltip" CTA — 30×24, 14px glyph, ghost bg → pear
+  on hover/focus) sits before the toggle inside a 12px-gap `.actions` group
+  and fires the callback on click. The title stays a static `<label htmlFor>`
+  (or `<span>` under `hideToggle`). `editLabel` sets the pen's tooltip +
+  aria-label (default "Edit block"). Story
+  `Components/ToggleOptionChat/EditAction`.
   **Remove variant (Figma `remove` boolean on `475:1131`, pulled 2026-07-07).**
   `onRemove` renders the existing `RemoveButton` (the Figma row nests the
   "Remove file component" symbol as instance `631:2270`) after the `Toggle` in
@@ -919,10 +968,13 @@ and fixed 4 real issues (unused imports + a useless regex escape in
     reduced-motion.
   - **`ReorderableToggleList`** — the editors' drag-to-reorder
     `ToggleOptionChat` list (commit-on-drop pointer drag, keyboard
-    Space/↑↓/Escape with aria-live announcements, rename/add-field/remove
-    flows; add-field per Figma `605:2847`/`629:3253`). The AgentBlock
-    `JobPost (draggable)` story keeps its own minimal controller as
-    documentation of the raw `dragHandleProps` contract.
+    Space/↑↓/Escape with aria-live announcements, add-field/remove flows;
+    add-field per Figma `605:2847`/`629:3253` — since the 2026-07-15 re-pull
+    it appends a static "New block click to edit" row and row editing goes
+    through `onEditItem`; the rename + guidelines-ChatInput flow was
+    removed). The AgentBlock `JobPost (draggable)` story keeps its own
+    minimal controller as documentation of the raw `dragHandleProps`
+    contract.
   All respect `prefers-reduced-motion`. Verified 2026-07-14: Storybook axe
   clean, and the Playbooks app exercised end-to-end on the extracted
   versions (login cascade → landing → editor → generation reveal → reorder)

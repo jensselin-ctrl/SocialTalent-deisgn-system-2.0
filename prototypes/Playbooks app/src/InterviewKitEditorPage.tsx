@@ -351,11 +351,6 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
     setRubricLabels(scaleLabels(n));
     regenerateIfShowing();
   };
-  const onRubricLabel = (i: number, next: string) => {
-    setRubricLabels((prev) => ({ ...prev, [i]: next }));
-    regenerateIfShowing();
-  };
-
   const onApproveGuidelines = () => {
     setGuidelinesOpen(false);
     setGuidelinesSaved(true);
@@ -419,7 +414,7 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
               className={styles.toggleList}
               initial={kitBlocks}
               onItemsChange={onBlocksChange}
-              onOpenPreview={(label) => {
+              onEditItem={(_id, label) => {
                 setGuidelinesAnimateLabel(label);
                 setGuidelinesAnimateAll(false);
                 setGuidelinesOpen(true);
@@ -463,9 +458,7 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
                   key={i}
                   hideDragHandle
                   hideToggle
-                  editable
                   label={rubricLabels[i] ?? String(i)}
-                  onLabelChange={(next) => onRubricLabel(i, next)}
                 />
               ))}
             </div>

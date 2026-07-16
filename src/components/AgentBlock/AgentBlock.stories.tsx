@@ -8,8 +8,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AgentBlock } from "./AgentBlock";
 import { ToggleOptionChat } from "../ToggleOptionChat";
-import { SearchBar } from "../SearchBar";
-import { OptionList, type OptionListSection } from "../OptionList";
+import { MessageBox } from "../MessageBox";
 import { ChatInput } from "../ChatInput";
 import { Button } from "../Button";
 import { Dropdown, type DropdownOption } from "../Dropdown";
@@ -43,54 +42,54 @@ const JOB_POST_BLOCKS = [
   { label: "Legal, data privacy and compliance", checked: true },
 ];
 
-const MODEL_SECTIONS: OptionListSection[] = [
-  {
-    title: "Data is processed within SocialTalent's infrastructure",
-    options: [
-      { value: "st-openai", label: "SocialTalent Models powered by OpenAI", icon: "openai" },
-      { value: "st-anthropic-1", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" },
-      { value: "st-anthropic-2", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" },
-      { value: "st-anthropic-3", label: "SocialTalent Models powered by Anthropic", icon: "anthropic" },
-    ],
-  },
-  {
-    title: "Your data stays in your environment and is processed there",
-    options: [
-      { value: "connect-openai", label: "Connect my OpenAI", icon: "openai" },
-      { value: "connect-anthropic", label: "Connect my Anthropic", icon: "anthropic" },
-    ],
-  },
-];
-
 const MAKE_IT_YOURS_PLACEHOLDER =
   "Add company guidelines to ensure every job post meets your company's standards…";
 
 /** Collapsed — every block type shares this header (title + info + chevron).
- *  The four closed variants on the Figma frame (2026-07-08): Job post
- *  `488:1326`, Interview types `494:734`, Scoring rubric ("Rubric optoins")
- *  `632:4266`, Make it yours `494:952` — same header, different titles. */
+ *  The five closed variants on the Figma frame (re-pulled 2026-07-15): Job
+ *  post `488:1326`, Interview types `494:734`, Scoring rubric ("Rubric
+ *  optoins") `632:4266`, Model and data choice `696:3922`, Make it yours
+ *  `494:952` — same header, different titles. */
 export const Closed: Story = {
   render: () => (
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." />
+        <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." />
         <AgentBlock title="Interview types" info="Pick which interview rounds the agent plans for." />
         <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." />
-        <AgentBlock title="Make It Yours" info="Add your own instructions and reference material." />
+        <AgentBlock title="Model and data choice" info="Choose which model processes your data, and where." />
+        <AgentBlock title="Make it yours" info="Add your own instructions and reference material." />
       </div>
     </Frame>
   ),
 };
 
-/** Job post — a reorderable list of ToggleOptionChat rows (4px apart). */
+/**
+ * Job post — opened (Figma `488:1332`, re-pulled 2026-07-15): a pinned
+ * "Master instructions" row (no grip, gutter-aligned via `keepHandleGutter`)
+ * over the reorderable blocks, every row with the pencil action, and the
+ * right-aligned "+" add button below the list.
+ */
 export const JobPost: Story = {
   render: () => (
     <Frame>
-      <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." defaultOpen>
+      <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." defaultOpen>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <ToggleOptionChat
+            hideDragHandle
+            keepHandleGutter
+            label="Master instructions"
+            defaultChecked
+            onEdit={() => {}}
+          />
           {JOB_POST_BLOCKS.map((b) => (
-            <ToggleOptionChat key={b.label} label={b.label} defaultChecked={b.checked} />
+            <ToggleOptionChat key={b.label} label={b.label} defaultChecked={b.checked} onEdit={() => {}} />
           ))}
+        </div>
+        <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)", width: "100%" }}>
+          <TooltipTrigger content="Add field" placement="top" size="sm">
+            <Button variant="ghost" size="md" iconOnly="add" aria-label="Add field" onClick={() => {}} />
+          </TooltipTrigger>
         </div>
       </AgentBlock>
     </Frame>
@@ -253,7 +252,7 @@ export const JobPostDraggable: Story = {
   name: "JobPost (draggable)",
   render: () => (
     <Frame>
-      <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." defaultOpen>
+      <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." defaultOpen>
         <DraggableJobPost initial={JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label }))} />
       </AgentBlock>
     </Frame>
@@ -261,54 +260,52 @@ export const JobPostDraggable: Story = {
 };
 
 /**
- * Job post — ADD NEW FIELD (Figma `605:2847`). The rows are the editable
- * `ToggleOptionChat` (click the pen to rename a field in place). The "Add field"
- * button appends a new row already in edit mode (the "start typing" state) and
- * reveals a guidelines `ChatInput` for that field; sending the guidelines closes
- * it. All state lives here in the consumer — AgentBlock just slots the body.
+ * Job post — ADD NEW FIELD (Figma `605:2847`, re-pulled 2026-07-15). Rows are
+ * static `ToggleOptionChat`s with the pencil action (`onEdit` — what editing
+ * means is the consumer's call; the inline-input states and the per-field
+ * guidelines `ChatInput` were removed from Figma). "Add field" appends a row
+ * titled "New block click to edit" with a remove X. All state lives here in
+ * the consumer — AgentBlock just slots the body.
  */
-const ADD_FIELD_PLACEHOLDER =
-  "Add guidelines to ensure every job post meets your company's standards on this field…";
+const NEW_BLOCK_LABEL = "New block click to edit";
 
 function JobPostAddFieldDemo() {
-  const [fields, setFields] = useState<JobBlock[]>(
+  const [fields, setFields] = useState<(JobBlock & { custom?: boolean })[]>(
     JOB_POST_BLOCKS.map((b) => ({ ...b, id: b.label })),
   );
-  const [addingId, setAddingId] = useState<string | null>(null);
   const nextId = useRef(0);
 
   const addField = () => {
     const id = `new-${nextId.current++}`;
-    setFields((prev) => [...prev, { id, label: "", checked: true }]);
-    setAddingId(id);
+    setFields((prev) => [...prev, { id, label: NEW_BLOCK_LABEL, checked: true, custom: true }]);
   };
 
   return (
-    <AgentBlock title="Job Post Blocks" info="Pick which sections the agent writes." defaultOpen>
+    <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." defaultOpen>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        <ToggleOptionChat
+          hideDragHandle
+          keepHandleGutter
+          label="Master instructions"
+          defaultChecked
+          onEdit={() => {}}
+        />
         {fields.map((f) => (
           <ToggleOptionChat
             key={f.id}
-            editable
-            defaultEditing={f.id === addingId}
             label={f.label}
             checked={f.checked}
             onChange={(checked) =>
               setFields((prev) => prev.map((x) => (x.id === f.id ? { ...x, checked } : x)))
             }
-            onLabelChange={(label) =>
-              setFields((prev) => prev.map((x) => (x.id === f.id ? { ...x, label } : x)))
+            onEdit={() => {}}
+            onRemove={
+              f.custom
+                ? () => setFields((prev) => prev.filter((x) => x.id !== f.id))
+                : undefined
             }
           />
         ))}
-        {addingId && (
-          <ChatInput
-            hideRecord
-            placeholder={ADD_FIELD_PLACEHOLDER}
-            tooltips={{ add: "Add files" }}
-            onSend={() => setAddingId(null)}
-          />
-        )}
       </div>
       {/* Figma `605:2861`: the + block is right-aligned with an extra 16px
           (space/5) right padding inside the card's 24px padding. */}
@@ -333,13 +330,13 @@ export const JobPostAddField: Story = {
 /**
  * Interview types (Figma `494:740` opened / `494:734` closed / `629:3253`
  * add-new-field — added 2026-07-08, re-authored from the old "Model & data"
- * symbol). Rows are the full `ToggleOptionChat` (drag handle + editable title
- * + toggle); the "+" ghost button appends a row in edit mode **with a remove
- * X** (the Figma add-field row `629:3429` nests the RemoveButton) and reveals
- * the guidelines `ChatInput` (`629:3430` — Figma reuses the job-post
- * guidelines copy verbatim). All list state lives here in the consumer.
+ * symbol; re-pulled 2026-07-15). Rows are the full `ToggleOptionChat` (drag
+ * handle + static title + pencil + toggle); the "+" ghost button appends a
+ * static "New block click to edit" row **with a remove X** — the inline-edit
+ * state and the guidelines `ChatInput` were removed from Figma. All list
+ * state lives here in the consumer.
  */
-type InterviewRow = { id: string; label: string; checked: boolean };
+type InterviewRow = { id: string; label: string; checked: boolean; custom?: boolean };
 
 const INTERVIEW_TYPES: InterviewRow[] = [
   { id: "screening", label: "Screening round", checked: true },
@@ -353,17 +350,14 @@ const INTERVIEW_TYPES: InterviewRow[] = [
 
 function InterviewTypesDemo() {
   const [rows, setRows] = useState<InterviewRow[]>(INTERVIEW_TYPES);
-  const [addingId, setAddingId] = useState<string | null>(null);
   const nextId = useRef(0);
 
   const addType = () => {
     const id = `new-${nextId.current++}`;
-    setRows((prev) => [...prev, { id, label: "", checked: true }]);
-    setAddingId(id);
+    setRows((prev) => [...prev, { id, label: NEW_BLOCK_LABEL, checked: true, custom: true }]);
   };
   const removeRow = (id: string) => {
     setRows((prev) => prev.filter((r) => r.id !== id));
-    if (addingId === id) setAddingId(null);
   };
 
   return (
@@ -373,30 +367,25 @@ function InterviewTypesDemo() {
       defaultOpen
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        <ToggleOptionChat
+          hideDragHandle
+          keepHandleGutter
+          label="Master instructions"
+          defaultChecked
+          onEdit={() => {}}
+        />
         {rows.map((r) => (
           <ToggleOptionChat
             key={r.id}
-            editable
-            defaultEditing={r.id === addingId}
             label={r.label}
             checked={r.checked}
             onChange={(checked) =>
               setRows((prev) => prev.map((x) => (x.id === r.id ? { ...x, checked } : x)))
             }
-            onLabelChange={(label) =>
-              setRows((prev) => prev.map((x) => (x.id === r.id ? { ...x, label } : x)))
-            }
-            onRemove={r.id === addingId ? () => removeRow(r.id) : undefined}
+            onEdit={() => {}}
+            onRemove={r.custom ? () => removeRow(r.id) : undefined}
           />
         ))}
-        {addingId && (
-          <ChatInput
-            hideRecord
-            placeholder={ADD_FIELD_PLACEHOLDER}
-            tooltips={{ add: "Add files" }}
-            onSend={() => setAddingId(null)}
-          />
-        )}
       </div>
       <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)" }}>
         <TooltipTrigger content="Add interview type" placement="top" size="sm">
@@ -425,9 +414,9 @@ export const InterviewTypes: Story = {
  * Scoring rubric (Figma "Rubric optoins" `632:4272` opened / `632:4266`
  * closed — added 2026-07-08). A "Select number of scoring options" row with
  * the hug rubric-selector `Dropdown` (`632:4067`), then one toggle-less
- * editable `ToggleOptionChat` row per score 0…N (`hideDragHandle` +
- * `hideToggle` — label + edit pencil only). Changing the selector grows or
- * trims the list; the score labels stay editable in place.
+ * `ToggleOptionChat` row per score 0…N (`hideDragHandle` + `hideToggle` —
+ * static label + pencil action only; inline editing was removed from the row
+ * component 2026-07-15). Changing the selector grows or trims the list.
  */
 const RUBRIC_SCORES: DropdownOption[] = Array.from({ length: 9 }, (_, i) => ({
   value: String(i + 2),
@@ -438,8 +427,8 @@ const RUBRIC_DEFAULT_LABELS = ["Non existing", "Poor", "Fair", "Good", "Great", 
 
 function ScoringRubricDemo() {
   const [count, setCount] = useState(5);
-  const [labels, setLabels] = useState<Record<number, string>>(() =>
-    Object.fromEntries(RUBRIC_DEFAULT_LABELS.map((l, i) => [i, `${i} ${l}`])),
+  const labels: Record<number, string> = Object.fromEntries(
+    RUBRIC_DEFAULT_LABELS.map((l, i) => [i, `${i} ${l}`]),
   );
 
   return (
@@ -474,9 +463,8 @@ function ScoringRubricDemo() {
             key={i}
             hideDragHandle
             hideToggle
-            editable
             label={labels[i] ?? String(i)}
-            onLabelChange={(next) => setLabels((prev) => ({ ...prev, [i]: next }))}
+            onEdit={() => {}}
           />
         ))}
       </div>
@@ -492,25 +480,24 @@ export const ScoringRubric: Story = {
   ),
 };
 
-/** Model & data choice — SearchBar + an inline OptionList of model options.
- *  **Legacy (2026-07-08):** the Figma symbol that specced this body
- *  (`494:740`) was re-authored into "Interview types"; Model & data no longer
- *  exists on the Agent blocks frame. Kept because the composition
- *  (SearchBar + OptionList) is still used by consumers. */
+/**
+ * Model and data choice (Figma `696:3922` closed / `696:3928` opened —
+ * re-added to the Agent blocks frame 2026-07-15 with a NEW body; the old
+ * SearchBar + OptionList composition it once specced was retired 2026-07-08).
+ * The body is a single full-width `MessageBox` (the "Cara Anthropic" note).
+ */
 export const ModelAndData: Story = {
   render: () => (
     <Frame>
       <AgentBlock
-        title="Model & Data Choice"
+        title="Model and data choice"
         info="Choose which model processes your data, and where."
         defaultOpen
       >
-        <SearchBar placeholder="Search for models" fullWidth />
-        <OptionList
-          aria-label="Model & data choice"
-          sections={MODEL_SECTIONS}
-          defaultValue="st-openai"
-        />
+        <MessageBox title="Cara Anthropic">
+          Playbooks run on your chosen model. Cara supplies the method — your data never leaves
+          your model provider.
+        </MessageBox>
       </AgentBlock>
     </Frame>
   ),
@@ -522,7 +509,7 @@ export const MakeItYours: Story = {
   render: () => (
     <Frame>
       <AgentBlock
-        title="Make It Yours"
+        title="Make it yours"
         info="Add your own instructions and reference material."
         defaultOpen
       >
@@ -537,7 +524,7 @@ export const MakeItYours: Story = {
 export const MakeItYoursFileUpload: Story = {
   render: () => (
     <Frame>
-      <AgentBlock title="Make It Yours" info="Add your own instructions and reference material." defaultOpen>
+      <AgentBlock title="Make it yours" info="Add your own instructions and reference material." defaultOpen>
         <ChatInput
           hideRecord
           defaultValue="Add these company guidelines"
@@ -558,7 +545,7 @@ export const MakeItYoursSaved: Story = {
   render: () => (
     <Frame>
       <AgentBlock
-        title="Make It Yours"
+        title="Make it yours"
         info="Add your own instructions and reference material."
         defaultOpen
         footer={

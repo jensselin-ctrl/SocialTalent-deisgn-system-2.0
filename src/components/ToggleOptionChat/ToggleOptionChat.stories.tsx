@@ -52,34 +52,36 @@ export const States: Story = {
 };
 
 /**
- * Editable title (Figma "Toggle option chat" `475:1131`). Click the edit pen to
- * turn the title into an inline text field — Enter or click-away commits,
- * Escape reverts. The committed value fires `onLabelChange`.
+ * Edit action (Figma "Toggle option chat" `475:1131`, re-pulled 2026-07-15).
+ * The title is static — the pencil is an action button that fires `onEdit`;
+ * what "edit" means (open a panel, chat, …) is the consumer's call. The
+ * inline-input states ("start typing" / "Typing") were removed from Figma.
  */
-export const Editable: Story = {
+export const EditAction: Story = {
   render: () => {
     function Demo() {
       const [items, setItems] = useState([
         { id: "legal", label: "Legal, data privacy and compliance", on: true },
         { id: "dei", label: "Diversity, equity and inclusion", on: false },
       ]);
+      const [lastEdited, setLastEdited] = useState<string | null>(null);
       return (
         <main style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <h1 style={headingStyle}>Editable title</h1>
+          <h1 style={headingStyle}>Edit action</h1>
           {items.map((o) => (
             <ToggleOptionChat
               key={o.id}
-              editable
               label={o.label}
               checked={o.on}
               onChange={(next) =>
                 setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, on: next } : p)))
               }
-              onLabelChange={(next) =>
-                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, label: next } : p)))
-              }
+              onEdit={() => setLastEdited(o.label)}
             />
           ))}
+          <p role="status" style={{ font: "var(--font-body-xs-size)/var(--font-body-xs-lh) var(--font-sans)", color: "var(--color-text-secondary)", margin: 0 }}>
+            {lastEdited ? `onEdit fired for: ${lastEdited}` : "Click a pencil to fire onEdit."}
+          </p>
         </main>
       );
     }
@@ -106,15 +108,12 @@ export const Removable: Story = {
           {items.map((o) => (
             <ToggleOptionChat
               key={o.id}
-              editable
               label={o.label}
               checked={o.on}
               onChange={(next) =>
                 setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, on: next } : p)))
               }
-              onLabelChange={(next) =>
-                setItems((prev) => prev.map((p) => (p.id === o.id ? { ...p, label: next } : p)))
-              }
+              onEdit={() => {}}
               onRemove={() => setItems((prev) => prev.filter((p) => p.id !== o.id))}
             />
           ))}

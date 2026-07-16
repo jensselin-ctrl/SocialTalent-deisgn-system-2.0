@@ -144,6 +144,9 @@ export type { SuccessBadgeProps } from "./components/SuccessBadge";
 export { PopupMessage } from "./components/PopupMessage";
 export type { PopupMessageProps } from "./components/PopupMessage";
 
+export { MessageBox } from "./components/MessageBox";
+export type { MessageBoxProps } from "./components/MessageBox";
+
 export { RubricBlock } from "./components/RubricBlock";
 export type { RubricBlockProps } from "./components/RubricBlock";
 
