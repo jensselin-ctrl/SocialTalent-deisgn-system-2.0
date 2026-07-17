@@ -27,6 +27,10 @@ export interface ThinkingAgentProps extends Omit<HTMLAttributes<HTMLDivElement>,
   typewriterSpeedMs?: number;
   /** Animate a gradient sweep across the label while active. Defaults to `true`. */
   shimmer?: boolean;
+  /** Render the small animated logo before the label. Defaults to `true`; pass
+   *  `false` when the consumer already shows its own logo (e.g. PageLoader's
+   *  statusText line under the big loop). */
+  logo?: boolean;
   /** Type the label out character by character. Defaults to `true` when `tasks` is provided,
    *  `false` for a static `label`. */
   typewriter?: boolean;
@@ -57,6 +61,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
       taskGapMs = 2500,
       typewriterSpeedMs = 28,
       shimmer = true,
+      logo = true,
       typewriter,
       paused = false,
       className,
@@ -189,15 +194,17 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
         aria-label={ariaLabel}
         {...rest}
       >
-        <span className={styles.logoWrap}>
-          <LogoLoop
-            ref={logoRef}
-            size="sm"
-            autoplay={!paused}
-            loop={!paused}
-            onLoopComplete={handleLoopComplete}
-          />
-        </span>
+        {logo && (
+          <span className={styles.logoWrap}>
+            <LogoLoop
+              ref={logoRef}
+              size="sm"
+              autoplay={!paused}
+              loop={!paused}
+              onLoopComplete={handleLoopComplete}
+            />
+          </span>
+        )}
         <span
           aria-hidden="true"
           className={clsx(styles.label, shimmerOn && styles.shimmer, isIdle && styles.idle)}

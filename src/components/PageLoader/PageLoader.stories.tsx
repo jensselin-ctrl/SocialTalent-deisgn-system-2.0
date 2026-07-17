@@ -41,21 +41,9 @@ type Story = StoryObj<typeof PageLoader>;
 export const Default: Story = {};
 
 export const WithStatusLine: Story = {
-  render: (args) => (
-    <PageLoader {...args}>
-      <p
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: "var(--font-body-sm-size)",
-          lineHeight: "var(--font-body-sm-lh)",
-          color: "var(--text-secondary)",
-          margin: 0,
-        }}
-      >
-        Setting up your workspace…
-      </p>
-    </PageLoader>
-  ),
+  // The spec'd statusText prop (body/xs, text/primary — ThinkingAgent's
+  // label scale) replaces this story's previous hand-styled children line.
+  args: { statusText: "Setting up your workspace…" },
 };
 
 export const Overlay: Story = {

@@ -1,5 +1,6 @@
 import { forwardRef, type CSSProperties, type ReactNode } from "react";
 import { LogoLoop, type LogoLoopProps } from "../LogoLoop/LogoLoop";
+import { ThinkingAgent } from "../ThinkingAgent/ThinkingAgent";
 import styles from "./PageLoader.module.css";
 
 export interface PageLoaderProps {
@@ -22,7 +23,15 @@ export interface PageLoaderProps {
    * standalone "loading page" between views.
    */
   overlay?: boolean;
-  /** Extra content under the logo (e.g. a short status line). */
+  /**
+   * Visible status line under the logo ("Loading your playbook…"), rendered
+   * with the ThinkingAgent label treatment: body/xs text/primary, typed out
+   * character by character with the gradient shimmer sweeping in time — one
+   * spec for every logo-with-label idiom. Announced by the `role="status"`
+   * region; `label` is only needed when `statusText` is absent.
+   */
+  statusText?: string;
+  /** Extra free-form content under the logo (unstyled; the consumer owns its look). */
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -34,7 +43,7 @@ export interface PageLoaderProps {
  * both prototypes (login-flow + Playbooks app).
  */
 export const PageLoader = forwardRef<HTMLDivElement, PageLoaderProps>(function PageLoader(
-  { label = "Loading", size = "lg", speed, overlay = false, children, className, style },
+  { label = "Loading", size = "lg", speed, overlay = false, statusText, children, className, style },
   ref,
 ) {
   return (
@@ -45,7 +54,17 @@ export const PageLoader = forwardRef<HTMLDivElement, PageLoaderProps>(function P
       style={style}
     >
       <LogoLoop size={size} speed={speed} />
-      <span className={styles.srOnly}>{label}</span>
+      {statusText != null ? (
+        <>
+          {/* aria-hidden: the PageLoader's own status region announces the
+              text once, below — the typed fragment would otherwise announce
+              on every character. */}
+          <ThinkingAgent logo={false} label={statusText} typewriter aria-hidden="true" />
+          <span className={styles.srOnly}>{statusText}</span>
+        </>
+      ) : (
+        <span className={styles.srOnly}>{label}</span>
+      )}
       {children}
     </div>
   );
