@@ -86,6 +86,18 @@ export const Thinking: Story = {
   ),
 };
 
+export const ThinkingWithStatus: Story = {
+  // The staged-progress line (thinkingStatusText) — the ThinkingAgent
+  // treatment under the logo; changing the string retypes it, so consumers
+  // can walk copy like "Reading content…" → "Preparing job post…" →
+  // "Almost done…" across a long generation.
+  render: () => (
+    <Frame>
+      <JobDescriptionWindow state="thinking" thinkingStatusText="Reading content…" />
+    </Frame>
+  ),
+};
+
 export const Empty: Story = {
   render: () => (
     <Frame>

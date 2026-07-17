@@ -1,6 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { ScrollArea } from "../ScrollArea";
 import { LogoLoop } from "../LogoLoop";
+import { ThinkingAgent } from "../ThinkingAgent/ThinkingAgent";
 import styles from "./JobDescriptionWindow.module.css";
 
 export type JobDescriptionWindowState = "ready" | "thinking" | "empty";
@@ -34,6 +35,16 @@ export interface JobDescriptionWindowProps extends Omit<HTMLAttributes<HTMLEleme
   emptyLabel?: ReactNode;
   /** Accessible label announced for the `thinking` state. */
   thinkingLabel?: string;
+  /**
+   * Visible status line under the thinking logo ("Reading content…"),
+   * rendered with the ThinkingAgent label treatment — typed out character
+   * by character with the gradient shimmer sweeping in time (the same line
+   * PageLoader's `statusText` shows). Changing the string retypes it, so a
+   * consumer can stage progress copy over a long generation ("Reading
+   * content…" → "Preparing job post…" → "Almost done…"). Announced by
+   * the thinking state's `role="status"` region.
+   */
+  thinkingStatusText?: string;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -61,6 +72,7 @@ export const JobDescriptionWindow = forwardRef<HTMLElement, JobDescriptionWindow
       children,
       emptyLabel = "Please select role to see preview",
       thinkingLabel = "Generating preview",
+      thinkingStatusText,
       className,
       ...rest
     },
@@ -95,6 +107,22 @@ export const JobDescriptionWindow = forwardRef<HTMLElement, JobDescriptionWindow
         {state === "thinking" && (
           <div className={styles.center} role="status" aria-label={thinkingLabel}>
             <LogoLoop size="lg" />
+            {thinkingStatusText != null && (
+              <>
+                {/* key: a new string remounts the agent, so staged copy
+                    retypes from the first character. aria-hidden: the typed
+                    fragment would announce per character — the sr-only span
+                    below announces each stage once via the status region. */}
+                <ThinkingAgent
+                  key={thinkingStatusText}
+                  logo={false}
+                  label={thinkingStatusText}
+                  typewriter
+                  aria-hidden="true"
+                />
+                <span className={styles.srOnly}>{thinkingStatusText}</span>
+              </>
+            )}
           </div>
         )}
 
