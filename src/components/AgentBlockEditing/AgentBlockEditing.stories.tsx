@@ -72,6 +72,25 @@ export const NoTitleField: Story = {
   ),
 };
 
+/** `showInstructions={false}` — title-only editing (added 2026-07-20): the
+ *  rename card for things that are just a name (e.g. a scoring-rubric score
+ *  label). The CTA wakes on a title diff alone; submit reports
+ *  `instructions: ""`. */
+export const TitleOnly: Story = {
+  args: {
+    title: "Edit score label",
+    description: undefined,
+    blockTitleLabel: "Score label",
+    submitLabel: "Save",
+  },
+  render: (args) => (
+    <main style={{ maxWidth: 628, background: "var(--color-bg-subtle)", padding: 24 }}>
+      <h1 style={headingStyle}>Title only (instructions hidden)</h1>
+      <AgentBlockEditing {...args} showInstructions={false} defaultBlockTitle="Great" />
+    </main>
+  ),
+};
+
 /** Type in either field to unlock the primary CTA; submit echoes the values. */
 export const Interactive: Story = {
   render: (args) => {

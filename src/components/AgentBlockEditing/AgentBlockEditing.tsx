@@ -29,6 +29,10 @@ export interface AgentBlockEditingProps
   blockTitleLabel?: string;
   /** Placeholder for the title input. */
   blockTitlePlaceholder?: string;
+  /** Show the "Custom instructions" textarea. Defaults to `true`; pass
+   *  `false` for title-only editing (e.g. renaming a score label) — the
+   *  submit payload then reports `instructions: ""`. */
+  showInstructions?: boolean;
   /** Label for the instructions textarea. Defaults to `"Custom instructions"`. */
   instructionsLabel?: string;
   /** Placeholder for the instructions textarea. */
@@ -69,6 +73,7 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
       defaultInstructions = "",
       blockTitleLabel = "Block title",
       blockTitlePlaceholder = "Enter your block title here...",
+      showInstructions = true,
       instructionsLabel = "Custom instructions",
       instructionsPlaceholder = "Enter your instructions for this section here...",
       onSubmit,
@@ -88,7 +93,7 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
     // reverting both puts the CTA back to sleep. This is why the Figma mock
     // shows a filled "About the role" with the CTA still asleep.
     const canSubmit =
-      instructions !== defaultInstructions ||
+      (showInstructions && instructions !== defaultInstructions) ||
       (showBlockTitle && blockTitle !== defaultBlockTitle);
 
     return (
@@ -107,13 +112,15 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
               className={styles.field}
             />
           )}
-          <Textarea
-            label={instructionsLabel}
-            placeholder={instructionsPlaceholder}
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            className={styles.field}
-          />
+          {showInstructions && (
+            <Textarea
+              label={instructionsLabel}
+              placeholder={instructionsPlaceholder}
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
+              className={styles.field}
+            />
+          )}
         </div>
         <div className={styles.actions}>
           <Button variant="ghost" size="md" onClick={onCancel}>
@@ -123,7 +130,12 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
             variant="primary"
             size="md"
             disabled={!canSubmit}
-            onClick={() => onSubmit?.({ blockTitle: showBlockTitle ? blockTitle : "", instructions })}
+            onClick={() =>
+              onSubmit?.({
+                blockTitle: showBlockTitle ? blockTitle : "",
+                instructions: showInstructions ? instructions : "",
+              })
+            }
           >
             {submitLabel}
           </Button>
