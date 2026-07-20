@@ -43,6 +43,24 @@ export const Default: Story = {
   ),
 };
 
+/** Add mode: both fields empty, so both placeholders show — the title
+ *  input's "Enter your block title here..." default (added 2026-07-20)
+ *  alongside the textarea's. */
+export const AddMode: Story = {
+  args: {
+    title: "Add your own block",
+    description:
+      "Add your own section — you can drag it to wherever it belongs in the post.",
+    submitLabel: "Add block",
+  },
+  render: (args) => (
+    <main style={{ maxWidth: 628, background: "var(--color-bg-subtle)", padding: 24 }}>
+      <h1 style={headingStyle}>Add mode (empty fields, placeholders visible)</h1>
+      <AgentBlockEditing {...args} />
+    </main>
+  ),
+};
+
 /** `showBlockTitle={false}` — the Figma `editTitleInput=false` variant (e.g.
  *  Master instructions, whose name isn't editable). */
 export const NoTitleField: Story = {

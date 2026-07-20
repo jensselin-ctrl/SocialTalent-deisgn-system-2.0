@@ -27,6 +27,8 @@ export interface AgentBlockEditingProps
   defaultInstructions?: string;
   /** Label for the title input. Defaults to `"Block title"`. */
   blockTitleLabel?: string;
+  /** Placeholder for the title input. */
+  blockTitlePlaceholder?: string;
   /** Label for the instructions textarea. Defaults to `"Custom instructions"`. */
   instructionsLabel?: string;
   /** Placeholder for the instructions textarea. */
@@ -66,6 +68,7 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
       defaultBlockTitle = "",
       defaultInstructions = "",
       blockTitleLabel = "Block title",
+      blockTitlePlaceholder = "Enter your block title here...",
       instructionsLabel = "Custom instructions",
       instructionsPlaceholder = "Enter your instructions for this section here...",
       onSubmit,
@@ -98,6 +101,7 @@ export const AgentBlockEditing = forwardRef<HTMLDivElement, AgentBlockEditingPro
           {showBlockTitle && (
             <Input
               label={blockTitleLabel}
+              placeholder={blockTitlePlaceholder}
               value={blockTitle}
               onChange={(e) => setBlockTitle(e.target.value)}
               className={styles.field}
