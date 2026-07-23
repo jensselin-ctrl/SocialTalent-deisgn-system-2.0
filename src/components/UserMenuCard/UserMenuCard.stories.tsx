@@ -5,7 +5,6 @@ const meta: Meta<typeof UserMenuCard> = {
   title: "Components/UserMenuCard",
   component: UserMenuCard,
   args: {
-    title: "SocialTalent internal",
     name: "Jens Selin",
     email: "jens.selin@socialtalent.com",
     version: "v2.1.10",
@@ -16,7 +15,8 @@ const meta: Meta<typeof UserMenuCard> = {
     selectedOrg: "org-1",
   },
   argTypes: {
-    title: { control: "text" },
+    userLabel: { control: "text" },
+    orgsLabel: { control: "text" },
     name: { control: "text" },
     email: { control: "text" },
     initials: { control: "text" },
@@ -30,10 +30,11 @@ const meta: Meta<typeof UserMenuCard> = {
     docs: {
       description: {
         component:
-          "Account popover card — workspace title, the signed-in user as a full-width `UserTag`, " +
-          "org rows as single-select menu items (the selected row on `menu-item/bg-selected` with a check), " +
+          "Account popover card — a labelled User section (`UserTag`), a labelled Available-organisations " +
+          "section (single-select menu-item rows; the selected row on `menu-item/bg-selected` with a check), " +
           "and a bottom row with a version label + secondary sm Sign out `Button` (`log-out` glyph). " +
-          "Mirrors Figma node `719:3109` (`User drop out`, re-pulled 2026-07-23). " +
+          "Mirrors Figma node `719:3109` (`User drop out`, second 2026-07-23 re-pull — per-section `label/xs` " +
+          "labels for user clarity in a flat org model). " +
           "The card only draws itself; anchoring and open/close are the consumer's job.",
       },
     },

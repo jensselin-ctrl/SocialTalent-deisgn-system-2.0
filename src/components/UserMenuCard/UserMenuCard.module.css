@@ -12,18 +12,21 @@
   color: var(--color-text-primary);
 }
 
-.top {
+/* "User" / "Available organisations" — label/xs caption over its content
+   (719:3108 / 722:3416, second 2026-07-23 re-pull). */
+.section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4); /* 12 — title → user tag (was 24 pre-re-pull) */
+  gap: var(--space-2); /* 4 — label → content */
+  width: 100%;
 }
 
-.title {
+.sectionLabel {
   margin: 0;
   overflow-wrap: break-word;
-  font-size: var(--font-accent-sm-size); /* 14 */
-  line-height: var(--font-accent-sm-lh); /* 18 */
-  font-weight: var(--font-accent-sm-weight); /* 600 */
+  font-size: var(--font-label-xs-size); /* 10 */
+  line-height: var(--font-label-xs-lh); /* 10 */
+  font-weight: var(--font-label-xs-weight); /* 500 */
 }
 
 .version {

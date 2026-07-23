@@ -12,8 +12,10 @@ export interface UserMenuCardOrg {
 }
 
 export interface UserMenuCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** Card heading, e.g. the workspace/plan name ("SocialTalent internal"). */
-  title?: string;
+  /** Section label above the user tag. Empty string hides it. */
+  userLabel?: string;
+  /** Section label above the org rows. Empty string hides it. */
+  orgsLabel?: string;
   /** Signed-in user's full name — feeds the composed `UserTag`. */
   name: string;
   /** Signed-in user's email — second line of the `UserTag`. */
@@ -42,17 +44,20 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
   c.filter(Boolean).join(" ");
 
 /**
- * UserMenuCard — the account popover card: workspace title, the signed-in
- * user as a full-width `UserTag`, org rows as single-select menu items, and
- * a bottom row with a version label and a small secondary "Sign out"
- * `Button` (log-out glyph). Mirrors the Figma "User drop out" symbol
- * (719:3109, re-pulled 2026-07-23): 300px `bg/default` card, 0.5px
- * `border/default`, `space/7` (24px) padding and the same 24px between all
- * sections; title `accent/sm` (14/18 DemiBold) 12px above the tag; org rows
- * are the "Dropdown menu item" symbol (722:3402/722:3405) — `body/xs` on
- * `menu-item/bg`, 8px padding, 4px radius, 4px apart; the selected row gets
- * `menu-item/bg-selected` + `text-selected` and a 12px check; bottom row =
- * `body/xs` version + secondary **sm** `Button` `startIcon="log-out"`.
+ * UserMenuCard — the account popover card: a "User" section (label + the
+ * signed-in user as a full-width `UserTag`), an "Available organisations"
+ * section (label + org rows as single-select menu items), and a bottom row
+ * with a version label and a small secondary "Sign out" `Button` (log-out
+ * glyph). Mirrors the Figma "User drop out" symbol (719:3109, re-pulled
+ * 2026-07-23, second pass — the workspace title became per-section
+ * `label/xs` labels): 300px `bg/default` card, 0.5px `border/default`,
+ * `space/7` (24px) padding and the same 24px between sections; section
+ * labels `label/xs` (10/10 Medium) `space/2` (4px) above their content;
+ * org rows are the "Dropdown menu item" symbol (722:3402/722:3405) —
+ * `body/xs` on `menu-item/bg`, 8px padding, 4px radius, 4px apart; the
+ * selected row gets `menu-item/bg-selected` + `text-selected` and a 12px
+ * check; bottom row = `body/xs` version + secondary **sm** `Button`
+ * `startIcon="log-out"`.
  *
  * The card only draws itself — anchoring it to an avatar trigger and
  * open/close behaviour are the consumer's job.
@@ -60,7 +65,8 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 export const UserMenuCard = forwardRef<HTMLDivElement, UserMenuCardProps>(
   function UserMenuCard(
     {
-      title,
+      userLabel = "User",
+      orgsLabel = "Available organisations",
       name,
       email,
       initials,
@@ -77,32 +83,35 @@ export const UserMenuCard = forwardRef<HTMLDivElement, UserMenuCardProps>(
   ) {
     return (
       <div ref={ref} className={clsx(styles.root, className)} {...rest}>
-        <div className={styles.top}>
-          {title && <p className={styles.title}>{title}</p>}
+        <div className={styles.section}>
+          {userLabel && <p className={styles.sectionLabel}>{userLabel}</p>}
           <UserTag className={styles.userTag} name={name} email={email} initials={initials} />
         </div>
         {orgs && orgs.length > 0 && (
-          <div className={styles.orgList} role="radiogroup" aria-label="Organization">
-            {orgs.map((o) => {
-              const selected = o.value === selectedOrg;
-              return (
-                <button
-                  key={o.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  className={clsx(styles.orgItem, selected && styles.orgSelected)}
-                  onClick={() => {
-                    if (!selected) onOrgSelect?.(o.value);
-                  }}
-                >
-                  <span className={styles.orgLabel}>{o.label}</span>
-                  {selected && (
-                    <Icon name="check" size={12} className={styles.check} aria-hidden />
-                  )}
-                </button>
-              );
-            })}
+          <div className={styles.section}>
+            {orgsLabel && <p className={styles.sectionLabel}>{orgsLabel}</p>}
+            <div className={styles.orgList} role="radiogroup" aria-label={orgsLabel || "Organization"}>
+              {orgs.map((o) => {
+                const selected = o.value === selectedOrg;
+                return (
+                  <button
+                    key={o.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className={clsx(styles.orgItem, selected && styles.orgSelected)}
+                    onClick={() => {
+                      if (!selected) onOrgSelect?.(o.value);
+                    }}
+                  >
+                    <span className={styles.orgLabel}>{o.label}</span>
+                    {selected && (
+                      <Icon name="check" size={12} className={styles.check} aria-hidden />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
         <div className={styles.bottom}>
