@@ -1,13 +1,20 @@
-import { forwardRef, type HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { Button } from "../Button";
 import { UserTag } from "../UserTag";
 import styles from "./UserMenuCard.module.css";
 
 export interface UserMenuCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** Card heading, e.g. the workspace/plan name ("SocialTalent internal"). */
-  title: string;
+  title?: string;
   /** Secondary line under the title, e.g. the org name. Omit to hide. */
   subtitle?: string;
+  /**
+   * Replaces the title/subtitle heading block entirely — for consumers whose
+   * heading is interactive (e.g. an org switcher). The card keeps its spacing;
+   * the slot owns everything inside it. When set, `title`/`subtitle` are
+   * ignored.
+   */
+  headingSlot?: ReactNode;
   /** Signed-in user's full name — feeds the composed `UserTag`. */
   name: string;
   /** Signed-in user's email — second line of the `UserTag`. */
@@ -43,6 +50,7 @@ export const UserMenuCard = forwardRef<HTMLDivElement, UserMenuCardProps>(
     {
       title,
       subtitle,
+      headingSlot,
       name,
       email,
       initials,
@@ -57,10 +65,12 @@ export const UserMenuCard = forwardRef<HTMLDivElement, UserMenuCardProps>(
     return (
       <div ref={ref} className={clsx(styles.root, className)} {...rest}>
         <div className={styles.top}>
-          <div className={styles.heading}>
-            <p className={styles.title}>{title}</p>
-            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-          </div>
+          {headingSlot ?? (
+            <div className={styles.heading}>
+              <p className={styles.title}>{title}</p>
+              {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+            </div>
+          )}
           <UserTag className={styles.userTag} name={name} email={email} initials={initials} />
         </div>
         <div className={styles.bottom}>

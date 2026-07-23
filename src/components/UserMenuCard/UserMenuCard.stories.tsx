@@ -51,4 +51,20 @@ export const MinimalContent: Story = {
   },
 };
 
+/** The heading block replaced by consumer content — e.g. an org switcher. */
+export const CustomHeading: Story = {
+  args: {
+    headingSlot: (
+      <div style={{ display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
+        <button type="button" style={{ all: "unset", cursor: "pointer" }}>
+          SocialTalent internal
+        </button>
+        <button type="button" style={{ all: "unset", cursor: "pointer", color: "var(--color-text-brand)" }}>
+          Jens’s Test Org
+        </button>
+      </div>
+    ),
+  },
+};
+
 export const Playground: Story = {};
