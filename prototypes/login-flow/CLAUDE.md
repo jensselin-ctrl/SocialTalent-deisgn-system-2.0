@@ -61,8 +61,9 @@ src/
   ≤1440px viewports, then scales linearly with viewport width above that
   (40% wider screen → 40% wider gap). Implemented in `LoginPage.module.css`.
 - **<900px stack.** Below 900px the page collapses to a single column with
-  the image on top. The `LoginWelcomeImage` component itself handles the
-  headline size + position drop at that breakpoint — see its CLAUDE.md note.
+  the image on top and the login block horizontally centered. The
+  `LoginWelcomeImage` component itself handles the headline size + position
+  drop at that breakpoint — see its CLAUDE.md note.
 - **<700px-tall viewports (two-column only).** The left column's top padding
   drops from 80px to `var(--space-4)` (12px) so the login block top-aligns
   with the image card (the card sits 12px inside `LoginWelcomeImage`'s own

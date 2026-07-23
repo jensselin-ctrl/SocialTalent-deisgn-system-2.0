@@ -100,6 +100,11 @@
     margin-left: 0;
   }
 
+  /* Stacked layout centers the login block under the image. */
+  .blockSlot {
+    justify-content: center;
+  }
+
   .rightColumn {
     order: 1;
     min-height: 320px;
