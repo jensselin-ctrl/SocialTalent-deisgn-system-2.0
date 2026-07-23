@@ -67,9 +67,13 @@ src/
   drops from 80px to `var(--space-4)` (12px) so the login block top-aligns
   with the image card (the card sits 12px inside `LoginWelcomeImage`'s own
   padding). The DS component pairs this with a `display/lg → display/md`
-  headline drop under the same height breakpoint. Note the left column's
-  content (block + footer + 80px bottom padding) is ~730px tall, so viewports
-  shorter than that still scroll slightly — known, accepted for now.
+  headline drop under the same height breakpoint.
+- **Image column always fits the window (two-column only).** `.rightColumn`
+  is `position: sticky; top: 0; height: 100vh`, so the image card never
+  extends past the viewport; when the left column's content (~730px) is
+  taller than the window, only the left side scrolls and the image stays
+  pinned. The stacked <900px layout resets to `static`/`auto` and scrolls
+  as one page.
 
 ## Animations
 

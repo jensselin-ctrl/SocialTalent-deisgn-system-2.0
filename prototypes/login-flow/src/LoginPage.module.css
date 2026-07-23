@@ -33,6 +33,11 @@
   align-items: stretch;
   min-width: 0;
   animation: fadeIn 1400ms ease-out both;
+  /* The image card always fits the window: pin the column to the viewport
+     and let only the left column scroll when it overflows. */
+  position: sticky;
+  top: 0;
+  height: 100vh;
 }
 
 /* The waterfall itself is the design system's <Cascade> — LoginPage wraps the
@@ -98,6 +103,9 @@
   .rightColumn {
     order: 1;
     min-height: 320px;
+    /* Stacked layout scrolls as one page — no pinning. */
+    position: static;
+    height: auto;
   }
 
   .imageFill {
