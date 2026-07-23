@@ -182,7 +182,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | Component | Status | Story path | Figma node |
 |---|---|---|---|
 | `Icon` | ✓ | `Foundations/Icons` | `33:2` |
-| `Button` | ✓ | `Components/Button/Matrix` | `55:1913` (light) + `305:488` (dark) |
+| `Button` | ✓ | `Components/Button/Matrix` | `55:1913` (light) + `305:488` (dark); re-pulled 2026-07-23 — icon↔label gap is now size-scaled `space/4|5|6` (12/16/20, was 6/8/8) and icon glyphs follow `icon/size/onButton-*` (sm 14 / md 16 / lg 20, was 16/18/20); paddings/radii unchanged |
 | `LoginButton` | ✓ | `Components/LoginButton/AllProviders` | `398:680` |
 | `LogoLoop` | ✓ | `Brand/LogoLoop/Variants` | n/a — Lottie asset |
 | `Tooltip` + `TooltipTrigger` | ✓ | `Components/Tooltip/PlacementRight` | `142:1692` |
@@ -231,6 +231,8 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PageLoader` | ✓ | `Components/PageLoader/Default`, `…/WithStatusLine`, `…/Overlay` | n/a — composes `LogoLoop`; promoted from the prototypes' hand-rolled `LoadingPage` |
 | `MessageBox` | ✓ | `Components/MessageBox/Default`, `…/Variations` | `696:3877` ("Message box", added 2026-07-15) |
 | `AgentBlockEditing` | ✓ | `Components/AgentBlockEditing/Default`, `…/NoTitleField`, `…/Interactive` | `697:4101` ("Agent block editing", added 2026-07-15; `editTitleInput` boolean → `showBlockTitle`) |
+| `UserTag` | ✓ | `Components/UserTag/Default`, `…/NameOnly`, `…/CustomInitials`, `…/Playground` | `719:2385` ("User tag", added 2026-07-23 — composes `Initials`; single Default variant. Text is `text/primary` (fill was unbound black at first pull; the designer bound it same day — code was already on `text/primary`). Figma binds the radius to `space/3` → code uses `radius/lg` (same 8px). No new tokens; dark verified: `bg/subtle` → brand-black, text white, avatar lime) |
+| `UserMenuCard` | ✓ | `Components/UserMenuCard/Default`, `…/NoVersion`, `…/MinimalContent`, `…/Playground` | `719:3109` ("User drop out" — renamed for role, added 2026-07-23; single Default variant. Pure composition: 300px `bg/default` card, 0.5px `border/default`, p-24 `space/7` (bumped from `space/6` 20px same day), radius 8 (Figma binds `space/3`), 40px `space/9` to the bottom row; h6 title + body/xs subtitle, full-width `UserTag`, bottom row = body/xs version + secondary md `Button` `startIcon="log-out"` (Figma CTA 126×34 — matched after the Button gap/icon re-pull below). No new tokens; dark + axe verified) |
 
 ### Behaviour beyond Figma
 
@@ -276,7 +278,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   by `PopupMessage` (the Figma popup's badge is an instance of this component).
 
 - **`PopupMessage` — success notification card (Figma "Popup message"
-  `590:2722`).** A horizontal card (`bg/default`, 1px `border/default`,
+  `590:2722`).** A horizontal card (`bg/default`, 0.5px `border/default` —
+  re-pulled 2026-07-23, was 1px; same pull confirmed title h5 18/26 +
+  message body/sm 14/20 already matched,
   `radius/lg` 8px, padding `space/7`/`space/9` **24/40**, `inline-flex`):
   a `SuccessBadge` (composed), then a text column (fixed 360px, `space/2` 4px
   gap) — a `title` (`heading/h5` DemiBold 18/26, defaults to "Success!") + a

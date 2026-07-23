@@ -1,0 +1,55 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 300px;
+  gap: var(--space-9); /* 40 — content → bottom row */
+  padding: var(--space-7); /* 24 — bumped from space/6 20px, Figma 2026-07-23 */
+  background-color: var(--color-bg-default);
+  border: 0.5px solid var(--color-border-default);
+  border-radius: var(--radius-lg); /* Figma binds space/3 — same 8px */
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7); /* 24 — heading → user tag */
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-h6-size); /* 16 */
+  line-height: var(--font-h6-lh); /* 22 */
+  font-weight: var(--font-h6-weight); /* 600 */
+}
+
+.subtitle,
+.version {
+  margin: 0;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+}
+
+.userTag {
+  width: 100%;
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* Version absent → keep the button on the right. */
+.signOut {
+  margin-left: auto;
+}

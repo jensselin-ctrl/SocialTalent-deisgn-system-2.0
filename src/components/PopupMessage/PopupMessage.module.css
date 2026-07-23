@@ -5,7 +5,7 @@
   gap: var(--space-9); /* 40 — left group → close */
   padding: var(--space-7) var(--space-9); /* 24 / 40 */
   background-color: var(--color-bg-default);
-  border: 1px solid var(--color-border-default);
+  border: 0.5px solid var(--color-border-default); /* Figma 590:2722 authors 0.5px */
   border-radius: var(--radius-lg); /* 8 */
   font-family: var(--font-sans);
 }

@@ -82,6 +82,12 @@ export type { ChatInputProps, ChatInputHandle, ChatAttachment } from "./componen
 export { Initials } from "./components/Initials";
 export type { InitialsProps } from "./components/Initials";
 
+export { UserTag } from "./components/UserTag";
+export type { UserTagProps } from "./components/UserTag";
+
+export { UserMenuCard } from "./components/UserMenuCard";
+export type { UserMenuCardProps } from "./components/UserMenuCard";
+
 export { UploadStatus } from "./components/UploadStatus";
 export type { UploadStatusProps, UploadStatusState } from "./components/UploadStatus";
 

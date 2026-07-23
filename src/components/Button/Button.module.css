@@ -45,7 +45,7 @@
 .sm {
   height: 24px;
   padding: 4px 12px;
-  gap: 6px;
+  gap: var(--space-4); /* 12 — Figma 55:1913 re-pull 2026-07-23 (was 6) */
   border-radius: var(--radius-md);
   font-size: var(--font-label-sm-size);
   line-height: var(--font-label-sm-lh);
@@ -53,7 +53,7 @@
 .md {
   height: 34px;
   padding: 8px 20px;
-  gap: 8px;
+  gap: var(--space-5); /* 16 — Figma 55:1913 re-pull 2026-07-23 (was 8) */
   border-radius: var(--radius-md);
   font-size: var(--font-label-default-size);
   line-height: var(--font-label-default-lh);
@@ -61,7 +61,7 @@
 .lg {
   height: 44px;
   padding: 12px 24px;
-  gap: 8px;
+  gap: var(--space-6); /* 20 — Figma 55:1913 re-pull 2026-07-23 (was 8) */
   border-radius: var(--radius-lg);
   font-size: var(--font-label-strong-size);
   line-height: var(--font-label-strong-lh);
@@ -133,6 +133,7 @@
    Icon glyphs — sized to match button scale
    ============================================ */
 .iconGlyph { flex-shrink: 0; }
-.sm .iconGlyph { width: 16px; height: 16px; }
-.md .iconGlyph { width: 18px; height: 18px; }
+/* icon/size/onButton-sm/md/lg — re-pulled 2026-07-23 (was 16/18/20). */
+.sm .iconGlyph { width: 14px; height: 14px; }
+.md .iconGlyph { width: 16px; height: 16px; }
 .lg .iconGlyph { width: 20px; height: 20px; }

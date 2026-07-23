@@ -1,0 +1,39 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--space-4); /* 12px */
+  padding: var(--space-3); /* 8px */
+  border-radius: var(--radius-lg); /* Figma binds space/3 — same 8px */
+  background-color: var(--bg-subtle);
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.name,
+.email {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+.name {
+  font-size: var(--font-label-default-size); /* 14 */
+  line-height: var(--font-label-default-lh); /* 18 */
+  font-weight: var(--font-label-default-weight); /* 500 */
+}
+
+.email {
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+}
