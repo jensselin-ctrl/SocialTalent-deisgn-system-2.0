@@ -70,6 +70,15 @@
   height: 100%;
 }
 
+/* Short viewports in the two-column layout: pull the login block up so its
+   top aligns with the top of the image card (the card sits var(--space-4)
+   below the page edge, inside LoginWelcomeImage's own padding). */
+@media (min-width: 901px) and (max-height: 699px) {
+  .leftColumn {
+    padding-block: var(--space-4) 80px;
+  }
+}
+
 @media (max-width: 900px) {
   .page {
     grid-template-columns: 1fr;

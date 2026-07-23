@@ -1124,6 +1124,14 @@ the next pull from Figma doesn't blow them away.
   `left: 24px; right: 24px; bottom: 24px; width: auto` so the text always
   fits inside the card no matter how narrow the viewport. The 900px breakpoint
   matches the consuming app's stack-layout breakpoint.
+- **`LoginWelcomeImage` — short-viewport headline + new default copy
+  (2026-07-23, Jens).** In the two-column layout (`≥900px` wide), viewports
+  under 700px tall drop the headline one step, `display/lg` (60/68) →
+  `display/md` (48/56), so the photo keeps breathing room on small laptop
+  screens. Stacked mobile keeps its `<900px` `display/sm` rule. The default
+  headline copy is now "Meet Cara. / The newest hire / on your talent team."
+  (was the 2026-07-15 Figma pull "Building capacity. / Stay compliant. /
+  Hire consistently."); authored by Jens, not yet re-pulled from Figma.
 - **`ChatInput` — keyboard, auto-resize, and state-driven right CTA.** The
   Figma frame shows a flat textarea + Add/Record/Send/Stop buttons, but doesn't
   encode the runtime behaviour. Implementation choices:
