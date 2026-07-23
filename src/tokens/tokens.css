@@ -429,6 +429,15 @@
   --font-body-lg-lh:           var(--font-line-height-lg);
   --font-body-lg-weight:       var(--font-weight-regular);
 
+  /* accent/* existed in tokens.json since the start but never got CSS
+     shorthands — added 2026-07-23 (UserMenuCard title uses accent/sm). */
+  --font-accent-default-size:   var(--font-size-base);
+  --font-accent-default-lh:     20px;
+  --font-accent-default-weight: var(--font-weight-demibold);
+  --font-accent-sm-size:        var(--font-size-sm);
+  --font-accent-sm-lh:          18px;
+  --font-accent-sm-weight:      var(--font-weight-demibold);
+
   --font-h1-size: var(--font-size-4xl); --font-h1-lh: 44px;                       --font-h1-weight: 600;
   --font-h2-size: var(--font-size-3xl); --font-h2-lh: var(--font-line-height-3xl); --font-h2-weight: 600;
   --font-h3-size: var(--font-size-2xl); --font-h3-lh: var(--font-line-height-2xl); --font-h3-weight: 600;

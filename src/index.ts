@@ -86,7 +86,7 @@ export { UserTag } from "./components/UserTag";
 export type { UserTagProps } from "./components/UserTag";
 
 export { UserMenuCard } from "./components/UserMenuCard";
-export type { UserMenuCardProps } from "./components/UserMenuCard";
+export type { UserMenuCardProps, UserMenuCardOrg } from "./components/UserMenuCard";
 
 export { UploadStatus } from "./components/UploadStatus";
 export type { UploadStatusProps, UploadStatusState } from "./components/UploadStatus";

@@ -3,8 +3,8 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 300px;
-  gap: var(--space-9); /* 40 — content → bottom row */
-  padding: var(--space-7); /* 24 — bumped from space/6 20px, Figma 2026-07-23 */
+  gap: var(--space-7); /* 24 — uniform between sections, Figma re-pull 2026-07-23 (was space/9 40 to the bottom row) */
+  padding: var(--space-7); /* 24 */
   background-color: var(--color-bg-default);
   border: 0.5px solid var(--color-border-default);
   border-radius: var(--radius-lg); /* Figma binds space/3 — same 8px */
@@ -15,23 +15,17 @@
 .top {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7); /* 24 — heading → user tag */
-}
-
-.heading {
-  display: flex;
-  flex-direction: column;
-  overflow-wrap: break-word;
+  gap: var(--space-4); /* 12 — title → user tag (was 24 pre-re-pull) */
 }
 
 .title {
   margin: 0;
-  font-size: var(--font-h6-size); /* 16 */
-  line-height: var(--font-h6-lh); /* 22 */
-  font-weight: var(--font-h6-weight); /* 600 */
+  overflow-wrap: break-word;
+  font-size: var(--font-accent-sm-size); /* 14 */
+  line-height: var(--font-accent-sm-lh); /* 18 */
+  font-weight: var(--font-accent-sm-weight); /* 600 */
 }
 
-.subtitle,
 .version {
   margin: 0;
   font-size: var(--font-body-xs-size); /* 12 */
@@ -41,6 +35,56 @@
 
 .userTag {
   width: 100%;
+}
+
+/* Org rows — the "Dropdown menu item" symbol (722:3402 selected /
+   722:3405 default), same language as Dropdown's single-select rows. */
+.orgList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 4 */
+  width: 100%;
+}
+
+.orgItem {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3); /* 8 — label ↔ check */
+  width: 100%;
+  padding: var(--space-3); /* 8 */
+  border: none;
+  border-radius: var(--radius-md); /* 4 — Figma binds space/2 */
+  background-color: var(--color-menu-item-bg);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight);
+  color: var(--color-text-primary);
+}
+
+.orgItem:hover:not(.orgSelected) {
+  background-color: var(--color-menu-item-bg-hover);
+  color: var(--color-menu-item-text-hover);
+}
+
+.orgSelected {
+  background-color: var(--color-menu-item-bg-selected);
+  color: var(--color-menu-item-text-selected);
+  cursor: default;
+}
+
+.orgLabel {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* The check inherits the selected row's text color (white on forest). */
+.check {
+  flex: 0 0 auto;
 }
 
 .bottom {
