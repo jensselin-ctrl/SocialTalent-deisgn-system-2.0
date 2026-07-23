@@ -50,9 +50,9 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * with a version label and a small secondary "Sign out" `Button` (log-out
  * glyph). Mirrors the Figma "User drop out" symbol (719:3109, re-pulled
  * 2026-07-23, second pass — the workspace title became per-section
- * `label/xs` labels): 300px `bg/default` card, 0.5px `border/default`,
+ * `label/sm` labels): 300px `bg/default` card, 0.5px `border/default`,
  * `space/7` (24px) padding and the same 24px between sections; section
- * labels `label/xs` (10/10 Medium) `space/2` (4px) above their content;
+ * labels `label/sm` (12/16 Medium) `space/3` (8px) above their content;
  * org rows are the "Dropdown menu item" symbol (722:3402/722:3405) —
  * `body/xs` on `menu-item/bg`, 8px padding, 4px radius, 4px apart; the
  * selected row gets `menu-item/bg-selected` + `text-selected` and a 12px
