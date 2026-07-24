@@ -49,7 +49,8 @@ const MAKE_IT_YOURS_PLACEHOLDER =
 
 /** Collapsed — every block type shares this header (title + info + chevron).
  *  The five closed variants on the Figma frame (re-pulled 2026-07-15): Job
- *  post `488:1326`, Interview types `494:734`, Scoring rubric ("Rubric
+ *  post `488:1326`, Screening questions (was "Interview types") `494:734`,
+ *  Scoring rubric ("Rubric
  *  optoins") `632:4266`, Model and data choice `696:3922`, Make it yours
  *  `494:952` — same header, different titles. */
 export const Closed: Story = {
@@ -57,7 +58,7 @@ export const Closed: Story = {
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." />
-        <AgentBlock title="Interview types" info="Pick which interview rounds the agent plans for." />
+        <AgentBlock title="Screening questions" info="Set up the screening question guide." />
         <AgentBlock title="Skills assessment instructions" info="Tell the agent how skills are assessed." />
         <AgentBlock title="Typical interview process steps" info="Define the rounds and their lengths." />
         <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." />
@@ -332,31 +333,27 @@ export const JobPostAddField: Story = {
 };
 
 /**
- * Interview types (Figma `494:740` opened / `494:734` closed / `629:3253`
- * add-new-field — added 2026-07-08, re-authored from the old "Model & data"
- * symbol; re-pulled 2026-07-15). Rows are the full `ToggleOptionChat` (drag
- * handle + static title + pencil + toggle); the "+" ghost button appends a
- * static "New block click to edit" row **with a remove X** — the inline-edit
- * state and the guidelines `ChatInput` were removed from Figma. All list
- * state lives here in the consumer.
+ * Screening questions (Figma `494:740` opened / `494:734` closed — the
+ * "Types of interviews" block RENAMED + re-authored 2026-07-24: the pinned
+ * Master row now sits over screening-question rows). Rows are the full
+ * `ToggleOptionChat` (drag handle + static title + pencil + toggle); the "+"
+ * ghost button appends a static "New block click to edit" row **with a
+ * remove X**. All list state lives here in the consumer.
  */
-type InterviewRow = { id: string; label: string; checked: boolean; custom?: boolean };
+type ScreeningRow = { id: string; label: string; checked: boolean; custom?: boolean };
 
-const INTERVIEW_TYPES: InterviewRow[] = [
-  { id: "screening", label: "Screening round", checked: true },
-  { id: "technical", label: "Technical interview", checked: true },
-  { id: "behavioural", label: "Behavioural interview", checked: true },
-  { id: "leadership", label: "Leadership interview", checked: true },
-  { id: "culture", label: "Culture Add interview", checked: false },
-  { id: "roleplay", label: "Roleplay / Presentation interview", checked: true },
-  { id: "case", label: "Case interview", checked: true },
+const SCREENING_QUESTIONS: ScreeningRow[] = [
+  { id: "salary", label: "What are your salary expectations?", checked: true },
+  { id: "availability", label: "What is your availability to start / Notice period", checked: true },
+  { id: "work-permit", label: "Are you legally permitted to work in this location?", checked: true },
+  { id: "interest", label: "What interested you in this role/ company?", checked: true },
 ];
 
-function InterviewTypesDemo() {
-  const [rows, setRows] = useState<InterviewRow[]>(INTERVIEW_TYPES);
+function ScreeningQuestionsDemo() {
+  const [rows, setRows] = useState<ScreeningRow[]>(SCREENING_QUESTIONS);
   const nextId = useRef(0);
 
-  const addType = () => {
+  const addQuestion = () => {
     const id = `new-${nextId.current++}`;
     setRows((prev) => [...prev, { id, label: NEW_BLOCK_LABEL, checked: true, custom: true }]);
   };
@@ -366,8 +363,8 @@ function InterviewTypesDemo() {
 
   return (
     <AgentBlock
-      title="Interview types"
-      info="Pick which interview rounds the agent plans for."
+      title="Screening questions"
+      info="Set up the screening question guide."
       defaultOpen
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -392,13 +389,13 @@ function InterviewTypesDemo() {
         ))}
       </div>
       <div style={{ display: "flex", justifyContent: "flex-end", paddingRight: "var(--space-5)" }}>
-        <TooltipTrigger content="Add interview type" placement="top" size="sm">
+        <TooltipTrigger content="Add screening question" placement="top" size="sm">
           <Button
             variant="ghost"
             size="md"
             iconOnly="add"
-            aria-label="Add interview type"
-            onClick={addType}
+            aria-label="Add screening question"
+            onClick={addQuestion}
           />
         </TooltipTrigger>
       </div>
@@ -406,10 +403,10 @@ function InterviewTypesDemo() {
   );
 }
 
-export const InterviewTypes: Story = {
+export const ScreeningQuestions: Story = {
   render: () => (
     <Frame>
-      <InterviewTypesDemo />
+      <ScreeningQuestionsDemo />
     </Frame>
   ),
 };

@@ -214,7 +214,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/Connector`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) + `678:3775`/`678:3781` ("Connecters block", added 2026-07-15) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
-| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved`, `…/SkillsAssessment`, `…/InterviewProcessSteps`, `…/JobPostPlaybookPanel`, `…/InterviewGuidesPanel` | `488:1325` ("Agent blocks", re-pulled 2026-07-15 — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `696:3922` Model and data choice / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `696:3928` Model and data choice (body = `MessageBox`) + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/ScreeningQuestions` (was InterviewTypes), `…/ScoringRubric`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved`, `…/SkillsAssessment`, `…/InterviewProcessSteps`, `…/JobPostPlaybookPanel`, `…/InterviewGuidesPanel` | `488:1325` ("Agent blocks", re-pulled 2026-07-15 — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `696:3922` Model and data choice / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `696:3928` Model and data choice (body = `MessageBox`) + `494:958`/`503:2385`/`503:2475` Make it yours) |
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; the duplicate "Variant5" `640:2205` was removed from Figma 2026-07-08) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
@@ -901,7 +901,12 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   `minutes?: number` (rows with it render the stepper `timeIndicatorAlign=
   "start"`; stepping updates the item and mirrors up via `onItemsChange`);
   story `Components/AgentBlock/InterviewProcessSteps`. Both verified vs Figma
-  + axe 0 violations. **Same-day: "Job Post Playbook frame" (`569:2234`)**
+  + axe 0 violations. **Same-day rename:** the "Types of
+  interviews" block (`494:734` closed / `494:740` opened — same node ids) is
+  now **"Screening questions"**, its rows re-authored to screening questions
+  (salary expectations / availability & notice period / work authorization /
+  role interest) over the pinned Master row; the `InterviewTypes` story was
+  renamed `ScreeningQuestions` with the new copy. **Same-day: "Job Post Playbook frame" (`569:2234`)**
   — two page-level panel compositions, stories only (no code): a 445px
   `bg/default` column (2px gap) of `PreviewHeader` (agent variant — no icon,
   Saved dot) + `AgentBlock` sections split by 0.5px `border/default`
