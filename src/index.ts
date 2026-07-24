@@ -49,6 +49,9 @@ export type { InputProps, InputType } from "./components/Input";
 export { Textarea } from "./components/Textarea";
 export type { TextareaProps, TextareaSize } from "./components/Textarea";
 
+export { Stepper } from "./components/Stepper";
+export type { StepperProps } from "./components/Stepper";
+
 export { SearchBar } from "./components/SearchBar";
 export type { SearchBarProps } from "./components/SearchBar";
 

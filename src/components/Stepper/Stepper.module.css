@@ -1,0 +1,78 @@
+/* Figma 732:3770 "Stepper" — Default / Start typing / Typing variants
+   share one container: bg/default, 0.5px border/default, radius/md,
+   pl space/4, pr space/3, py space/1, gap space/4. */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4); /* 12px between value and arrows */
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-4); /* 2 / 8 / 2 / 12 */
+  background-color: var(--color-bg-default);
+  border: 0.5px solid var(--color-border-default);
+  border-radius: var(--radius-md); /* 4px */
+  font-family: var(--font-sans);
+}
+
+.root:focus-within {
+  border-color: var(--color-border-focus);
+}
+
+.root.disabled {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-border-subtle);
+}
+
+/* ---------- Value ---------- */
+
+.input {
+  width: 20px; /* Figma value slot; grows via min-width if needed */
+  min-width: 20px;
+  height: 13px; /* 10px label/xs at normal line height */
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: var(--font-label-xs-size); /* 10 */
+  line-height: normal;
+  font-weight: var(--font-label-xs-weight); /* 500 Medium */
+  color: var(--color-text-primary);
+}
+
+.input:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  -webkit-text-fill-color: var(--color-text-disabled); /* Safari */
+}
+
+/* ---------- Arrows ---------- */
+
+.arrows {
+  display: flex;
+  flex-direction: column;
+  width: 12px;
+  flex-shrink: 0;
+}
+
+.arrowButton {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-icon-default);
+}
+
+.arrowButton:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
