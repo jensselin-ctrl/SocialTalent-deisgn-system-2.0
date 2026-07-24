@@ -43,6 +43,15 @@
   width: 100%;
 }
 
+/* Left-aligned time row (timeIndicatorAlign="start") — 32px pad puts it under
+   the label next to a grip (Figma 736:5418 rows override the base with pl
+   space/8). */
+.timeRow.timeRowStart {
+  justify-content: flex-start;
+  padding-left: var(--space-8); /* 32px */
+  box-sizing: border-box;
+}
+
 .timeText {
   font-family: var(--font-sans);
   font-size: var(--font-body-xs-size); /* 12 */

@@ -210,11 +210,11 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `RemoveButton` | ✓ | `Components/RemoveButton/Playground`, `…/States`, `…/InFileChip` | `503:2324` (Default) + `503:2323` (hover) |
 | `FileUploadCard` | ✓ | `Components/FileUploadCard/Playground`, `…/States`, `…/Interactive` | `503:2333` ("Document upload") |
 | `Sidebar` + `SidebarItem` | ✓ | `Components/Sidebar/Default`, `…/Static`, `…/GhostButtonSizes`, `…/PlaceholderItem` | `153:319` (rail) + `153:119` (item hover/tooltip) + `152:15` (ghost hover with tooltip — Normal + Small sizes) + `494:1491` (avatar hover) |
-| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/EditAction`, `…/Removable`, `…/TimeIndicator` | `475:1130` + `475:1131` (re-authored 2026-07-15 — single Default variant, static title, `dragIcon`/`toggle`/`remove` booleans + pencil action + `timeIndicator` boolean (added 2026-07-24, row `735:4313`: card becomes a 16px `space/5` column; right-aligned body/xs "Interview length" + composed `Stepper` instance `735:3771` + "min", 8px `space/3` apart — code renders it when `timeValue`/`defaultTimeValue` is set, with `onTimeChange`/`timeStep` (default 5)/`timeMin`/`timeMax`/`timeLabel`/`timeUnit` props; label is a real `<label htmlFor>` on the stepper input); the inline-edit "start typing"/"Typing" states were removed; RemoveButton instance `631:2270`) |
+| `ToggleOptionChat` | ✓ | `Components/ToggleOptionChat/Playground`, `…/States`, `…/List`, `…/EditAction`, `…/Removable`, `…/TimeIndicator` | `475:1130` + `475:1131` (re-authored 2026-07-15 — single Default variant, static title, `dragIcon`/`toggle`/`remove` booleans + pencil action + `timeIndicator` boolean (added 2026-07-24, row `735:4313`: card becomes a 16px `space/5` column; right-aligned body/xs "Interview length" + composed `Stepper` instance `735:3771` + "min", 8px `space/3` apart — code renders it when `timeValue`/`defaultTimeValue` is set, with `onTimeChange`/`timeStep` (default 5)/`timeMin`/`timeMax`/`timeLabel`/`timeUnit` props; label is a real `<label htmlFor>` on the stepper input; `timeIndicatorAlign="start"` left-aligns the row with a 32px pad under the label — the instance override in `736:5418`, default `"end"` = the base symbol); the inline-edit "start typing"/"Typing" states were removed; RemoveButton instance `631:2270`) |
 | `PlaybookOption` | ✓ | `Components/PlaybookOption/Featured`, `…/Small`, `…/FeaturedGrid`, `…/SmallList`, `…/Connector`, `…/ComingSoon` | `512:2131` (all variants) — `512:2130`/`512:2129` (Featured 1) + `611:3355`/`611:3361` (Featured 2) + `611:3395`/`611:3401` (Featured 3) + `523:720`/`523:719` (small) + `675:3389` (small coming-soon, added 2026-07-14) + `678:3775`/`678:3781` ("Connecters block", added 2026-07-15) |
 | `PreviewHeader` | ✓ | `Components/PreviewHeader/Preview`, `…/Approve`, `…/InterviewPlan`, `…/Agent`, `…/AllVariants` | `509:582` ("Header left and right blocks" — `497:561` Preview + `509:607` tt + `624:1722` agent interview plan + `496:1034` Header agent) |
 | `OptionList` | ✓ | `Components/OptionList/Sections`, `…/Flat` | `494:886` (inline "Dropdown window") |
-| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved` | `488:1325` ("Agent blocks", re-pulled 2026-07-15 — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `696:3922` Model and data choice / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `696:3928` Model and data choice (body = `MessageBox`) + `494:958`/`503:2385`/`503:2475` Make it yours) |
+| `AgentBlock` | ✓ | `Components/AgentBlock/Closed`, `…/JobPost`, `…/JobPost (draggable)`, `…/JobPost (add field)`, `…/InterviewTypes`, `…/ScoringRubric`, `…/ModelAndData`, `…/MakeItYours`, `…/MakeItYoursFileUpload`, `…/MakeItYoursSaved`, `…/SkillsAssessment`, `…/InterviewProcessSteps` | `488:1325` ("Agent blocks", re-pulled 2026-07-15 — closed variants `488:1326` Job post / `494:734` Interview types / `632:4266` Scoring rubric / `696:3922` Model and data choice / `494:952` Make it yours + `488:1332` Job post + `605:2847` Job post add-new-field + `494:740` Interview types + `629:3253` Interview types add-new-field + `632:4272` Scoring rubric ("Rubric optoins") + `696:3928` Model and data choice (body = `MessageBox`) + `494:958`/`503:2385`/`503:2475` Make it yours) |
 | `JobDescriptionWindow` | ✓ | `Components/JobDescriptionWindow/Default`, `…/Thinking`, `…/Empty`, `…/InterviewPlan` | `501:2962` ("Jobdiscription window" — `501:2961` Default + `501:2963` thinking + `505:2509` No role selected + `637:5377` Interview plan; the duplicate "Variant5" `640:2205` was removed from Figma 2026-07-08) |
 | `GeneratedSection` | ✓ | `Components/GeneratedSection/Generating`, `…/Content`, `…/GeneratingList`, `…/List` | `550:1676` ("Component 1" — `550:1675` Generating + `552:740` Content displayed); `550:1724` ("Frame 18" — generating list) via `GeneratingList` story |
 | `Modal` | ✓ | `Components/Modal/CompanyGuidelinesPopup`, `…/WithContent` | `550:2277` ("Company guidelines popup" — header `544:1586` + body `Frame18` + footer ChatInput + close `544:1513`) |
@@ -887,6 +887,21 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   Figma (286×~150, all values computed-match) + axe 0 violations both
   stories. Purely presentational; no interactivity.
 
+- **`AgentBlock` — 2026-07-24 pull of `488:1325`: two new block types, both
+  pure composition (no AgentBlock code change).** The frame now has SEVEN
+  types. **Skills assessment instructions** (`736:5083` closed / `736:5089`
+  opened): a static list — pinned-style handle-less gutter rows
+  (`hideDragHandle` + `keepHandleGutter`, pl-40) with pencil + toggle, no add
+  button; story `Components/AgentBlock/SkillsAssessment`. **Typical interview
+  process steps** (`736:5412` closed / `736:5418` opened): pinned Master row
+  + reorderable step rows each carrying the ToggleOptionChat time-indicator
+  `Stepper` ("Interview length … min", label-aligned, 5-min steps; Figma
+  values 20/45/45/45/45/90/30) + the "+" add button — covered by
+  `ReorderableToggleList`, whose `ToggleBlock` grew an optional
+  `minutes?: number` (rows with it render the stepper `timeIndicatorAlign=
+  "start"`; stepping updates the item and mirrors up via `onItemsChange`);
+  story `Components/AgentBlock/InterviewProcessSteps`. Both verified vs Figma
+  + axe 0 violations.
 - **`ToggleOptionChat` — reorderable toggle row composing `Toggle`
   (re-authored in Figma 2026-07-15: NO LONGER AN INPUT).** Mirrors the Figma
   "Toggle option chat" (`475:1130`): bordered white card (0.5px

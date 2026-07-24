@@ -75,6 +75,12 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
   /** Bounds for the time stepper — values clamp, arrows disable at the bound. */
   timeMin?: number;
   timeMax?: number;
+  /** Time-row alignment. `"end"` (default) right-aligns it — the base Figma
+   *  symbol `475:1130`. `"start"` left-aligns it under the label with a 32px
+   *  pad (8px card padding + 32 = the 40px label start next to a 20px grip +
+   *  12px gap) — the row instances inside "Typical interview process steps"
+   *  (`736:5418`, rows override the base row with pl `space/8`). */
+  timeIndicatorAlign?: "end" | "start";
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -113,6 +119,7 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       timeStep = 5,
       timeMin,
       timeMax,
+      timeIndicatorAlign = "end",
       className,
       ...rest
     },
@@ -189,7 +196,7 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
           </div>
         </div>
         {hasTimeIndicator && (
-          <div className={styles.timeRow}>
+          <div className={clsx(styles.timeRow, timeIndicatorAlign === "start" && styles.timeRowStart)}>
             <label htmlFor={stepperId} className={styles.timeText}>
               {timeLabel}
             </label>

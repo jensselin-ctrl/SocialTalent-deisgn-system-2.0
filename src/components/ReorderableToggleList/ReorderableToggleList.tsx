@@ -26,6 +26,11 @@ export interface ToggleBlock {
    *  `629:3253`): no drag handle (gutter kept so the label aligns), cannot be
    *  reordered, and other rows cannot be dropped above/onto its slot. */
   pinned?: boolean;
+  /** Interview length in minutes (the Figma "Typical interview process steps"
+   *  rows `736:5418`, added 2026-07-24). When set, the row shows the
+   *  time-indicator `Stepper` (label-aligned, arrows step by 5) and stepping
+   *  updates the item — mirrored up via `onItemsChange`. */
+  minutes?: number;
 }
 
 export interface ReorderableToggleListProps {
@@ -251,6 +256,14 @@ export function ReorderableToggleList({ initial, className, onItemsChange, onEdi
             }
             onEdit={onEditItem ? () => onEditItem(b.id, b.label) : undefined}
             onRemove={b.custom ? () => removeField(b.id) : undefined}
+            timeValue={b.minutes}
+            onTimeChange={
+              b.minutes !== undefined
+                ? (m) =>
+                    setItems((prev) => prev.map((x) => (x.id === b.id ? { ...x, minutes: m } : x)))
+                : undefined
+            }
+            timeIndicatorAlign="start"
             data-reorder-row={b.id}
             style={{
               boxShadow: active ? "0 6px 20px rgba(0, 0, 0, 0.12)" : undefined,

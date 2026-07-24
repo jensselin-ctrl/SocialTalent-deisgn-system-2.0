@@ -12,6 +12,7 @@ import { MessageBox } from "../MessageBox";
 import { ChatInput } from "../ChatInput";
 import { Button } from "../Button";
 import { Dropdown, type DropdownOption } from "../Dropdown";
+import { ReorderableToggleList, type ToggleBlock } from "../ReorderableToggleList";
 import { TooltipTrigger } from "../Tooltip";
 
 const meta: Meta<typeof AgentBlock> = {
@@ -56,6 +57,8 @@ export const Closed: Story = {
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <AgentBlock title="Job post blocks customisation" info="Pick which sections the agent writes." />
         <AgentBlock title="Interview types" info="Pick which interview rounds the agent plans for." />
+        <AgentBlock title="Skills assessment instructions" info="Tell the agent how skills are assessed." />
+        <AgentBlock title="Typical interview process steps" info="Define the rounds and their lengths." />
         <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." />
         <AgentBlock title="Model and data choice" info="Choose which model processes your data, and where." />
         <AgentBlock title="Make it yours" info="Add your own instructions and reference material." />
@@ -406,6 +409,90 @@ export const InterviewTypes: Story = {
   render: () => (
     <Frame>
       <InterviewTypesDemo />
+    </Frame>
+  ),
+};
+
+/**
+ * Skills assessment instructions (Figma `736:5089` opened / `736:5083`
+ * closed — added 2026-07-24). A static, non-reorderable list: every row is
+ * handle-less but gutter-aligned (`hideDragHandle` + `keepHandleGutter`,
+ * pl-40 in Figma), with the pencil action and toggle. No add button.
+ */
+const SKILLS_ASSESSMENT_ROWS = [
+  "In-interview skill assessment using situational techniques",
+  "Technical skills assessed on a separate platform",
+  "Skills capability assessed using take-home exercises",
+  "Use Cara to build take-home exercises",
+  "Use Cara to build live skills assessment scenarios",
+];
+
+export const SkillsAssessment: Story = {
+  render: () => (
+    <Frame>
+      <AgentBlock
+        title="Skills assessment instructions"
+        info="Tell the agent how skills are assessed."
+        defaultOpen
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <ToggleOptionChat
+            hideDragHandle
+            keepHandleGutter
+            label="Master instructions"
+            defaultChecked
+            onEdit={() => {}}
+          />
+          {SKILLS_ASSESSMENT_ROWS.map((label) => (
+            <ToggleOptionChat
+              key={label}
+              hideDragHandle
+              keepHandleGutter
+              label={label}
+              defaultChecked
+              onEdit={() => {}}
+            />
+          ))}
+        </div>
+      </AgentBlock>
+    </Frame>
+  ),
+};
+
+/**
+ * Typical interview process steps (Figma `736:5418` opened / `736:5412`
+ * closed — added 2026-07-24). A pinned "Master instructions" row over
+ * reorderable step rows, each carrying the time-indicator `Stepper`
+ * ("Interview length … min", label-aligned, arrows step by 5 minutes), plus
+ * the right-aligned "+" add button — all via `ReorderableToggleList` with
+ * per-item `minutes`.
+ */
+const PROCESS_STEP_ROWS: ToggleBlock[] = [
+  { id: "master", label: "Master instructions", on: true, pinned: true },
+  { id: "recruiter", label: "Recruiter screen", on: true, minutes: 20 },
+  { id: "hiring-manager", label: "Hiring manager screen", on: true, minutes: 45 },
+  { id: "behavioural", label: "Behavioural interview", on: true, minutes: 45 },
+  { id: "technical", label: "Technical/skills interview", on: true, minutes: 45 },
+  { id: "values", label: "Values/behaviours alignment interview", on: true, minutes: 45 },
+  { id: "take-home", label: "Take-home assignment", on: true, minutes: 90 },
+  { id: "online", label: "Online assessment", on: true, minutes: 30 },
+];
+
+export const InterviewProcessSteps: Story = {
+  render: () => (
+    <Frame>
+      <AgentBlock
+        title="Typical interview process steps"
+        info="Define the rounds and their lengths."
+        defaultOpen
+      >
+        <ReorderableToggleList
+          initial={PROCESS_STEP_ROWS}
+          onEditItem={() => {}}
+          className="story-process-steps"
+        />
+        <style>{`.story-process-steps { display: flex; flex-direction: column; gap: 4px; }`}</style>
+      </AgentBlock>
     </Frame>
   ),
 };
