@@ -126,7 +126,7 @@ export const Stepper = forwardRef<HTMLInputElement, StepperProps>(function Stepp
           onClick={() => stepBy(1)}
           className={styles.arrowButton}
         >
-          <Icon name="dropdown-arrow-up" size={12} />
+          <Icon name="dropdown-arrow-up" size={10} />
         </button>
         <button
           type="button"
@@ -137,7 +137,7 @@ export const Stepper = forwardRef<HTMLInputElement, StepperProps>(function Stepp
           onClick={() => stepBy(-1)}
           className={styles.arrowButton}
         >
-          <Icon name="dropdown-arrow-down" size={12} />
+          <Icon name="dropdown-arrow-down" size={10} />
         </button>
       </div>
     </div>
