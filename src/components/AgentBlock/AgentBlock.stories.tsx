@@ -12,6 +12,7 @@ import { MessageBox } from "../MessageBox";
 import { ChatInput } from "../ChatInput";
 import { Button } from "../Button";
 import { Dropdown, type DropdownOption } from "../Dropdown";
+import { PreviewHeader } from "../PreviewHeader";
 import { ReorderableToggleList, type ToggleBlock } from "../ReorderableToggleList";
 import { TooltipTrigger } from "../Tooltip";
 
@@ -663,6 +664,104 @@ export const MakeItYoursSaved: Story = {
           </>
         }
       />
+    </Frame>
+  ),
+};
+
+/**
+ * Full playbook panels (Figma "Job Post Playbook frame" `569:2234`, added
+ * 2026-07-24) — page-level compositions: a `PreviewHeader` agent header
+ * ("Header agent" variant — no icon, Saved dot) over `AgentBlock` sections
+ * separated by 0.5px hairline dividers, in a 445px white panel.
+ */
+const panelStyles: React.CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: 2,
+  width: 445,
+  backgroundColor: "var(--color-bg-default)",
+};
+
+const Divider = () => (
+  <div aria-hidden style={{ width: "100%", borderTop: "0.5px solid var(--color-border-default)" }} />
+);
+
+/** Default variant (`569:2068`): Job Post Playbook — header, opened Job post
+ *  blocks (pinned Master + reorderable rows + add), opened Model and data. */
+export const JobPostPlaybookPanel: Story = {
+  render: () => (
+    <Frame>
+      <div style={panelStyles}>
+        <PreviewHeader title="Job Post Playbook" icon={null} status={{ label: "Saved" }} />
+        <Divider />
+        <AgentBlock
+          title="Job post blocks customisation"
+          info="Pick which sections the agent writes."
+          defaultOpen
+        >
+          <ReorderableToggleList
+            initial={[
+              { id: "master", label: "Master instructions", on: true, pinned: true },
+              { id: "company", label: "About the company", on: true },
+              { id: "role", label: "About the role", on: true },
+              { id: "responsibilities", label: "Responsibilities", on: true },
+              { id: "minimum", label: "Minimum requirements", on: true },
+              { id: "preferred", label: "Preferred qualifications", on: false },
+              { id: "legal", label: "Legal, data privacy and compliance", on: true },
+            ]}
+            onEditItem={() => {}}
+            className="story-panel-list"
+          />
+        </AgentBlock>
+        <Divider />
+        <AgentBlock
+          title="Model and data choice"
+          info="Choose which model processes your data, and where."
+          defaultOpen
+        >
+          <MessageBox title="Cara Anthropic">
+            Playbooks run on your chosen model. Cara supplies the method — your data never leaves
+            your model provider.
+          </MessageBox>
+        </AgentBlock>
+        <style>{`.story-panel-list { display: flex; flex-direction: column; gap: 4px; }`}</style>
+      </div>
+    </Frame>
+  ),
+};
+
+/** Variant2 (`629:1985`): Interview guides — header, three closed guide
+ *  blocks (no dividers between them), closed Scoring rubric, opened Model
+ *  and data. */
+export const InterviewGuidesPanel: Story = {
+  render: () => (
+    <Frame>
+      <div style={panelStyles}>
+        <PreviewHeader title="Interview guides" icon={null} status={{ label: "Saved" }} />
+        <Divider />
+        <AgentBlock title="Screening questions" info="Set up the screening question guide." />
+        <AgentBlock
+          title="Skills assessment instructions"
+          info="Tell the agent how skills are assessed."
+        />
+        <AgentBlock
+          title="Typical interview process steps"
+          info="Define the rounds and their lengths."
+        />
+        <Divider />
+        <AgentBlock title="Scoring rubric" info="Define the scoring scale the agent uses." />
+        <Divider />
+        <AgentBlock
+          title="Model and data choice"
+          info="Choose which model processes your data, and where."
+          defaultOpen
+        >
+          <MessageBox title="Cara Anthropic">
+            Playbooks run on your chosen model. Cara supplies the method — your data never leaves
+            your model provider.
+          </MessageBox>
+        </AgentBlock>
+      </div>
     </Frame>
   ),
 };
