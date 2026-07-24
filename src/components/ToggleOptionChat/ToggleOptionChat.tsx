@@ -7,6 +7,7 @@ import {
 } from "react";
 import { Icon } from "../Icon/Icon";
 import { RemoveButton } from "../RemoveButton";
+import { Stepper } from "../Stepper";
 import { Toggle } from "../Toggle/Toggle";
 import { TooltipTrigger } from "../Tooltip/TooltipTrigger";
 import styles from "./ToggleOptionChat.module.css";
@@ -55,6 +56,25 @@ export interface ToggleOptionChatProps extends Omit<HTMLAttributes<HTMLDivElemen
   onRemove?: () => void;
   /** Accessible name + tooltip for the remove button. Defaults to `"Remove block"`. */
   removeLabel?: string;
+  /** Interview-length value for the time-indicator row (Figma `timeIndicator`
+   *  variant, added 735:4313 on 2026-07-24). Setting this (or
+   *  `defaultTimeValue`) renders a second right-aligned row — label +
+   *  `Stepper` + unit — and the card becomes a 16px-gap column. Controlled;
+   *  omit for uncontrolled use with `defaultTimeValue`. */
+  timeValue?: number;
+  /** Uncontrolled initial value for the time-indicator row. */
+  defaultTimeValue?: number;
+  /** Fires with the new value when the time stepper changes. */
+  onTimeChange?: (value: number) => void;
+  /** Label before the time stepper. Defaults to `"Interview length"`. */
+  timeLabel?: ReactNode;
+  /** Unit after the time stepper. Defaults to `"min"`. */
+  timeUnit?: ReactNode;
+  /** Stepper increment per arrow click. Defaults to 5. */
+  timeStep?: number;
+  /** Bounds for the time stepper — values clamp, arrows disable at the bound. */
+  timeMin?: number;
+  timeMax?: number;
 }
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
@@ -85,6 +105,14 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
       editLabel = "Edit block",
       onRemove,
       removeLabel = "Remove block",
+      timeValue,
+      defaultTimeValue,
+      onTimeChange,
+      timeLabel = "Interview length",
+      timeUnit = "min",
+      timeStep = 5,
+      timeMin,
+      timeMax,
       className,
       ...rest
     },
@@ -92,6 +120,8 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
   ) {
     const autoId = useId();
     const toggleId = id ?? autoId;
+    const stepperId = `${autoId}-time`;
+    const hasTimeIndicator = timeValue !== undefined || defaultTimeValue !== undefined;
 
     // With a visible toggle the title labels it (<label htmlFor>); without
     // one there's nothing to label, so it's a plain <span>.
@@ -109,6 +139,7 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
         className={clsx(
           styles.root,
           hideDragHandle && (keepHandleGutter ? styles.noHandleGutter : styles.noHandle),
+          hasTimeIndicator && styles.withTime,
           className,
         )}
         {...rest}
@@ -157,6 +188,23 @@ export const ToggleOptionChat = forwardRef<HTMLDivElement, ToggleOptionChatProps
             )}
           </div>
         </div>
+        {hasTimeIndicator && (
+          <div className={styles.timeRow}>
+            <label htmlFor={stepperId} className={styles.timeText}>
+              {timeLabel}
+            </label>
+            <Stepper
+              id={stepperId}
+              value={timeValue}
+              defaultValue={defaultTimeValue}
+              onChange={onTimeChange}
+              step={timeStep}
+              min={timeMin}
+              max={timeMax}
+            />
+            <span className={styles.timeText}>{timeUnit}</span>
+          </div>
+        )}
       </div>
     );
   },

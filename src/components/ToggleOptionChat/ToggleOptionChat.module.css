@@ -22,6 +22,36 @@
   padding-left: var(--space-9);
 }
 
+/* Time-indicator variant (Figma 475:1130 `timeIndicator`, added 2026-07-24):
+   the card becomes a column — header row + right-aligned time row, 16px apart. */
+.root.withTime {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5); /* 16px */
+}
+
+.root.withTime .inner {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3); /* 8px */
+  width: 100%;
+}
+
+.timeText {
+  font-family: var(--font-sans);
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 Regular */
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
 .inner {
   display: flex;
   flex: 1 0 0;

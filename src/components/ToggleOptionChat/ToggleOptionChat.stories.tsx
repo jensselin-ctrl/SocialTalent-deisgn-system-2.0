@@ -124,6 +124,33 @@ export const Removable: Story = {
   },
 };
 
+export const TimeIndicator: Story = {
+  render: () => {
+    function Demo() {
+      const [minutes, setMinutes] = useState(45);
+      return (
+        <main style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <h1 style={headingStyle}>Time indicator (Figma 475:1130 timeIndicator)</h1>
+          <ToggleOptionChat
+            label="Legal, data privacy and compliance"
+            defaultChecked
+            onEdit={() => {}}
+            onRemove={() => {}}
+            timeValue={minutes}
+            onTimeChange={setMinutes}
+            timeMin={5}
+            timeMax={120}
+          />
+          <p style={{ font: "var(--font-body-xs-size) / var(--font-body-xs-lh) var(--font-sans)", margin: 0 }}>
+            Current length: {minutes} min (arrows step by 5)
+          </p>
+        </main>
+      );
+    }
+    return <Demo />;
+  },
+};
+
 export const List: Story = {
   render: () => {
     function Demo() {
