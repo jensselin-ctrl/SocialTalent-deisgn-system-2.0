@@ -3,13 +3,27 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 300px;
-  gap: var(--space-7); /* 24 — uniform between sections, Figma re-pull 2026-07-23 (was space/9 40 to the bottom row) */
+  /* 40 — spaces .root's three children: the labelled-sections group, the
+     appearance row and the bottom row. Figma's 2026-07-27 "Frame 410"
+     (747:2310) wrapper reinstated space/9 at this level; the 24px between the
+     labelled sections themselves now lives on .sections below. */
+  gap: var(--space-9); /* 40 */
   padding: var(--space-7); /* 24 */
   background-color: var(--color-bg-default);
   border: 0.5px solid var(--color-border-default);
   border-radius: var(--radius-lg); /* Figma binds space/3 — same 8px */
   font-family: var(--font-sans);
   color: var(--color-text-primary);
+}
+
+/* Figma "Frame 410" (747:2310) — the two labelled sections in one 24px
+   column, so .root's 40px gap spaces this group against the appearance row
+   and the bottom row rather than the sections against each other. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7); /* 24 */
+  width: 100%;
 }
 
 /* "User" / "Available organisations" — label/sm caption over its content
@@ -28,6 +42,36 @@
   font-size: var(--font-label-sm-size); /* 12 */
   line-height: var(--font-label-sm-lh); /* 16 */
   font-weight: var(--font-label-sm-weight); /* 500 */
+}
+
+/* Appearance row (748:2401) — the body/xs label and the label-less Toggle as
+   a right-aligned PAIR, 16px apart, with 16px of right padding so the switch
+   sits inset from the card's content edge rather than flush with the Sign out
+   button below it. align-items: flex-end matches Figma's items-end; both
+   children are 16px tall, so it only decides where a wrapped label settles. */
+.darkModeRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  /* Explicit, because this is a <div>: without it the row is content-box, so
+     width: 100% + the right padding renders 16px WIDER than the card's content
+     column and the switch lands flush with Sign out — exactly the inset this
+     padding exists to avoid. (.orgItem gets away with the same shape only
+     because the UA stylesheet makes buttons border-box.) */
+  box-sizing: border-box;
+  gap: var(--space-5); /* 16 — label ↔ switch */
+  padding-right: var(--space-5); /* 16 */
+  width: 100%;
+}
+
+.darkModeLabel {
+  overflow-wrap: break-word;
+  min-width: 0;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+  /* The label drives the switch, so it should read as part of the control. */
+  cursor: pointer;
 }
 
 .version {
