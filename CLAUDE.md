@@ -118,6 +118,27 @@ the foundations WCAG dark-mode preview). Tokens absent from the dark block
 If a dark token looks wrong in the rendered UI, the fix is to ask the
 designer to add a dark-mode frame in Figma, not to guess a value here.
 
+**4a. `Icon` has a `contain` prop — cap the LONGEST side (added 2026-07-28).**
+By default `size` renders a square `size` × `size` box. **10 of the 146 shipped
+icons are non-square** — `submit-document` 54.4×60, `my-progress`/`reports`
+61×60, `microsoft-teams` 64×60, `check` 68×60, `logo-text-under` 215×130,
+`beta-icon` 160×60, `googleplay` 139×40, `appstore` 143×40, `logo-horizontal`
+444×69 — and in a square box SVG's default `preserveAspectRatio="xMidYMid meet"`
+letterboxes them: the artwork isn't distorted, but a wide wordmark leaves most of
+the box empty, which reads as extra padding beside adjacent content (at
+`size=32`, `logo-horizontal` draws ~5px tall inside 32px). `contain` instead
+treats `size` as a cap on the longest side and derives the other from the
+viewBox, so the box hugs the artwork — `microsoft-teams` at 32 becomes **32×30**,
+`submit-document` **29.01×32** (it's taller than wide, so the *height* is what
+gets capped). **Per Jens 2026-07-28: "the biggest side should never exceed
+32px."** Verified for all 10 non-square glyphs — longest side lands on exactly
+32.00 in every case.
+**It is opt-in on purpose.** `check` is non-square and consumed by Dropdown,
+SelectItem, SuccessBadge and UserMenuCard, so flipping the default would silently
+reflow those; `contain` defaults to `false` and is a no-op for square glyphs and
+for a non-numeric `size` (regression-checked: `check` still renders 14×14 in
+`SuccessBadge`). `AccessTable` is currently the only consumer.
+
 **4. Icons inherit `currentColor`.** The icon generator
 (`scripts/generate-icons.mjs`) rewrites hardcoded `fill="#1D1D1B"` /
 `fill="black"` to `fill="currentColor"`. Brand-colored icons (Chrome, Google,
