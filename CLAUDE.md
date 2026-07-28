@@ -255,6 +255,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `UserTag` | ✓ | `Components/UserTag/Default`, `…/NameOnly`, `…/CustomInitials`, `…/Playground` | `719:2385` ("User tag", added 2026-07-23 — composes `Initials`; single Default variant. Text is `text/primary` (fill was unbound black at first pull; the designer bound it same day — code was already on `text/primary`). Figma binds the radius to `space/3` → code uses `radius/lg` (same 8px). No new tokens; dark verified: `bg/subtle` → brand-black, text white, avatar lime) |
 | `UserMenuCard` | ✓ | `Components/UserMenuCard/Default`, `…/NoVersion`, `…/MinimalContent`, `…/Playground` | `719:3109` ("User drop out" — renamed for role, added 2026-07-23; single Default variant. Pure composition: 300px `bg/default` card, 0.5px `border/default`, p-24 `space/7` (bumped from `space/6` 20px same day), radius 8 (Figma binds `space/3`), 40px `space/9` to the bottom row; h6 title + body/xs subtitle, full-width `UserTag`, bottom row = body/xs version + secondary md `Button` `startIcon="log-out"` (Figma CTA 126×34 — matched after the Button gap/icon re-pull below). No new tokens; dark + axe verified. 2026-07-23: optional `headingSlot` prop replaces the title/subtitle block for interactive headings — added for the Cara app's org switcher; `title` is now optional, new `CustomHeading` story. Re-pulled later the same day (719:3109 redesigned): title drops to `accent/sm` (tokens.css gains `accent/default`+`accent/sm` shorthands — tokens.json defined them all along), `subtitle` gone; org rows are now first-class single-select menu items in the card (the "Dropdown menu item" symbol `722:3402`/`722:3405` — `body/xs` on `menu-item/bg`, 8px pad, 4px radius, 4px apart, selected = `bg-selected`/`text-selected` + 12px `check`), via new `orgs`/`selectedOrg`/`onOrgSelect` props (`UserMenuCardOrg` exported); uniform `space/7` 24px section gaps (was `space/9` 40 to the bottom row), title→tag gap `space/4` 12; CTA is now the **sm** secondary Button. `headingSlot` removed — superseded by the org rows before any consumer shipped it; `CustomHeading` story replaced by `SingleOrg`. Dark verified. Third same-day pass (719:3109 again, for user clarity in the flat org model): the workspace `title` is gone — each section now carries a caption via `userLabel` ("User") / `orgsLabel` ("Available organisations") props, empty string hides; sized in the same-day spacing pass to `label/sm` (12/16 Medium) `space/3` 8px above content (first cut was `label/xs` + 4px)). **2026-07-27 re-pull — the appearance row.** `748:2401` adds a "Dark mode" row **below** the orgs section (the first cut of this pull, `745:2287`, had it between the user and orgs sections as a `justify-between` row; the designer moved and re-aligned it the same day — this is the shipped shape): a `body/xs` label and a **label-less `Toggle`** as a **right-aligned pair**, `justify-content: flex-end`, `gap: space/5` 16px, `padding-right: space/5` 16px so the switch sits inset from the content edge rather than flush with Sign out, `align-items: flex-end` (Figma `items-end`; both children are 16px so it only decides where a wrapped label settles). **The row needs an explicit `box-sizing: border-box`** — it is a `<div>`, so content-box + `width: 100%` + that right padding renders it 16px WIDER than the content column and puts the switch flush with Sign out, i.e. the exact opposite of the inset (caught by measuring, not by reading the CSS; `.orgItem` only escapes the same shape because the UA stylesheet makes buttons border-box). New props `darkMode` / `onDarkModeChange` / `darkModeLabel` (default "Dark mode"); the row renders only when `darkMode` or `onDarkModeChange` is set, so consumers that do no theming get no dead switch — same rule as `orgs`. The card draws the switch and implements **no** theming: `onDarkModeChange` is where the consumer writes its own `data-theme`. The text is a real `<label htmlFor>` (`useId`) rather than the `Toggle`'s `children` slot, because `children` renders flush beside the track and Figma puts the text at the far left; the `Toggle`'s own wrapping `<label>` holds no text when `children` is omitted, so `input.labels` is `["Dark mode", ""]` and the name is announced once (verified). Same pull **re-splits the vertical rhythm** via Figma's new "Frame 410" wrapper (`747:2310`) → new `.sections` div holding only the two labelled sections at `space/7` 24px, while `.root`'s gap becomes **`space/9` 40px** and spaces its three children — section group, appearance row, bottom row (reinstating the gap the 2026-07-23 pull had flattened to a uniform 24). Verified against the symbol: 300×359 rendered = Figma's 358 + the 0.5px borders, section heights 74/92 at 24px, top-level gaps 40/40, row 251px wide (same as the sections — no overflow) with a 16px label↔switch gap and the track 16px inside the row's right edge (= 16px left of Sign out's right edge), track 38×16, travel 22px, off `#8a8a89` → on `#147d5c`, clicking the text flips it; dark = card `#343432` / border `#545452` / label + text white / knob ocean; axe 0 violations on `Default`, `DarkModeRow` and `MinimalContent`. **Storybook gotcha:** the meta's `onDarkModeChange: { action: … }` argType injects a spy into *every* story, which trips the "either prop is set" rule — `MinimalContent` has to null it explicitly or it proves the opposite of what it claims |
 | `Stepper` | ✓ | `Components/Stepper/Playground`, `…/Controlled`, `…/Bounded`, `…/Disabled` | `732:3770` ("Stepper", added 2026-07-24 — compact numeric input: `bg/default`, 0.5px `border/default`, `radius/md`, pl `space/4` / pr `space/3` / py `space/1`, 12px gap, label/xs 10px Medium value, stacked 10px `dropdown-arrow-up`/`-down` icon buttons (re-pulled 2026-07-24: arrows 12 -> 10px, column hugs). Arrows step by `step` (**default 5 per click**, per Jens); value directly editable (the "Start typing"/"Typing" variants — caret is the native cursor, moss `border/focus` on focus-within like the text fields), commit on Enter/blur, ArrowUp/Down keys step too, `min`/`max` clamp + disable the matching arrow. Controlled or uncontrolled. No new tokens; dark (bg neutral-90 / border #545452 / white text+arrows) + axe verified) |
+| `ConnectionStatus` | ✓ | `Components/ConnectionStatus/BothStates`, `…/CustomLabel`, `…/InConnectorCard` | `757:4` ("Connected", added 2026-07-28 — a component *set* with one boolean axis: `Property 1=Yes` `757:3` / `=No` `757:2`). An 8px status dot + `body/xs` `text/primary` label, `space/3` 8px apart, `items-center` → 16px tall. **Two new component tokens**, the first `connector/*` group: `--color-connector-connected` (emerald `#147D5C`) and `--color-connector-not-connected` (neutral-50 `#8A8A89`) — note the Figma variable is literally named `color/connector/Not connected` **with a space**, which the sync's `toCss()` (`"--" + name.toLowerCase().replace(/[\s\/_]+/g,"-")`) folds to `--color-connector-not-connected`, so the hand-added names match what a future REST sync will generate (checked against the script, not assumed). **No dark override** — the frame has no dark twin and `tokens:sync` can't run (no PAT), so per convention 3a both intentionally inherit light; see the designer task below, since the emerald dot measures only **2.45:1** on the `#343432` dark surface. **Geometry note:** both variants are authored at a fixed **100×16** (confirmed by querying `757:3`/`757:2` directly — the parent frame's dump reports 76/95, which are *tight visual bounds*, not the layout box; don't mistake one for the other on a re-pull). Code **hugs** instead: the two authored labels only reach 76/95, the copy is consumer-supplied, and with no fill or stroke a fixed width is visually identical on the authored cases while clipping anything longer — the `CustomLabel` story grows to 212/263px and proves it. Same call as `MessageBox`'s 286px and `RubricBlock`'s 88px example widths. The dot is a **CSS circle**, not the exported ellipse asset — the Figma node is a solid fill bound to a colour variable, so an export would freeze the colour and break theming; this is the same pattern `PreviewHeader`'s status dot already uses. A11y: dot is `aria-hidden`, the label text carries the state, so the root takes **no** `role="status"` — a list of 10 connectors shouldn't be 10 live regions; consumers that flip state at runtime wrap it in their own live region. Verified vs Figma (dot 8×8 at x=0/centre-y=8, label at x=16, 8px gap, exact token hexes, TT Hoves Pro 400 12/16) + axe 0 violations on all three stories, light and dark |
+
+| `AccessTable` | ✓ | `Components/AccessTable/Default`, `…/MultipleTools`, `…/CustomCopy` | `757:801` ("Access components", added 2026-07-28 — a component set with one axis: `Property 1=Header` `757:800` (1090×56) / `=Block` `757:799` (1090×82)). The tool-access table: a `bg/subtle` header row with **top-only** 12px corners (Figma binds tl to `radius/xl` and tr to `space/4` — both 12, the same kind of binding inconsistency as `UserTag`'s radius→`space/3`) over rows carrying a **32px** glyph (**re-pulled 2026-07-28: the icon instance `757:743` went 40 → 32×32, so the left group is now 361 wide, was 369; row height is unchanged at 82 because the 42px text column still dominates**, and per Jens a non-square glyph must never exceed 32 on its longest side — hence `Icon`'s new `contain` prop, see convention 4a) + `heading/h5` name + `body/xs` description (Figma gap `space/0`, i.e. flush), a `ConnectionStatus`, and a `body/xs` permission. **Pure composition — no new tokens.** Two reuses came straight from the frame: the status cell is a literal instance of `ConnectionStatus` (`757:3`), and the glyph is the `Zoom` symbol `33:3231` that `src/Icons/svg/` was generated from, so it renders via `<Icon name="zoom" size={40} />` rather than the exported asset (brand icons keep their colours; `icon` is a prop, the Zoom content is illustrative). **Rendered as a real `<table>`** (`thead` + `th scope="col"` + `tbody`, visually-hidden `<caption>` defaulting to "Tool access", `null` to omit) — Figma authors Header/Block as two variants of one row symbol, but this is tabular data, and stacked `<div>` rows can't tell a screen reader which column a value belongs to. **Geometry:** only the **right block is truly fixed** — 348px = 100px Connection + 96px (`space/13`) gap + 104px Permission + 48px (`space/10`) right inset — while the Tool column absorbs the remainder, which is exactly what Figma's `justify-between` does; so the table is `width: 100%` and 1090px is an example width (same call as `MessageBox`'s 286). Implemented with `<colgroup>` (cols 2/3 at 100/248 total) + `border-collapse: separate` (collapse drops the header's top radius) + **`box-sizing: border-box` and an explicit `padding-left/right: 0` reset on cells** — the UA stylesheet's `padding: 1px` on `td`/`th` otherwise sits the middle column's content 1px inside its boundary instead of flush (caught by measuring, not by reading the CSS — the same class of bug as `UserMenuCard`'s appearance row). Row hairlines are 0.5px `border/subtle` on **bottom/left/right only, no top**, so stacked rows share one line (verified: 4 rows, seams exactly 0px) and the header's fill provides the visual top edge. **Row height is content-driven:** 82px with a description (h5 26 + body/xs 16 = 42 beats the 40px icon), 80px without (the icon wins). **Known constraint:** `ConnectionStatus` doesn't wrap, and at `table-layout: auto` a long `connectionLabel` widens the 100px Connection column at the Tool column's expense (measured: a 189px label pushed it 100 → 205 and wrapped the descriptions) — documented on the prop rather than "fixed" by inventing wrap behaviour Figma doesn't specify. Verified vs the frame: 1090 wide, header 56, row 82.5 (= 82 + the 0.5px hairline), columns landing at exactly x=742 and x=938 in **both** header and body, `bg/subtle` #f3f3f2, hairline #ededed, top radii 12/12, icon 40×40, h5 18/26/600, tool gap 24; dark verified (header → brand-black #1D1D1B on the #343432 page — inverted vs light, which is just what `bg/subtle` resolves to; hairline picks up the newly-synced #545452; white text; brand icons keep colour) + axe **0 violations on all three stories in both modes**. Degrades cleanly at narrower widths (checked at 800px) |
 
 ### Behaviour beyond Figma
 
@@ -1325,7 +1328,28 @@ the next pull from Figma doesn't blow them away.
   focus-stroke note below).
 - `--button-primary-bg` light: `#147D5C` Emerald, dark: `#97F881` **Lime**
 - `--button-primary-text` light: `#FFFFFF`, dark: `#02271F` (dark text on light bg)
-- `--button-secondary-bg` light: `#FFFFFF`, dark: `#124035` (Forest)
+- `--button-secondary-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — **changed
+  from Forest `#124035` on 2026-07-28** via MCP sync of the dark buttons frame
+  `305:488`). This is the same value as dark `bg/default`, so a dark secondary
+  button is now a **lime outline directly on the page surface** rather than a
+  filled forest chip — the same treatment `button/ghost/bg` already had. Verified
+  live: bg `#343432`, border + label lime `#97F881` (9.54:1 on the surface), axe
+  0 violations on `Components/Button/Matrix` in dark.
+- `--color-border-subtle` light: `#EDEDED` (Neutral-5), dark: `#545452`
+  (Neutral-75 — **changed from Forest `#124035` on 2026-07-28** via `305:488`).
+  Note this makes it **identical to `--color-border-default` in dark**, so the
+  subtle-vs-default hairline distinction no longer exists there (in light the two
+  were already only one step apart, neutral-5 vs neutral-10). Practical effect on
+  the text fields, which use `border/subtle` for **disabled** and
+  `border/default` for resting: in dark those strokes now match — but the
+  disabled state stays unambiguous because its *fill* is still forest via
+  `bg/muted` (verified on `Components/Input/States` in dark). Separately, and
+  **pre-dating this change**: dark hairlines at `#545452` are only 1.64:1 on the
+  `#343432` surface, and a dark text field is identified by that stroke alone
+  (its fill matches the page) — below the 3:1 WCAG 1.4.11 asks of component
+  boundaries. Forest was *worse* (~1.35:1), so this sync slightly improves it;
+  flagging it as a system-level dark-mode question for the designer, not a
+  regression introduced here.
 - `--button-ghost-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — authored to
   match `bg/default`; followed it Ocean → charcoal on 2026-06-19)
 - `--card-small-bg` light: `#FFFFFF`, dark: `#343432` (Neutral-90 — swapped from
@@ -1461,7 +1485,8 @@ without credentials.
    | `512:2129` | PlaybookOption featured hover  | light *or* dark (ditto) |
    | `523:720`  | PlaybookOption small           | light *or* dark (ditto) |
    | `523:719`  | PlaybookOption small hover     | light *or* dark (ditto) |
-   | `674:3381` | Pill (neutral/brand/strong)    | light *or* dark (current Figma mode — resolved DARK on 2026-07-14) |
+   | `674:3381` | Pill (neutral/brand/strong)    | light *or* dark (current Figma mode — resolved DARK on 2026-07-14, LIGHT on 2026-07-28) |
+   | `757:4`    | Connected / connector status    | light (added 2026-07-28 — the only frame exposing `color/connector/*`) |
 
    Skip node `12:2` — it's a page, not a frame, and the tool errors with
    "you need to select a layer first."
@@ -1589,6 +1614,45 @@ without credentials.
   the Figma Variables panel.
 - **Designer task:** clean up `radius/3xl 2` and the `space/lg`/`space/5`
   duplicate aliases.
+- **Designer task (2026-07-28) — the Pill's fills are bound to variables NAMED
+  `var(--color-pill-…)`, which will break the REST sync.** Scanning `674:3381`
+  (and the Pill instance inside `142:1638`) no longer returns `color/pill/*`
+  keys. It returns keys named literally `var(--color-pill-neutral-text)`,
+  `var(--color-pill-neutral-bg)`, `var(--color-pill-brand-text)`,
+  `var(--color-pill-brand-bg)`, `var(--color-pill-strong-text)`,
+  `var(--color-pill-strong-bg)`. **The resolved values are all unchanged**, so
+  nothing is wrong in the shipped code today and no token was patched. The risk
+  is the *next real `tokens:sync`*: `toCss()` only folds spaces/slashes/
+  underscores, so a variable named `var(--color-pill-neutral-bg)` would emit the
+  invalid declaration `--var(--color-pill-neutral-bg): #f3f3f2;` **and the real
+  `--color-pill-*` tokens would be absent from the generated file** — i.e. Pill
+  silently loses its colours the first time the PAT-based sync runs. Two
+  possible causes, and I can't tell which from the MCP alone: either the
+  variables were genuinely renamed to CSS-var syntax (likely a paste into the
+  name field), or these fills are unbound and the MCP is echoing a dev-mode code
+  annotation instead of a variable. **Please check the Figma Variables panel for
+  the `pill` group** and, if the names really are `var(--color-pill-…)`, rename
+  them back to `color/pill/neutral/bg` etc. Worth a look before setting up
+  `.env.local`.
+- **Designer task (2026-07-28) — dark resolution for `color/connector/*`.** The
+  new "Connected" component set (`757:4`) binds its dot to
+  `color/connector/Connected` / `…/Not connected`, and neither has a readable
+  dark value (no dark twin of the frame; the REST `tokens:sync` can't run
+  without a PAT). Per convention 3a the code ships them inheriting light, which
+  puts the **connected dot at 2.45:1** and the not-connected dot at 3.61:1
+  against the dark `bg/default` `#343432`. It's legible but muted — and this is
+  the *exact* failure mode `PreviewHeader` already hit and solved: its status dot
+  is bound to `color/button/primary/bg` specifically because that flips
+  emerald → **Lime** in dark, whereas a token that stays emerald "is
+  near-invisible" on a dark header. Suggest giving
+  `color/connector/Connected` a dark resolution of Lime `#97F881` (≈11.9:1) to
+  match, and re-pointing the not-connected dot a step lighter (neutral-25
+  `#C1C1C1`, ≈6.9:1). **No code change needed** once Figma has them — add the
+  dark aliases to `tokens.css` (plus the `@media (prefers-color-scheme: dark)`
+  mirror) and replace the two `"???"`s in `figma-variables.json` →
+  `component.connector`. Formally these dots are exempt from WCAG 1.4.11 (the
+  label text duplicates the meaning and the dot is `aria-hidden`, which is why
+  axe passes) — this is a visual-quality task, not a compliance blocker.
 - **Component backlog:** Slider (`142:1637` — uses
   already-extracted `--color-slider-*` tokens), full Checkbox / Radio
   form controls built on top of `SelectItem` + `SelectRow` (the visual

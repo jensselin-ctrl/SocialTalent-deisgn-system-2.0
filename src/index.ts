@@ -171,6 +171,12 @@ export type { ScoringRubricProps, ScoringRubricItem } from "./components/Scoring
 export { Pill } from "./components/Pill";
 export type { PillProps, PillVariant } from "./components/Pill";
 
+export { ConnectionStatus } from "./components/ConnectionStatus";
+export type { ConnectionStatusProps } from "./components/ConnectionStatus";
+
+export { AccessTable } from "./components/AccessTable";
+export type { AccessTableProps, AccessTableRow } from "./components/AccessTable";
+
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";
 

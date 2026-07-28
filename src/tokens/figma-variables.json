@@ -369,6 +369,17 @@
         }
       }
     },
+    "connector": {
+      "_note": "Added 2026-07-28 from the 'Connected' component set (757:4), pulled in LIGHT mode. Figma names them 'color/connector/Connected' and 'color/connector/Not connected' (note the space, which the sync's toCss() folds to a hyphen -> --color-connector-not-connected). No dark-mode twin of the frame exists, so dark is unresolved and the tokens inherit light per convention 3a.",
+      "connected": {
+        "light": "#147D5C",
+        "dark": "???"
+      },
+      "notConnected": {
+        "light": "#8A8A89",
+        "dark": "???"
+      }
+    },
     "tooltip": {
       "bg": {
         "light": "#02271F",

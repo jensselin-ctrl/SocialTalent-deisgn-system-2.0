@@ -237,6 +237,15 @@
   --color-pill-strong-bg:    var(--color-green-forest);
   --color-pill-strong-text:  var(--color-brand-white);
 
+  /* ---------- Component: Connector (status dot) ----------
+     Figma color/connector/Connected + color/connector/Not connected
+     (component "Connected" 757:4, pulled 2026-07-28 in LIGHT mode).
+     No dark resolution is readable — the frame has no dark twin — so per
+     convention 3a these intentionally inherit their light value in dark.
+     See the designer task in CLAUDE.md before adding a dark override. */
+  --color-connector-connected:     var(--color-brand-emerald);
+  --color-connector-not-connected: var(--color-neutral-50);
+
   /* ---------- Component: Tooltip ---------- */
   --color-tooltip-bg:   var(--color-brand-ocean);
   --color-tooltip-text: var(--color-green-snow);

@@ -1,0 +1,32 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3); /* 8px — Figma space/3; dot ends at x=8, label starts at x=16 */
+}
+
+/* 8×8 dot. Figma draws it as an ellipse node whose fill is bound to a colour
+   variable — reproduced as a CSS circle (the same pattern PreviewHeader's
+   status dot uses) so the token drives the colour and it stays theme-aware. */
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.connected {
+  background-color: var(--color-connector-connected);
+}
+
+.notConnected {
+  background-color: var(--color-connector-not-connected);
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+  white-space: nowrap;
+}
