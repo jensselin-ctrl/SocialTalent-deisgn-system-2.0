@@ -477,7 +477,7 @@
 
   /* Borders */
   --color-border-default:           var(--color-neutral-75);
-  --color-border-subtle:            var(--color-green-forest);
+  --color-border-subtle:            var(--color-neutral-75);  /* 2026-07-28 sync: forest #124035 -> neutral-75 #545452 (305:488). Now identical to border/default in dark. */
   --color-border-strong:            var(--color-neutral-25);
   --color-border-focus:             var(--color-green-leaf);
   --color-border-brand:             var(--color-green-leaf);
@@ -525,7 +525,7 @@
   --color-button-primary-bg-hover:  var(--color-green-lime-hover);
   --color-button-primary-text:      var(--color-brand-ocean);
 
-  --color-button-secondary-bg:         var(--color-green-forest);
+  --color-button-secondary-bg:         var(--color-neutral-90);  /* 2026-07-28 sync: forest #124035 -> neutral-90 #343432 (305:488) = same as bg/default, so the dark secondary button now reads as an outline on the page surface. */
   --color-button-secondary-bg-hover:   var(--color-brand-black);
   --color-button-secondary-border:     var(--color-green-lime);
   --color-button-secondary-text:       var(--color-green-lime);
@@ -641,7 +641,7 @@
     --color-danger-text:    var(--color-status-stop-dark);
 
     --color-border-default:           var(--color-neutral-75);
-    --color-border-subtle:            var(--color-green-forest);
+    --color-border-subtle:            var(--color-neutral-75);  /* 2026-07-28 sync — mirrors [data-theme=dark] */
     --color-border-strong:            var(--color-neutral-25);
     --color-border-focus:             var(--color-green-leaf);
     --color-border-brand:             var(--color-green-leaf);
@@ -677,7 +677,7 @@
     --color-button-primary-bg:           var(--color-green-lime);
     --color-button-primary-bg-hover:     var(--color-green-lime-hover);
     --color-button-primary-text:         var(--color-brand-ocean);
-    --color-button-secondary-bg:         var(--color-green-forest);
+    --color-button-secondary-bg:         var(--color-neutral-90);  /* 2026-07-28 sync — mirrors [data-theme=dark] */
     --color-button-secondary-bg-hover:   var(--color-brand-black);
     --color-button-secondary-border:     var(--color-green-lime);
     --color-button-secondary-text:       var(--color-green-lime);

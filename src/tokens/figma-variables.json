@@ -57,8 +57,14 @@
         "nodeId": "512:2131",
         "name": "Playbook option blocks / main frame",
         "mode": "light"
+      },
+      {
+        "nodeId": "757:4",
+        "name": "Connected / connector status",
+        "mode": "light"
       }
     ],
+    "lastMcpSync": "2026-07-28 — scanned the 15 CLAUDE.md fallback nodes plus 757:4 (16 total; 12:2 skipped, it is a page). 2 changes found, both dark-mode: semantic border/subtle forest -> neutral/75 #545452, component button/secondary/bg forest -> neutral/90 #343432. Frames 142:1638, 512:2130, 512:2129 and 674:3381 were all in LIGHT mode this pass (they have resolved DARK on earlier passes), so no new dark values came from them and their existing dark entries were left untouched. NOT authoritative: the MCP path only sees variables actually consumed by these frames, so a renamed or brand-new unused variable is invisible to it — only `npm run tokens:sync` (REST, needs FIGMA_TOKEN) is complete.",
     "method": "get_variable_defs per node — values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
     "incompleteDarkResolutions": "Tokens marked 'dark: ???' need a dark-mode node to resolve. The Foundations file has only a dark-mode Buttons frame (305:488); other components' dark resolutions need to be added once dark-mode frames are produced in Figma."
   },
@@ -174,7 +180,7 @@
         "disabled": {
           "light": "#8A8A89",
           "dark": "#8A8A89",
-          "_note": "Figma inner-frame 18:2 also exposes color/text/disabled = #545452. Two distinct resolutions observed — check Figma."
+          "_note": "STILL CONFLICTING — values left untouched deliberately. 2026-07-28 MCP sync: color/text/disabled read as #545452 in BOTH 265:1052 and 401:694, and 18:2 did not expose it at all this pass; the #8A8A89 recorded here traces to the foundations WCAG sub-frame. So two frames now agree on #545452, which is also what tokens.css already ships for light (--color-text-disabled -> neutral/75). tokens.css dark ships neutral/25 #C1C1C1, which disagrees with the #8A8A89 recorded here too, and no scanned dark frame exposes the variable. Not resolved unilaterally — it's an open designer decision (see the Open TODOs) and needs the REST sync or the Figma Variables panel to settle."
         },
         "brand": {
           "light": "#147D5C",
@@ -203,8 +209,8 @@
         },
         "subtle": {
           "light": "#EDEDED",
-          "dark": "#124035",
-          "_dark_note": "Confirmed via the dark-mode Buttons frame (305:488) — Forest."
+          "dark": "#545452",
+          "_dark_note": "2026-07-28 MCP sync (305:488, dark): Forest #124035 -> neutral/75 #545452. Continues the de-green pass. NOTE this makes border/subtle identical to border/default in dark (#545452), so subtle vs default strokes no longer differ there — confirm that's intended. Light #EDEDED unchanged (re-read in 18:2 / 265:1052 / 182:276 / 401:694)."
         },
         "strong": {
           "light": "#545452",
@@ -267,7 +273,8 @@
       "secondary": {
         "bg": {
           "light": "#FFFFFF",
-          "dark": "#124035"
+          "dark": "#343432",
+          "_dark_note": "2026-07-28 MCP sync (305:488, dark): Forest #124035 -> neutral/90 #343432. That is the same value as bg/default in dark, so the dark secondary button now reads as a lime outline directly on the page surface (same treatment button/ghost/bg already had). Light #FFFFFF unchanged (re-read in 55:1913 / 265:1052)."
         },
         "bgHover": {
           "light": "#F3F3F2",
