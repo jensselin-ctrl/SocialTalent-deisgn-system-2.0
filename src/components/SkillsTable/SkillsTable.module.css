@@ -75,6 +75,10 @@
   flex-direction: column;
   gap: var(--space-0); /* 0 — title and description are flush */
   min-width: 0;
+  /* The left text side never exceeds 400px in total (Figma 762:2231's text
+     frame is authored at 400 — Jens, 2026-07-29): descriptions wrap there
+     instead of stretching on wide viewports. */
+  max-width: 400px;
 }
 
 /* Name line: the h5 name plus the optional badge, 20px apart and centred on

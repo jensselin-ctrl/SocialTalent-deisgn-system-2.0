@@ -76,6 +76,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-7); /* 24px */
+  /* The left text side never exceeds 400px in total, glyph included (the
+     757:801 blocks author their text frames inside that bound — Jens,
+     2026-07-29): descriptions wrap instead of stretching on wide viewports. */
+  max-width: 400px;
 }
 
 .icon {
