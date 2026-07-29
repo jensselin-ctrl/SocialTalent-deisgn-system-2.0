@@ -70,6 +70,16 @@
   border-right: 0.5px solid var(--color-border-subtle);
 }
 
+/* The block's last row mirrors the header: bottom corners at radius/xl
+   (Jens, 2026-07-29 — the stacked per-stage tables read as closed cards). */
+.root tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-xl);
+}
+
+.root tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-xl);
+}
+
 .taskText {
   display: flex;
   flex-direction: column;
