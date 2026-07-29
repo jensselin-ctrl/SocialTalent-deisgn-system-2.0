@@ -1,0 +1,137 @@
+/* Shares AccessTable's table grammar (757:801 authors both symbol pairs in one
+   frame): separate borders, bg/subtle header with 12px top corners, hairline
+   rows, 24px left / 48px right insets, 20px vertical cell padding. */
+
+.root {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.root th,
+.root td {
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: var(--space-6); /* 20px */
+  padding-bottom: var(--space-6);
+  vertical-align: middle;
+}
+
+/* Column 1 "Tool" — fluid, 24px in from the left edge. */
+.root th:first-child,
+.root td:first-child {
+  padding-left: var(--space-7); /* 24px */
+}
+
+/* Last level column carries the 48px right inset inside its 176px total. */
+.root th:last-child,
+.root td:last-child {
+  padding-right: var(--space-10); /* 48px */
+}
+
+/* Level columns: label and radio share one centreline — both are centred in
+   the same fixed 128px column (Figma "Frame 2"/"Frame 5": full-width 128
+   slots, radio at x=56). */
+.levelCell {
+  text-align: center;
+}
+
+/* ---------- Header row (Figma "Property 1=Skills header" 762:2232) ---------- */
+.headerCell {
+  background-color: var(--color-bg-subtle);
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+  white-space: nowrap;
+}
+
+.headerCell:first-child {
+  border-top-left-radius: var(--radius-xl);
+}
+
+.headerCell:last-child {
+  border-top-right-radius: var(--radius-xl);
+}
+
+/* ---------- Body row (Figma "Property 1=Skills Block" 762:2231) ---------- */
+.bodyCell {
+  border-bottom: 0.5px solid var(--color-border-subtle);
+}
+
+.bodyCell:first-child {
+  border-left: 0.5px solid var(--color-border-subtle);
+}
+
+.bodyCell:last-child {
+  border-right: 0.5px solid var(--color-border-subtle);
+}
+
+.taskText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0); /* 0 — title and description are flush */
+  min-width: 0;
+}
+
+/* Name line: the h5 name plus the optional badge, 20px apart and centred on
+   the 26px line — the AccessTable nameRow grammar. */
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-h5-size);
+  line-height: var(--font-h5-lh);
+  font-weight: var(--font-h5-weight);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+}
+
+/* The radio's button: a 24px hit target around the authored 16px dot (4px
+   symmetric padding — centring unchanged, target humane). */
+.selectButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2); /* 4px */
+  margin: calc(-1 * var(--space-2)); /* the extra target never shifts layout */
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+
+.selectButton:focus {
+  outline: none;
+}
+
+.selectButton:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

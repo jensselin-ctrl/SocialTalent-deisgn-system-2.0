@@ -177,6 +177,9 @@ export type { ConnectionStatusProps } from "./components/ConnectionStatus";
 export { AccessTable } from "./components/AccessTable";
 export type { AccessTableProps, AccessTableRow } from "./components/AccessTable";
 
+export { SkillsTable } from "./components/SkillsTable";
+export type { SkillsTableProps, SkillsTableRow, SkillsTableLevel } from "./components/SkillsTable";
+
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";
 
