@@ -86,6 +86,41 @@ export const MultipleTools: Story = {
 };
 
 /**
+ * `iconSlot` carries a mark the DS icon set doesn't — a consumer's own brand
+ * asset, bitmaps included. The slot renders verbatim in the glyph position
+ * (decorative); size its content to 32px on the longest side to match `icon`.
+ */
+export const CustomGlyph: Story = {
+  render: () => (
+    <main>
+      <h1 style={h1Style}>Custom glyph via iconSlot</h1>
+      <div style={{ width: 1090, maxWidth: "100%" }}>
+        <AccessTable
+          rows={[
+            ZOOM,
+            {
+              id: "acme-ats",
+              iconSlot: (
+                <svg width="32" height="32" viewBox="0 0 32 32" role="presentation">
+                  <rect width="32" height="32" rx="8" fill="var(--color-brand-emerald)" />
+                  <text x="16" y="21" textAnchor="middle" fontSize="14" fontWeight="600" fill="#fff">
+                    A
+                  </text>
+                </svg>
+              ),
+              name: "Acme ATS",
+              description: "A brand mark the icon set doesn't carry, supplied by the consumer.",
+              connected: false,
+              permission: "—",
+            },
+          ]}
+        />
+      </div>
+    </main>
+  ),
+};
+
+/**
  * `headers` overrides the column labels, per-row `connectionLabel` overrides the
  * status copy, and `description` is optional — the name then sits on its own
  * (the row shortens to 80px, since the 40px glyph becomes the tallest child).

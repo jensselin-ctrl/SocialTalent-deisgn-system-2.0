@@ -12,8 +12,16 @@ export interface AccessTableRow {
    * Leading glyph, capped at 32px on its longest side (`Icon contain`) so a
    * non-square logo keeps its aspect ratio instead of being letterboxed in a
    * square box. Brand icons keep their colours (`zoom`, `microsoft-teams`, …).
+   * Provide this OR `iconSlot`.
    */
-  icon: IconName;
+  icon?: IconName;
+  /**
+   * Custom leading glyph — for marks the DS icon set doesn't carry (a
+   * consumer's own brand asset, bitmap logos included). Rendered verbatim in
+   * the glyph position and treated as decorative; size the content to 32px on
+   * its longest side to match `icon`'s cap. Wins over `icon` when both are set.
+   */
+  iconSlot?: ReactNode;
   /** Tool name — `heading/h5`. */
   name: ReactNode;
   /** Supporting copy under the name — `body/xs`. Optional. */
@@ -106,7 +114,13 @@ export const AccessTable = forwardRef<HTMLTableElement, AccessTableProps>(functi
           <tr key={row.id}>
             <td className={styles.bodyCell}>
               <div className={styles.tool}>
-                <Icon name={row.icon} size={32} contain className={styles.icon} decorative />
+                {row.iconSlot ? (
+                  <span className={styles.icon} aria-hidden>
+                    {row.iconSlot}
+                  </span>
+                ) : (
+                  row.icon && <Icon name={row.icon} size={32} contain className={styles.icon} decorative />
+                )}
                 <div className={styles.toolText}>
                   <p className={styles.name}>{row.name}</p>
                   {row.description && <p className={styles.description}>{row.description}</p>}
