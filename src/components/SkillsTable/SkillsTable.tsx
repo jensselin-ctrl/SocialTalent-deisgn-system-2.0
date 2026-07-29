@@ -41,8 +41,12 @@ export interface SkillsTableProps extends Omit<HTMLAttributes<HTMLTableElement>,
   onChange?: (rowId: string, levelId: string) => void;
   /** Render non-interactive dots (e.g. a viewer without edit rights). */
   readOnly?: boolean;
-  /** Column heading over the task column. Defaults to "Tool" (as authored). */
-  headers?: { task?: ReactNode };
+  /**
+   * The first column's heading: the STAGE this group of skills belongs to
+   * (the re-pulled `762:2232` authors "Plan" — one SkillsTable per stage,
+   * each header naming its stage).
+   */
+  stage: ReactNode;
   /**
    * Accessible name for the table, rendered as a visually-hidden `<caption>`.
    * Defaults to "Task autonomy". Pass `null` to omit it and supply your own
@@ -70,10 +74,9 @@ const clsx = (...c: Array<string | false | null | undefined>) => c.filter(Boolea
  * 48px right inset); the task column absorbs the rest.
  */
 export const SkillsTable = forwardRef<HTMLTableElement, SkillsTableProps>(function SkillsTable(
-  { levels, rows, onChange, readOnly = false, headers, caption = "Task autonomy", className, ...rest },
+  { levels, rows, onChange, readOnly = false, stage, caption = "Task autonomy", className, ...rest },
   ref,
 ) {
-  const { task = "Tool" } = headers ?? {};
   const interactive = !readOnly && onChange !== undefined;
 
   const radioLabel = (row: SkillsTableRow, level: SkillsTableLevel) =>
@@ -93,7 +96,7 @@ export const SkillsTable = forwardRef<HTMLTableElement, SkillsTableProps>(functi
       <thead>
         <tr>
           <th scope="col" className={styles.headerCell}>
-            {task}
+            {stage}
           </th>
           {levels.map((level) => (
             <th scope="col" key={level.id} className={clsx(styles.headerCell, styles.levelCell)}>

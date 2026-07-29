@@ -46,7 +46,7 @@ export const Default: Story = {
     <main>
       <h1 style={h1Style}>Task autonomy</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
-        <SkillsTable levels={LEVELS} rows={[INTAKE]} onChange={() => {}} />
+        <SkillsTable stage="Plan" levels={LEVELS} rows={[INTAKE]} onChange={() => {}} />
       </div>
     </main>
   ),
@@ -84,7 +84,7 @@ export const Interactive: Story = {
       <main>
         <h1 style={h1Style}>Task autonomy — interactive</h1>
         <div style={{ width: 1090, maxWidth: "100%" }}>
-          <SkillsTable levels={LEVELS} rows={rows} onChange={(rowId, levelId) => setValues((v) => ({ ...v, [rowId]: levelId }))} />
+          <SkillsTable stage="Plan" levels={LEVELS} rows={rows} onChange={(rowId, levelId) => setValues((v) => ({ ...v, [rowId]: levelId }))} />
         </div>
       </main>
     );
@@ -100,7 +100,7 @@ export const ReadOnly: Story = {
     <main>
       <h1 style={h1Style}>Task autonomy — read only</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
-        <SkillsTable levels={LEVELS} rows={[{ ...INTAKE, value: "draft_only" }]} readOnly />
+        <SkillsTable stage="Plan" levels={LEVELS} rows={[{ ...INTAKE, value: "draft_only" }]} readOnly />
       </div>
     </main>
   ),
