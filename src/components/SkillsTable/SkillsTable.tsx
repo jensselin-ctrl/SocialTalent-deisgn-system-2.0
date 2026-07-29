@@ -42,6 +42,12 @@ export interface SkillsTableProps extends Omit<HTMLAttributes<HTMLTableElement>,
   /** Render non-interactive dots (e.g. a viewer without edit rights). */
   readOnly?: boolean;
   /**
+   * Tooltip on every read-only dot — tell the viewer WHY it isn't clickable
+   * (e.g. "Org admins set autonomy levels."). Rendered as `title` alongside
+   * the `aria-disabled` the dots already carry.
+   */
+  readOnlyTitle?: string;
+  /**
    * The first column's heading: the STAGE this group of skills belongs to
    * (the re-pulled `762:2232` authors "Plan" — one SkillsTable per stage,
    * each header naming its stage).
@@ -74,7 +80,7 @@ const clsx = (...c: Array<string | false | null | undefined>) => c.filter(Boolea
  * 48px right inset); the task column absorbs the rest.
  */
 export const SkillsTable = forwardRef<HTMLTableElement, SkillsTableProps>(function SkillsTable(
-  { levels, rows, onChange, readOnly = false, stage, caption = "Task autonomy", className, ...rest },
+  { levels, rows, onChange, readOnly = false, readOnlyTitle, stage, caption = "Task autonomy", className, ...rest },
   ref,
 ) {
   const interactive = !readOnly && onChange !== undefined;
@@ -138,6 +144,7 @@ export const SkillsTable = forwardRef<HTMLTableElement, SkillsTableProps>(functi
                     aria-checked={row.value === level.id}
                     aria-disabled
                     aria-label={radioLabel(row, level)}
+                    title={readOnlyTitle}
                   />
                 )}
               </td>

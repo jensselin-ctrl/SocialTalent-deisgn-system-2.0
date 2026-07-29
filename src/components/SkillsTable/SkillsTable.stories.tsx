@@ -100,7 +100,7 @@ export const ReadOnly: Story = {
     <main>
       <h1 style={h1Style}>Task autonomy — read only</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
-        <SkillsTable stage="Plan" levels={LEVELS} rows={[{ ...INTAKE, value: "draft_only" }]} readOnly />
+        <SkillsTable stage="Plan" levels={LEVELS} rows={[{ ...INTAKE, value: "draft_only" }]} readOnly readOnlyTitle="Org admins set autonomy levels." />
       </div>
     </main>
   ),
