@@ -46,14 +46,24 @@
   white-space: nowrap;
 }
 
-/* Figma rounds only the TOP corners (tl radius/xl, tr bound to space/4 — both
-   12px). The last body row is deliberately square, matching the frame. */
+/* Header rounds the top corners (tl radius/xl, tr bound to space/4 — both
+   12px); since 2026-07-29 the LAST row mirrors them at the bottom (Jens —
+   the table reads as a closed card; the original frame's square bottom is
+   superseded). */
 .headerCell:first-child {
   border-top-left-radius: var(--radius-xl);
 }
 
 .headerCell:last-child {
   border-top-right-radius: var(--radius-xl);
+}
+
+.root tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-xl);
+}
+
+.root tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-xl);
 }
 
 /* ---------- Body row (Figma "Property 1=Block" 757:799) ----------
