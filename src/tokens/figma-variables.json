@@ -104,7 +104,7 @@
         "stop-dark": "#F87171",
         "link": "#0038FF",
         "link-dark": "#87A0FF",
-        "_note": "stop-dark is a code-side addition (not yet in Figma). 5.70:1 on brand-ocean — see CLAUDE.md → Open TODOs for the designer ask."
+        "_note": "NOW IN FIGMA as of the 2026-07-29 library read — the variable is named `color/status/Stop dark` (capital S, space) and color/danger/text aliases it in Dark. toCss() folds that to --color-status-stop-dark, which is exactly the name already shipped, so no code change is needed and the old designer ask is closed."
       }
     },
     "space": {
@@ -152,12 +152,14 @@
         },
         "subtle": {
           "light": "#F3F3F2",
-          "dark": "#1D1D1B",
+          "dark": "#545452",
+          "_dark_note": "CORRECTED 2026-07-29 from the variable library (use_figma): dark aliases color/neutral/75 #545452, NOT brand-black #1D1D1B as tokens.css had shipped. Consequence: bg/subtle is a LIGHTER band than the #343432 page in dark, not a darker one — which is what the AccessTable header and MessageBox now render.",
           "_note": "Light = neutral/2-5 #F3F3F2. tokens.css was aliasing green-snow #F2F6F2 (a green-tinted near-white) until 2026-07-01 — realigned to neutral/2-5 to match this mirror + the de-green pass. Confirm via REST sync (no scanned frame exposes color/bg/subtle)."
         },
         "muted": {
           "light": "#EDEDED",
-          "dark": "???"
+          "dark": "#124035",
+          "_dark_note": "Resolved 2026-07-29 from the variable library: aliases color/green/forest. Matches what Input's disabled fill already renders in dark."
         },
         "brandSubtle": {
           "light": "#EBF5EB",
@@ -178,9 +180,9 @@
           "dark": "#8A8A89"
         },
         "disabled": {
-          "light": "#8A8A89",
-          "dark": "#8A8A89",
-          "_note": "STILL CONFLICTING — values left untouched deliberately. 2026-07-28 MCP sync: color/text/disabled read as #545452 in BOTH 265:1052 and 401:694, and 18:2 did not expose it at all this pass; the #8A8A89 recorded here traces to the foundations WCAG sub-frame. So two frames now agree on #545452, which is also what tokens.css already ships for light (--color-text-disabled -> neutral/75). tokens.css dark ships neutral/25 #C1C1C1, which disagrees with the #8A8A89 recorded here too, and no scanned dark frame exposes the variable. Not resolved unilaterally — it's an open designer decision (see the Open TODOs) and needs the REST sync or the Figma Variables panel to settle."
+          "light": "#545452",
+          "dark": "#C1C1C1",
+          "_note": "RESOLVED 2026-07-29 by reading the variable library directly (use_figma): color/text/disabled aliases color/neutral/75 #545452 in Light and color/neutral/25 #C1C1C1 in Dark. tokens.css already shipped exactly that, so the code was right and THIS MIRROR was the stale one (it had recorded #8A8A89 for both modes from a foundations sub-frame). No code change needed."
         },
         "brand": {
           "light": "#147D5C",
@@ -370,14 +372,14 @@
       }
     },
     "connector": {
-      "_note": "Added 2026-07-28 from the 'Connected' component set (757:4), pulled in LIGHT mode. Figma names them 'color/connector/Connected' and 'color/connector/Not connected' (note the space, which the sync's toCss() folds to a hyphen -> --color-connector-not-connected). No dark-mode twin of the frame exists, so dark is unresolved and the tokens inherit light per convention 3a.",
+      "_note": "Added 2026-07-28 from the 'Connected' component set (757:4), pulled in LIGHT mode. Figma names them 'color/connector/Connected' and 'color/connector/Not connected' (note the space, which the sync's toCss() folds to a hyphen -> --color-connector-not-connected). CORRECTED 2026-07-29: dark values WERE authored all along (Connected -> color/green/leaf #00A75D, Not connected -> color/neutral/10 #E2E2E2). The first pull recorded them as unresolved because a per-frame get_variable_defs read only ever exposes the frame's CURRENT mode; reading the variable library directly via use_figma (getLocalVariablesAsync) returns every mode.",
       "connected": {
         "light": "#147D5C",
-        "dark": "???"
+        "dark": "#00A75D"
       },
       "notConnected": {
         "light": "#8A8A89",
-        "dark": "???"
+        "dark": "#E2E2E2"
       }
     },
     "tooltip": {

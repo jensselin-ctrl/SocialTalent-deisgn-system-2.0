@@ -463,7 +463,7 @@
 [data-theme="dark"] {
   /* Backgrounds */
   --color-bg-default:      var(--color-neutral-90);
-  --color-bg-subtle:       var(--color-brand-black);
+  --color-bg-subtle:       var(--color-neutral-75);  /* 2026-07-29: was brand-black #1D1D1B — the variable library says neutral/75 #545452, i.e. a LIGHTER band than the #343432 page, not darker */
   --color-bg-muted:        var(--color-green-forest);
   --color-bg-inverse:      var(--color-brand-white);
   --color-bg-brand:        var(--color-brand-emerald);   /* same */
@@ -559,6 +559,14 @@
   --color-pill-strong-bg:    var(--color-green-pistache);
   --color-pill-strong-text:  var(--color-brand-black);
 
+  /* ---------- Component: Connector (status dot) (dark) ----------
+     Read straight from the variable library 2026-07-29 (use_figma —
+     getLocalVariablesAsync resolves BOTH modes, unlike a per-frame MCP read,
+     which only ever exposes the frame's current mode). These dark values were
+     authored all along; the first pull shipped without them by mistake. */
+  --color-connector-connected:     var(--color-green-leaf);
+  --color-connector-not-connected: var(--color-neutral-10);
+
   /* ---------- Component: Card / Playbook option (dark) ----------
      Verified 2026-07-02 by resolving the redesigned gradient-card symbols
      (512:2130/2129 + 523:720/719) in dark via the MCP sync: the FEATURED
@@ -634,7 +642,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-bg-default:      var(--color-neutral-90);
-    --color-bg-subtle:       var(--color-brand-black);
+    --color-bg-subtle:       var(--color-neutral-75);  /* 2026-07-29 — mirrors [data-theme=dark] */
     --color-bg-muted:        var(--color-green-forest);
     --color-bg-inverse:      var(--color-brand-white);
     --color-bg-brand-subtle: var(--color-green-forest);
@@ -702,6 +710,9 @@
     --color-pill-brand-text:             var(--color-brand-ocean);
     --color-pill-strong-bg:              var(--color-green-pistache);
     --color-pill-strong-text:            var(--color-brand-black);
+
+    --color-connector-connected:         var(--color-green-leaf);      /* 2026-07-29 — mirrors [data-theme=dark] */
+    --color-connector-not-connected:     var(--color-neutral-10);
 
     --color-card-icon-fg:             var(--color-brand-ocean);
     --color-card-icon-bg:             var(--color-green-lime);
