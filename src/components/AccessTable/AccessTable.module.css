@@ -1,5 +1,11 @@
 .root {
   width: 100%;
+  /* Containing block for the visually-hidden caption: without this the
+     caption's position:absolute resolves against the PAGE (no positioned
+     ancestor), so it sits at its static position — potentially thousands of
+     pixels down inside a scroll container — and stretches the document
+     (found live 2026-07-29: /skills scrolled ~3200px of void). */
+  position: relative;
   /* separate + zero spacing keeps the per-row l/r/b hairlines crisp and lets the
      header cells carry the top radius (border-collapse: collapse drops it). */
   border-collapse: separate;

@@ -4,6 +4,12 @@
 
 .root {
   width: 100%;
+  /* Containing block for the visually-hidden caption: without this the
+     caption's position:absolute resolves against the PAGE (no positioned
+     ancestor), so it sits at its static position — potentially thousands of
+     pixels down inside a scroll container — and stretches the document
+     (found live 2026-07-29: /skills scrolled ~3200px of void). */
+  position: relative;
   border-collapse: separate;
   border-spacing: 0;
   font-family: var(--font-family-body);
