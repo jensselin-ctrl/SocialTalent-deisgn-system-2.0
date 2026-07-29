@@ -66,7 +66,8 @@
     ],
     "lastMcpSync": "2026-07-28 — scanned the 15 CLAUDE.md fallback nodes plus 757:4 (16 total; 12:2 skipped, it is a page). 2 changes found, both dark-mode: semantic border/subtle forest -> neutral/75 #545452, component button/secondary/bg forest -> neutral/90 #343432. Frames 142:1638, 512:2130, 512:2129 and 674:3381 were all in LIGHT mode this pass (they have resolved DARK on earlier passes), so no new dark values came from them and their existing dark entries were left untouched. NOT authoritative: the MCP path only sees variables actually consumed by these frames, so a renamed or brand-new unused variable is invisible to it — only `npm run tokens:sync` (REST, needs FIGMA_TOKEN) is complete.",
     "method": "get_variable_defs per node — values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
-    "incompleteDarkResolutions": "Tokens marked 'dark: ???' need a dark-mode node to resolve. The Foundations file has only a dark-mode Buttons frame (305:488); other components' dark resolutions need to be added once dark-mode frames are produced in Figma."
+    "incompleteDarkResolutions": "Tokens marked 'dark: ???' need a dark-mode node to resolve. The Foundations file has only a dark-mode Buttons frame (305:488); other components' dark resolutions need to be added once dark-mode frames are produced in Figma.",
+    "lastFullSweep": "2026-07-29 — FULL sweep against the variable library read via use_figma (getLocalVariablesAsync: 86 primitives + 115 semantic colours, every mode, alias chains resolved). This is the first complete sync done without a Figma PAT; it supersedes the per-frame MCP fallback, which can only see one mode per frame and only variables a frame consumes. Code fixes: bg/brandSubtle light green-frost -> neutral/2-5; card/bg/default + card/bg/hover light realigned AND given the dark overrides they never had; card/small/iconBg/hover dark pistache -> moss (Figma reverted it); card/small/iconFg + card/small/text light re-aliased brand-black -> neutral/black (identical #1D1D1B). Verified: the [data-theme=dark] block and the @media (prefers-color-scheme: dark) mirror are now in step for every token whose dark differs from light. Deliberately NOT changed: --color-icon-danger keeps its dark status/stop-dark #F87171 override (Figma says stop #D91919, which fails contrast on the dark surface — a documented code-side a11y decision), and --color-shadow-default keeps its alpha. Outstanding in Figma: two stray white variables named `Color` and `color/Color` would generate junk --color / --color-color."
   },
   "primitive": {
     "color": {
@@ -159,11 +160,13 @@
         "muted": {
           "light": "#EDEDED",
           "dark": "#124035",
-          "_dark_note": "Resolved 2026-07-29 from the variable library: aliases color/green/forest. Matches what Input's disabled fill already renders in dark."
+          "_dark_note": "Resolved 2026-07-29 from the variable library: aliases color/green/forest. Matches what Input's disabled fill already renders in dark.",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "brandSubtle": {
-          "light": "#EBF5EB",
-          "dark": "#124035"
+          "light": "#F3F3F2",
+          "dark": "#124035",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         }
       },
       "text": {
@@ -220,7 +223,8 @@
         },
         "interactive": {
           "light": "#545452",
-          "dark": "#C1C1C1"
+          "dark": "#C1C1C1",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "focus": {
           "light": "#659A7E",
@@ -237,13 +241,15 @@
       "danger": {
         "text": {
           "light": "#D91919",
-          "dark": "???"
+          "dark": "#F87171",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         }
       },
       "input": {
         "placeholder": {
           "light": "#545452",
-          "dark": "???"
+          "dark": "#C1C1C1",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         }
       },
       "shadow": {
@@ -280,8 +286,9 @@
         },
         "bgHover": {
           "light": "#F3F3F2",
-          "dark": "???",
-          "_note": "Changed pastel #C2F4C4 -> neutral/2-5 #F3F3F2 (2026-07-01 MCP sync, node 55:1913). De-green pass."
+          "dark": "#1D1D1B",
+          "_note": "Changed pastel #C2F4C4 -> neutral/2-5 #F3F3F2 (2026-07-01 MCP sync, node 55:1913). De-green pass.",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "text": {
           "light": "#02271F",
@@ -289,7 +296,8 @@
         },
         "textHover": {
           "light": "#02271F",
-          "dark": "???"
+          "dark": "#97F881",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "border": {
           "light": "#02271F",
@@ -319,7 +327,8 @@
         },
         "bgHover": {
           "light": "#A91B1B",
-          "dark": "???"
+          "dark": "#A91B1B",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "text": {
           "light": "#FFFFFF",
@@ -395,24 +404,29 @@
     "menuItem": {
       "bg": {
         "light": "#F2F6F2",
-        "dark": "???"
+        "dark": "#545452",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       },
       "bgHover": {
         "light": "#E2E2E2",
-        "dark": "???",
-        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 182:276). Aliases color/neutral/10."
+        "dark": "#124035",
+        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 182:276). Aliases color/neutral/10.",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       },
       "bgSelected": {
         "light": "#124035",
-        "dark": "???"
+        "dark": "#97F881",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       },
       "textHover": {
         "light": "#1D1D1B",
-        "dark": "???"
+        "dark": "#FFFFFF",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       },
       "textSelected": {
         "light": "#FFFFFF",
-        "dark": "???"
+        "dark": "#1D1D1B",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       }
     },
     "dropdown": {
@@ -462,15 +476,17 @@
       },
       "trackSquare": {
         "light": "#97F881",
-        "dark": "???",
-        "_figmaName": "color/slider/Track square"
+        "dark": "#E2FFDC",
+        "_figmaName": "color/slider/Track square",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       }
     },
     "sidebar": {
       "border": {
         "light": "#E2E2E2",
-        "dark": "???",
-        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 153:19). Aliases color/neutral/10."
+        "dark": "#E2E2E2",
+        "_note": "Changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 153:19). Aliases color/neutral/10.",
+        "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
       }
     },
     "toggle": {
@@ -527,12 +543,14 @@
       },
       "bg": {
         "default": {
-          "light": "#F3F3F2",
-          "dark": "#545452"
+          "light": "#E2E2E2",
+          "dark": "#545452",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "hover": {
-          "light": "#EBF5EB",
-          "dark": "#124035"
+          "light": "#C1C1C1",
+          "dark": "#124035",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "_note": "Unused by featured since the 2026-07-02 gradient redesign."
       },
@@ -543,7 +561,8 @@
       "small": {
         "iconFg": {
           "light": "#1D1D1B",
-          "dark": "#FFFFFF"
+          "dark": "#FFFFFF",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         },
         "iconBg": {
           "default": {
@@ -552,7 +571,8 @@
           },
           "hover": {
             "light": "#E2E2E2",
-            "dark": "#CBE8C5"
+            "dark": "#659A7E",
+            "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
           }
         },
         "bg": {
@@ -568,7 +588,8 @@
         "_note": "Light small-card tokens de-greened 2026-07-01 (MCP sync, nodes 523:720 + 523:719): iconBg/default frost #EBF5EB -> neutral/2-5 #F3F3F2; iconBg/hover pastel #C2F4C4 -> neutral/10 #E2E2E2; bg/hover snow #F2F6F2 -> neutral/2-5 #F3F3F2. Dark unchanged. Featured-variant tokens (iconBg/bg above) were re-pulled and are UNCHANGED — the green accent is retained on featured cards.",
         "text": {
           "light": "#1D1D1B",
-          "dark": "#FFFFFF"
+          "dark": "#FFFFFF",
+          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
         }
       },
       "_note": "Playbook option blocks (512:2131, PlaybookOption). FEATURED redesigned 2026-07-02: three gradient schemes (Figma variables gradient/1 emerald #147D5C->leaf #00A75D, gradient/2 forest #124035->emerald, gradient/3 ocean #02271F->forest; 90deg default, rotated to 270deg on hover). Gradient variables can't be serialised by the MCP/sync, so they are composed from primitives in PlaybookOption.module.css; the gradient bg is assumed mode-invariant. Solid-color card tokens verified in BOTH modes 2026-07-02 by resolving the symbols per mode via MCP: light = white text/glyph, leaf badge, neutral-75 badge on hover; dark = white text, OCEAN glyph on a LIME badge (lime-hover on hover). card/bg + card/bg/hover below are RETIRED for featured (kept for legacy). SMALL variant: dark iconBg/hover changed moss #659A7E -> pistache #CBE8C5 (pulled 2026-07-02); other small values unchanged."

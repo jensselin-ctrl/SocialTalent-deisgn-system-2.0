@@ -141,7 +141,7 @@
   --color-bg-muted:        var(--color-neutral-5);
   --color-bg-inverse:      var(--color-brand-ocean);
   --color-bg-brand:        var(--color-brand-emerald);
-  --color-bg-brand-subtle: var(--color-green-frost);
+  --color-bg-brand-subtle: var(--color-neutral-2-5);  /* 2026-07-29 sweep: green-frost #EBF5EB -> neutral/2-5 #F3F3F2 (de-green pass; backs the UserMessage bubble + LoginButton) */
 
   /* Text */
   --color-text-primary:    var(--color-brand-black);
@@ -296,13 +296,13 @@
   /* card/bg + card/bg-hover: unused by the featured card since the 2026-07-02
      gradient redesign (bg is now gradient/1..3, composed from primitives in
      PlaybookOption.module.css). Kept for legacy consumers. */
-  --color-card-bg:                  var(--color-neutral-2-5);
-  --color-card-bg-hover:            var(--color-green-frost);
+  --color-card-bg:                  var(--color-neutral-10);   /* 2026-07-29 sweep: neutral/2-5 -> neutral/10 #E2E2E2 (retired token, no consumers) */
+  --color-card-bg-hover:            var(--color-neutral-25);   /* 2026-07-29 sweep: green-frost -> neutral/25 #C1C1C1 */
 
-  --color-card-small-icon-fg:       var(--color-brand-black);
+  --color-card-small-icon-fg:       var(--color-neutral-black);  /* 2026-07-29 sweep: identical #1D1D1B, but Figma aliases neutral/black */
   --color-card-small-icon-bg:       var(--color-neutral-2-5);
   --color-card-small-icon-bg-hover: var(--color-neutral-10);
-  --color-card-small-text:          var(--color-brand-black);
+  --color-card-small-text:          var(--color-neutral-black);  /* 2026-07-29 sweep: identical #1D1D1B, Figma aliases neutral/black */
   --color-card-small-bg:            var(--color-brand-white);
   --color-card-small-bg-hover:      var(--color-neutral-2-5);
 
@@ -577,9 +577,11 @@
   --color-card-icon-bg:             var(--color-green-lime);
   --color-card-icon-bg-hover:       var(--color-green-lime-hover);
 
+  --color-card-bg:                  var(--color-neutral-75);      /* 2026-07-29 sweep: this token had NO dark override at all */
+  --color-card-bg-hover:            var(--color-green-forest);
   --color-card-small-icon-fg:       var(--color-brand-white);
   --color-card-small-icon-bg:       var(--color-green-moss);
-  --color-card-small-icon-bg-hover: var(--color-green-pistache); /* was moss; changed in Figma, pulled 2026-07-02 */
+  --color-card-small-icon-bg-hover: var(--color-green-moss);      /* 2026-07-29 sweep: BACK to moss #659A7E — Figma moved this to pistache (pulled 2026-07-02) and has since reverted it */
   --color-card-small-text:          var(--color-brand-white);
   --color-card-small-bg:            var(--color-neutral-90);
   --color-card-small-bg-hover:      var(--color-green-forest);
@@ -717,9 +719,11 @@
     --color-card-icon-fg:             var(--color-brand-ocean);
     --color-card-icon-bg:             var(--color-green-lime);
     --color-card-icon-bg-hover:       var(--color-green-lime-hover);
+    --color-card-bg:                  var(--color-neutral-75);      /* 2026-07-29 sweep — mirrors [data-theme=dark] */
+    --color-card-bg-hover:            var(--color-green-forest);
     --color-card-small-icon-fg:       var(--color-brand-white);
     --color-card-small-icon-bg:       var(--color-green-moss);
-    --color-card-small-icon-bg-hover: var(--color-green-pistache);
+    --color-card-small-icon-bg-hover: var(--color-green-moss);      /* 2026-07-29 sweep — mirrors [data-theme=dark] */
     --color-card-small-text:          var(--color-brand-white);
     --color-card-small-bg:            var(--color-neutral-90);
     --color-card-small-bg-hover:      var(--color-green-forest);
