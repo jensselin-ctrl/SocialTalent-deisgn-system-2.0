@@ -89,6 +89,15 @@
   min-width: 0;
 }
 
+/* Name line: the h5 name plus the optional badge, 20px apart and centred on
+   the 26px line (Figma 757:799 — Pill at y=3 inside the name frame). */
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
 .name {
   margin: 0;
   font-size: var(--font-h5-size);

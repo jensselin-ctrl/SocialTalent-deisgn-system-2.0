@@ -24,6 +24,11 @@ export interface AccessTableRow {
   iconSlot?: ReactNode;
   /** Tool name — `heading/h5`. */
   name: ReactNode;
+  /**
+   * Badge on the name line — rendered 20px after the name, vertically centred
+   * (Figma `757:799`'s Pill slot; typically a `Pill`, e.g. "Coming soon").
+   */
+  badge?: ReactNode;
   /** Supporting copy under the name — `body/xs`. Optional. */
   description?: ReactNode;
   /** Drives the `ConnectionStatus` dot + label in the Connection column. */
@@ -122,7 +127,10 @@ export const AccessTable = forwardRef<HTMLTableElement, AccessTableProps>(functi
                   row.icon && <Icon name={row.icon} size={32} contain className={styles.icon} decorative />
                 )}
                 <div className={styles.toolText}>
-                  <p className={styles.name}>{row.name}</p>
+                  <div className={styles.nameRow}>
+                    <p className={styles.name}>{row.name}</p>
+                    {row.badge}
+                  </div>
                   {row.description && <p className={styles.description}>{row.description}</p>}
                 </div>
               </div>

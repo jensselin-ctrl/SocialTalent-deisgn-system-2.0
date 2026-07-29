@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AccessTable, type AccessTableRow } from "./AccessTable";
+import { Pill } from "../Pill";
 
 const meta: Meta<typeof AccessTable> = {
   title: "Components/AccessTable",
@@ -27,16 +28,19 @@ const ZOOM: AccessTableRow = {
 };
 
 /**
- * The Figma frame as authored (`757:801`) — the `bg/subtle` header row over a
- * single connected tool row. The table fills its container; Figma's 1090px is
- * an example width, so the story constrains it to show the authored proportions.
+ * The Figma frame as authored (`757:801`, re-pulled 2026-07-29) — the
+ * `bg/subtle` header row over a single connected tool row, whose "Coming soon"
+ * `Pill` sits on the NAME line via `badge` (20px after the name, centred; the
+ * Connection column stays a plain `ConnectionStatus`). The table fills its
+ * container; Figma's 1090px is an example width, so the story constrains it to
+ * show the authored proportions.
  */
 export const Default: Story = {
   render: () => (
     <main>
       <h1 style={h1Style}>Tool access</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
-        <AccessTable rows={[ZOOM]} />
+        <AccessTable rows={[{ ...ZOOM, badge: <Pill variant="neutral">Coming soon</Pill> }]} />
       </div>
     </main>
   ),
