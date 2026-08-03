@@ -551,9 +551,12 @@
 
   /* ---------- Component: Pill (dark) ----------
      Pulled live from 674:3381 with the frame in dark mode (2026-07-14).
-     Brand follows the primary-button pattern (emerald -> lime). */
+     Brand follows the primary-button pattern (emerald -> lime).
+     neutral/text re-pointed neutral/25 -> neutral/2-5 in Figma on 2026-08-03:
+     #C1C1C1 on the #545452 chip was 4.21:1 and failed AA for 12px Regular;
+     #F3F3F2 gives 6.84:1. */
   --color-pill-neutral-bg:   var(--color-neutral-75);
-  --color-pill-neutral-text: var(--color-neutral-25);
+  --color-pill-neutral-text: var(--color-neutral-2-5);
   --color-pill-brand-bg:     var(--color-green-lime);
   --color-pill-brand-text:   var(--color-brand-ocean);
   --color-pill-strong-bg:    var(--color-green-pistache);
@@ -707,7 +710,7 @@
     --color-button-sleep-bg:             var(--color-neutral-75);
 
     --color-pill-neutral-bg:             var(--color-neutral-75);
-    --color-pill-neutral-text:           var(--color-neutral-25);
+    --color-pill-neutral-text:           var(--color-neutral-2-5); /* 2026-08-03: was neutral/25, failed AA at 4.21:1 */
     --color-pill-brand-bg:               var(--color-green-lime);
     --color-pill-brand-text:             var(--color-brand-ocean);
     --color-pill-strong-bg:              var(--color-green-pistache);

@@ -356,7 +356,8 @@
         },
         "text": {
           "light": "#545452",
-          "dark": "#C1C1C1"
+          "dark": "#F3F3F2",
+          "_dark_note": "2026-08-03: re-pointed in Figma neutral/25 #C1C1C1 -> neutral/2-5 #F3F3F2. The old pairing gave 4.21:1 on the #545452 chip and failed AA for 12px Regular text; the new one gives 6.84:1. Light was already 6.84:1 and is unchanged."
         }
       },
       "brand": {
