@@ -105,7 +105,9 @@
 .toolText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-0); /* 0 — title and description are flush */
+  /* 4px — the 2026-08-03 re-pull of 757:799 changed this from space/0 (flush)
+     to space/2, which is the whole of the block's 82 → 86px growth. */
+  gap: var(--space-2);
   min-width: 0;
 }
 

@@ -89,7 +89,9 @@
 .taskText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-0); /* 0 — title and description are flush */
+  /* 4px — the 2026-08-03 re-pull of 762:2231 changed this from space/0 (flush)
+     to space/2, the same edit the Connector block got; row 98 → 102px. */
+  gap: var(--space-2);
   min-width: 0;
   /* The left text side never exceeds 400px in total (Figma 762:2231's text
      frame is authored at 400 — Jens, 2026-07-29): descriptions wrap there

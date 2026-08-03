@@ -86,7 +86,7 @@ export { Initials } from "./components/Initials";
 export type { InitialsProps } from "./components/Initials";
 
 export { UserTag } from "./components/UserTag";
-export type { UserTagProps } from "./components/UserTag";
+export type { UserTagProps, UserTagVariant } from "./components/UserTag";
 
 export { UserMenuCard } from "./components/UserMenuCard";
 export type { UserMenuCardProps, UserMenuCardOrg } from "./components/UserMenuCard";
@@ -179,6 +179,9 @@ export type { AccessTableProps, AccessTableRow } from "./components/AccessTable"
 
 export { SkillsTable } from "./components/SkillsTable";
 export type { SkillsTableProps, SkillsTableRow, SkillsTableLevel } from "./components/SkillsTable";
+
+export { UsersTable } from "./components/UsersTable";
+export type { UsersTableProps, UsersTableRow } from "./components/UsersTable";
 
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";

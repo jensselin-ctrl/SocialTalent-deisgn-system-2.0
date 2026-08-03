@@ -5,7 +5,15 @@
   gap: var(--space-4); /* 12px */
   padding: var(--space-3); /* 8px */
   border-radius: var(--radius-lg); /* Figma binds space/3 — same 8px */
+}
+
+/* Figma keeps padding/gap/radius on both variants, so only the fill differs. */
+.default {
   background-color: var(--bg-subtle);
+}
+
+.plain {
+  background-color: transparent;
 }
 
 .avatar {
