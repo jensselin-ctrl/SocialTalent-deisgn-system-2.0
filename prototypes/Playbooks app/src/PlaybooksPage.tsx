@@ -52,14 +52,18 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
     return () => clearTimeout(t);
   }, []);
 
-  // Content cascade (labels + cards) replays whenever the view changes, so
-  // "My playbooks" animates in just like the home view.
-  const [contentAnimating, setContentAnimating] = useState(true);
+  // Content cascade (labels + cards) reveals once, on first load — same idiom
+  // as the header above, sharing its firstLoad ref. It used to replay on every
+  // view change: with ROW at 180ms across seven rows the last card starts at
+  // 1420ms and its 520ms reveal settles at ~1.94s, so the All / My playbooks
+  // toggle — the one control here anyone flips repeatedly — took two seconds
+  // to come to rest. Stagger belongs on arrival, not on a filter.
+  const [contentDone, setContentDone] = useState(false);
+  const contentAnimating = firstLoad.current && !contentDone;
   useEffect(() => {
-    setContentAnimating(true);
-    const t = setTimeout(() => setContentAnimating(false), 2400);
+    const t = setTimeout(() => setContentDone(true), 2400);
     return () => clearTimeout(t);
-  }, [filter]);
+  }, []);
 
   const mineOnly = filter === "mine";
   const keep = (p: Playbook) => !mineOnly || p.mine;
