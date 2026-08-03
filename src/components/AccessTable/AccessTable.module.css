@@ -24,9 +24,22 @@
      content sits 1px inside its boundary instead of flush with it. */
   padding-left: 0;
   padding-right: 0;
+  vertical-align: middle;
+}
+
+/* The header sits at space/5 16px top and bottom — a 48px row — since the
+   2026-08-03 re-pull (757:800 went py space/6 -> space/5, 56 -> 48); body rows
+   keep space/6 20px. This has to hang off `.root th` rather than `.headerCell`:
+   that's a lone class and would lose the cascade to `.root th`'s class+type
+   specificity, so the padding would silently stay at 20. */
+.root th {
+  padding-top: var(--space-5); /* 16px */
+  padding-bottom: var(--space-5);
+}
+
+.root td {
   padding-top: var(--space-6); /* 20px */
   padding-bottom: var(--space-6);
-  vertical-align: middle;
 }
 
 /* Column 1 "Tool" — fluid, 24px in from the left edge. */

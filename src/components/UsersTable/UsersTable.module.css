@@ -21,9 +21,20 @@
   box-sizing: border-box;
   padding-left: 0;
   padding-right: 0;
+  vertical-align: middle;
+}
+
+/* Header at space/5 16px — a 48px row — since the 2026-08-03 re-pull
+   (773:14 went py space/6 -> space/5, 56 -> 48); body rows keep space/6 20px.
+   Must hang off `.root th`, not `.headerCell` — see AccessTable for why. */
+.root th {
+  padding-top: var(--space-5); /* 16px */
+  padding-bottom: var(--space-5);
+}
+
+.root td {
   padding-top: var(--space-6); /* 20px */
   padding-bottom: var(--space-6);
-  vertical-align: middle;
 }
 
 /* Column 1 "User" — fluid, 24px in from the left edge. The composed UserTag
