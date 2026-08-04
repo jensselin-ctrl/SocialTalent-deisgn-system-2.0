@@ -259,6 +259,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 
 | `AccessTable` | ✓ | `Components/AccessTable/Default`, `…/MultipleTools`, `…/CustomCopy` | `757:801` ("Access components", added 2026-07-29 — a component set with one axis. **As of 2026-08-03 the set holds six variants across three tables**: `Connector header` `757:800` (1090×48) / `Connectior block` `757:799` (1090×86) here, plus the Skills pair (`SkillsTable`) and the Users pair (`UsersTable`). The Connector variants were plain `Header`/`Block` and 56/82 when this row was first written — renamed and resized since). The tool-access table: a `bg/subtle` header row with **top-only** 12px corners (Figma binds tl to `radius/xl` and tr to `space/4` — both 12, the same kind of binding inconsistency as `UserTag`'s radius→`space/3`) over rows carrying a **32px** glyph (**re-pulled 2026-07-29: the icon instance `757:743` went 40 → 32×32, so the left group is now 361 wide, was 369; row height is unchanged at 82 because the 42px text column still dominates**, and per Jens a non-square glyph must never exceed 32 on its longest side — hence `Icon`'s new `contain` prop, see convention 4a) + `heading/h5` name + `body/xs` description (**gap `space/2` 4px since the 2026-08-03 re-pull — it was `space/0`, i.e. flush, until then**), a `ConnectionStatus`, and a `body/xs` permission. **Pure composition — no new tokens.** Two reuses came straight from the frame: the status cell is a literal instance of `ConnectionStatus` (`757:3`), and the glyph is the `Zoom` symbol `33:3231` that `src/Icons/svg/` was generated from, so it renders via `<Icon name="zoom" size={40} />` rather than the exported asset (brand icons keep their colours; `icon` is a prop, the Zoom content is illustrative). **Rendered as a real `<table>`** (`thead` + `th scope="col"` + `tbody`, visually-hidden `<caption>` defaulting to "Tool access", `null` to omit) — Figma authors Header/Block as two variants of one row symbol, but this is tabular data, and stacked `<div>` rows can't tell a screen reader which column a value belongs to. **Geometry:** only the **right block is truly fixed** — 348px = 100px Connection + 96px (`space/13`) gap + 104px Permission + 48px (`space/10`) right inset — while the Tool column absorbs the remainder, which is exactly what Figma's `justify-between` does; so the table is `width: 100%` and 1090px is an example width (same call as `MessageBox`'s 286). Implemented with `<colgroup>` (cols 2/3 at 100/248 total) + `border-collapse: separate` (collapse drops the header's top radius) + **`box-sizing: border-box` and an explicit `padding-left/right: 0` reset on cells** — the UA stylesheet's `padding: 1px` on `td`/`th` otherwise sits the middle column's content 1px inside its boundary instead of flush (caught by measuring, not by reading the CSS — the same class of bug as `UserMenuCard`'s appearance row). Row hairlines are 0.5px `border/subtle` on **bottom/left/right only, no top**, so stacked rows share one line (verified: 4 rows, seams exactly 0px) and the header's fill provides the visual top edge. **Row height is content-driven:** **86px** with a description since the 2026-08-03 re-pull (h5 26 + the new 4px gap + body/xs 16 = 46 beats the 32px icon; it was 82 when the gap was 0), 80px without (the icon wins). **Known constraint:** `ConnectionStatus` doesn't wrap, and at `table-layout: auto` a long `connectionLabel` widens the 100px Connection column at the Tool column's expense (measured: a 189px label pushed it 100 → 205 and wrapped the descriptions) — documented on the prop rather than "fixed" by inventing wrap behaviour Figma doesn't specify. Verified vs the frame: 1090 wide, header **48** (`th` padding is `space/5` 16px top/bottom since the 2026-08-03 header re-pull — was `space/6` 20 → 56; body `td` keeps 20), row **86.5** (= 86 + the 0.5px hairline; re-verified 2026-08-03), columns landing at exactly x=742 and x=938 in **both** header and body, `bg/subtle` #f3f3f2, hairline #ededed, top radii 12/12, icon 32×32, h5 18/26/600, tool gap 24; dark verified (header → **#545452**, since the 2026-07-29 sweep re-aliased dark `bg/subtle` to `neutral/75` — the older note here said brand-black #1D1D1B, which is stale; hairline `border/subtle` also resolves to #545452 in dark, so the header's fill and the row hairline are the *same* colour there and the seam under the header is invisible by construction; white text; brand icons keep colour) + axe **0 violations on all three stories in both modes** (re-confirmed 2026-08-03 after the neutral-`Pill` dark text fix — this row's "Coming soon" badge briefly carried a `serious` contrast failure in dark; see the resolved entry in Open TODOs). Degrades cleanly at narrower widths (checked at 800px) |
 | `UsersTable` | ✓ | `Components/UsersTable/Default`, `…/MultipleUsers`, `…/CustomCopy`, `…/CustomAction` | `773:14` header + `773:19` block (added 2026-08-03 — the **third** table in the `757:801` set, after the Connector and Skills pairs; the designer grew the set from 2 variants to 6). Columns: User / Organisations / Status / Last sign in / an unlabelled trailing CTA. **Pure composition — no new tokens.** Reuses three shipped components verbatim: `UserTag` with **`variant="plain"`** (the "No back ground" variant added the same day exists *for this table*), `ConnectionStatus` (`773:28` is a literal instance of `757:3`), and `Button variant="secondary" size="sm"`, whose `4px 12px` / `radius/md` / `label/sm` / 0.5px border match the Figma CTA `774:3069` token-for-token — no bespoke button. Same `<table>` semantics as `AccessTable` and for the same reason (tabular data; stacked divs can't tell a screen reader which column a value belongs to), including the `position: relative` caption containing block and the `padding-left/right: 0` UA reset on cells. **All three tables split their vertical cell padding by role** — `.root th` at `space/5` 16px (48px header) and `.root td` at `space/6` 20px — and that split has to hang off `.root th`/`.root td`, **not** `.headerCell`: a lone class loses the cascade to `.root th`'s class+type specificity, so the header padding would silently stay at 20. **The trailing column has no Figma label**, so it gets a visually-hidden `Actions` heading — a column still needs a name for screen readers. **`UserTag`'s own 8px padding is deliberately NOT cancelled:** it is what sets the avatar 32px from the row edge against the header label's 24px, an offset Figma authors (verified 32.5 rendered). **Type trap:** the Organisations cell is `label/sm` — 12/16 **Medium** — not the Regular `body/xs` the Status and Last-sign-in columns use; they look identical in a screenshot and differ only in weight. **Geometry:** `<colgroup>` is fluid / 284 / 100 / 124 / **160**, where 160 is derived (the 360px right group less Status 100, the 24px gap and Last sign in 100, plus the 24px right inset) — fixing it is what anchors Status to x=706, the sign-in text to x=830 and the CTA to right−24, all exactly Figma. **Leaving that last `<col>` fluid silently breaks the anchoring** (it absorbed 210px and dragged Status to 655). The one deliberate divergence from the canvas: Figma's `justify-between` spreads its 190px of leftover space as two 95px gaps, so Organisations sits at x=327 there vs **422** here — the User column absorbs the slack instead, the same call `AccessTable` documents, because those 95s are emergent slack at a 1090px canvas rather than designed spacing and baking them in would be wrong at any other width. Verified: table 1090, header **48**, row **90.5** (= Figma's 90 + the 0.5px hairline), `UserTag` 207.8×50, light `bg/subtle` #f3f3f2 / hairline #ededed / text #1d1d1b, dark header **#545452** / hairline #545452 / white text; axe **0 violations in both modes**. **Verification gotcha:** Storybook's docs args table (`table.sb-argstableBlock`) also matches a bare `document.querySelector('table')` — scope measurement selectors to `main table` or you will measure the wrong table entirely |
+| `Pagination` | ✓ | `Components/Pagination/Default`, `…/Playground`, `…/RunShapes`, `…/ShortRanges`, `…/SiblingCount`, `…/Disabled` | `781:3797` ("Total page footer nav", symbol `781:3798` "Property 1=Default"; added 2026-08-04 — **renamed** from the Figma label, the same call `UserMenuCard` made, because `Pagination` is what a consumer will search for). **Pure composition — no new tokens.** The prev/next CTAs are `Button variant="ghost" size="sm" round iconOnly="dropdown-arrow-left\|right"` **verbatim**: Figma's `space/3` 8px padding around a 14px `icon/size/onButton-sm` glyph is 30×30 at `radius/full` on `button/ghost/bg`, which is exactly what that Button combination already renders — no bespoke button. **The frame was re-authored mid-build — always re-pull before touching this one.** It first shipped as **154×30** with the numbers in **one text node** separated by two literal spaces (6.44px at `body/sm`), which gives page "1" a **4.69 + 6.44 = 11px** pointer target, under the 24px WCAG 2.2 SC 2.5.8 (AA) wants. Raised it; **the designer re-cut the run the same day** (2026-08-04) as five **24×30 cells** at `space/0` (`781:3825`/`3826`/`3830`/`3833`/`3836` inside the row `781:3829`), taking the symbol to **204×30**. Worth keeping for the next time this comes up: **12px of separator does not fix it** (~19px target) — and the spacing *exception* needs adjacent centres 24px apart, i.e. an ~18px separator for a "1" beside a "2", which is the same visual spread in a **wider** frame (208) and stays valid only as long as the glyph widths cooperate. Fixed cells satisfy the criterion outright. **The ellipsis gets a cell too** — it is not a target (`aria-hidden` `<li>`, no button) and code initially left it at its natural 15.54px, but the frame sizes it 24 like the rest, so the run stays on a strict 24px grid; Figma wins. The old 6.44px separator survives as **cell padding** (`--pagination-page-gap`): invisible while a number is narrower than 24px, load-bearing past it — a 3-digit "250" cell is 30.66. **`…` (U+2026) and `...` measure identically** in this font — both 9.1px at 14px — so the single glyph is a free swap for Figma's three periods. Colour split is Figma's: current page `text/primary`, everything else (including the ellipsis) `text/secondary` — **not** the `text/disabled` the frame names, which resolves to the same primitive (neutral-75 light / neutral-25 dark) so it is visually identical, but would follow the wrong token if the designer ever splits disabled from secondary. Verified: **204.00×30**, run **120**, five **24×30** cells, gaps 12, CTA 30×30 + 14×14 glyph, type 14/20; every target ≥24×24 with zero overlap at 1-, 2- and 3-digit page numbers; axe **0 violations in both modes** across all six stories |
 
 ### Behaviour beyond Figma
 
@@ -1258,6 +1259,41 @@ the next pull from Figma doesn't blow them away.
     `@media (prefers-reduced-motion: reduce)` strips the shimmer + opacity
     transitions and renders flat text.
 
+- **`Pagination` — the interactive half of "Total page footer nav"
+  (`781:3797`, added 2026-08-04).** The Figma symbol is a **single static
+  `Property 1=Default` variant** showing one state — 23 pages, page 1 — as flat
+  text. Everything that makes it a control is code-side:
+  - **The run.** `paginationItems(count, page, siblingCount)` (exported, so
+    consumers can render their own run) returns a sliding window of
+    `siblingCount * 2 + 1` pages centred on the current page, plus the first
+    and last page, plus an ellipsis wherever pages are skipped. The window
+    **slides rather than truncates** at the ends — that is what makes page 1 of
+    23 render `1 2 3 … 23` (the Figma frame) at the default `siblingCount={1}`
+    instead of the `1 2 … 23` a naive centre-and-clip gives. **A gap of exactly
+    one page renders that page instead of an ellipsis**, so page 4 of 23 is
+    `1 2 3 4 5 … 23`, never `1 … 3 4 5 … 23` — an ellipsis that hides a single
+    number costs a click and saves nothing.
+  - **Ends.** The arrows `disabled` at page 1 / page `count`; `count={0}`
+    renders `null` rather than an empty landmark; `count={1}` renders a single
+    number with both arrows dead. Figma has no disabled variant, and `Button`'s
+    own disabled fill would drop a grey chip into the row, so `.arrow:disabled`
+    keeps `button/ghost/bg` and dims only the glyph to `text/disabled`.
+  - **`disabled` keeps the current page at `text/primary`** while everything
+    else drops to `text/disabled`. Which page you are on is information, not an
+    affordance. `text/secondary` would have been the softer middle ground but
+    it resolves to the same primitive as `text/disabled` in both modes, so
+    there is no third step to reach for (and per convention 3a none was
+    invented).
+  - **Focus ring.** Drawn on a `::after` inset to the **20px line box**, not the
+    30px hit area — a ring around the full row reads as a tall empty slot next
+    to a 7px-wide digit. `border-focus` Moss, 2px, `radius/sm`.
+  - **A11y.** `<nav aria-label="Pagination">` landmark, `aria-current="page"`
+    on the current number, `aria-label` per page (`"Go to page 4"` /
+    `"Page 4"` for the current one, both overridable via `pageLabel`), and the
+    ellipsis is an `aria-hidden` `<li>` with no button. Controlled (`page` +
+    `onChange`) and uncontrolled (`defaultPage`) both supported, same shape as
+    `Stepper`.
+
 ## Method — how to add a new component
 
 1. **Pull the Figma frame:** `get_screenshot` + `get_design_context` +
@@ -1577,6 +1613,29 @@ without credentials.
   unified by the global rule.
 
 ## Open TODOs (handed off to the user)
+
+- **DONE (2026-08-04) — `Pagination` target size, fixed in Figma.** Raised and
+  closed the same day, the `Pill` pattern again. `781:3797` shipped as 154×30
+  with the page numbers in **one text node** separated by two literal spaces
+  (6.44px at `body/sm`), giving page "1" an **11px** pointer target against the
+  24px WCAG 2.2 SC 2.5.8 (AA) minimum. The designer re-cut the run as five
+  **24×30 cells** at `space/0` and the frame is now **204×30**; code matches it
+  exactly. **Worth remembering:** the obvious fix — widen the separator — does
+  **not** work. 12px only reaches a ~19px target, and the criterion's *spacing
+  exception* needs adjacent centres 24px apart, which for a "1" beside a "2"
+  (4.69 and 7.49 of advance) means an ~18px separator: the same visual spread,
+  a wider frame (208), and compliance that holds only as long as the glyph
+  widths do. A fixed cell satisfies the criterion outright. Any future
+  small-text control in this system will hit the same wall — reach for the cell
+  first.
+
+- **Designer task — `Pagination` (`781:3797`) still has one variant and no dark
+  frame.** The symbol ships a single `Property 1=Default`, so hover, focus,
+  disabled and the end-of-range arrow states are all code-side inventions
+  (documented under Behaviour beyond Figma), and there is **no dark-mode
+  frame** — the dark rendering is inherited from `text/primary` /
+  `text/secondary` / `button/ghost/bg` and verified live (white on `#343432`,
+  and `#C1C1C1` on `#343432` = 6.93:1), not read off a canvas.
 
 - **DONE (2026-08-03) — neutral `Pill` dark contrast, fixed in Figma.** Raised
   and closed the same day: dark `color/pill/neutral/text` was `neutral/25`

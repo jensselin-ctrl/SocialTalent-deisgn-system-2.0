@@ -1,0 +1,128 @@
+/* Figma 781:3797 "Total page footer nav" (symbol 781:3798 "Property 1=Default")
+   — 204×30 at count=23 / page=1: ghost round CTA, page run, ghost round CTA,
+   space/4 apart.
+
+   The frame was re-authored on 2026-08-04. It first shipped as 154×30 with the
+   numbers in ONE text node separated by two literal spaces, which gives page
+   "1" an 11px pointer target — under the 24 WCAG 2.2 SC 2.5.8 (AA) asks for.
+   The designer re-cut the run as five 24×30 cells at `space/0`, which is what
+   this file implements; if you ever see the old single-text-node version in an
+   older frame, that is the pre-fix authoring. */
+
+.root {
+  /* Figma 781:3825 et al — the page cell, and the reason the run clears
+     SC 2.5.8 without leaning on its spacing exception. */
+  --pagination-page-size: 24px;
+
+  /* Not a Figma value: the old frame's two-space separator, 2 × 3.22px at
+     body/sm TT Hoves Pro (measured off the loaded font). Kept as cell padding
+     so page numbers that outgrow the 24px cell — 3 digits and up, which the
+     frame doesn't illustrate — still have air between them. Invisible below
+     that, since the cell is wider than the glyphs plus this. */
+  --pagination-page-gap: 6.44px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4); /* 12 */
+  font-family: var(--font-sans);
+}
+
+/* ============================================
+   Prev / next
+   `Button variant="ghost" size="sm" round` already renders the Figma CTA
+   exactly — 30×30, radius/full, button/ghost/bg, 14px glyph (space/3 padding
+   + icon/size/onButton-sm). Only the end-of-range look is ours: Figma has no
+   disabled variant, and Button's default disabled fill would drop a grey chip
+   into the row, so the chip keeps the ghost fill and only the glyph dims.
+   ============================================ */
+.arrow:disabled {
+  background-color: var(--button-ghost-bg);
+  color: var(--color-text-disabled);
+}
+
+/* ============================================
+   Page run
+   Figma 781:3829 — a flex row at `space/0`, so the cells butt against each
+   other and every target is contiguous with its neighbour.
+   ============================================ */
+.pages {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.page,
+.ellipsis {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pagination-page-size); /* 24 — Figma 781:3825 et al */
+  height: 30px; /* Figma authors the cell 24×30 */
+  padding: 0 calc(var(--pagination-page-gap) / 2);
+  font-family: inherit;
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.page {
+  position: relative;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms ease;
+}
+
+.page:hover:not(:disabled) {
+  color: var(--color-text-primary);
+}
+
+/* The hit area is the full 30px row, but a ring around all of it reads as a
+   tall empty slot — draw it on the 20px line box instead, so it hugs the
+   number the way the row's other focus rings hug their chips. */
+.page:focus {
+  outline: none;
+}
+
+.page:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--border-focus);
+}
+
+.page:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Current page — the only number in text/primary in the Figma frame. It holds
+   that strength through `disabled`, which dims the rest of the row: which page
+   you are on is information, not an affordance. (text/secondary would be the
+   softer middle ground, but it resolves to the same primitive as
+   text/disabled in both modes, so there is no third step to reach for.) */
+.current {
+  cursor: default;
+}
+
+.current,
+.page.current:disabled {
+  color: var(--color-text-primary);
+}
+
+.ellipsis {
+  user-select: none;
+}
