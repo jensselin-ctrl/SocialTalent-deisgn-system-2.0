@@ -112,6 +112,19 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
  * - Escape: close, return focus to trigger
  * - Tab: close
  */
+
+/** Nearest ancestor that actually scrolls vertically, else the document
+ *  scroller — the box the open/close scroll choreography moves. */
+function nearestScroller(el: HTMLElement): HTMLElement {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    if (p.scrollHeight > p.clientHeight) {
+      const oy = getComputedStyle(p).overflowY;
+      if (oy === "auto" || oy === "scroll") return p;
+    }
+  }
+  return (document.scrollingElement as HTMLElement | null) ?? document.documentElement;
+}
+
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
   {
     label,
@@ -207,6 +220,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   // In searchable mode the trigger button is unmounted while open, so closing
   // refocuses it via this flag + the effect below (after it remounts).
   const refocusTrigger = useRef(false);
@@ -220,6 +234,76 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       triggerRef.current?.focus();
     }
   }, [open, searchable]);
+
+  // ---- Menu scroll choreography (Jens, 2026-08-05) -----------------------
+  // Opening can scroll the page down to reveal the window (`block: "nearest"`
+  // moves the nearest scrollable ancestor minimally; `.menu`'s scroll-margin
+  // and its ::after tail provide the 20px clearance). Closing gives that
+  // space back. Both directions glide: the menu therefore stays MOUNTED
+  // through a short exit phase (`menuMounted` lags `open`), because
+  // unmounting immediately would shrink the scrollable area and snap-clamp
+  // the scroll position with no animation. Under prefers-reduced-motion both
+  // directions are instant and the exit phase collapses to unmount-now.
+  const [menuMounted, setMenuMounted] = useState(open);
+  const [menuClosing, setMenuClosing] = useState(false);
+  const closeCleanup = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      // Reopening mid-exit cancels the glide and keeps the menu mounted.
+      closeCleanup.current?.();
+      closeCleanup.current = null;
+      setMenuClosing(false);
+      setMenuMounted(true);
+      return;
+    }
+    const menu = menuRef.current;
+    if (!menuMounted || !menu) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setMenuMounted(false);
+      return;
+    }
+
+    // Where will the scroll clamp once the window is gone? Measured by hiding
+    // the menu for one synchronous layout pass — nothing paints in between.
+    const scroller = nearestScroller(menu);
+    const prevDisplay = menu.style.display;
+    menu.style.display = "none";
+    const maxWithout = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    menu.style.display = prevDisplay;
+
+    const needsReturn = scroller.scrollTop > maxWithout;
+    setMenuClosing(true);
+    if (needsReturn) scroller.scrollTo({ top: maxWithout, behavior: "smooth" });
+
+    // Unmount when the glide lands — "scrollend" where supported, the timer
+    // everywhere else — or after the exit fade alone when nothing scrolls.
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      closeCleanup.current = null;
+      setMenuClosing(false);
+      setMenuMounted(false);
+    };
+    const target: EventTarget = scroller === document.scrollingElement ? window : scroller;
+    const timer = window.setTimeout(finish, needsReturn ? 700 : 140);
+    if (needsReturn) target.addEventListener("scrollend", finish, { once: true });
+    closeCleanup.current = () => {
+      window.clearTimeout(timer);
+      target.removeEventListener("scrollend", finish);
+    };
+  }, [open, menuMounted]);
+
+  // The reveal runs on the commit that actually attached the menu (mounting
+  // lags `open` by one render). Synchronous, no rAF — throttled frames
+  // (background tab, embedded pane) would silently swallow the scroll.
+  useEffect(() => {
+    if (!open || !menuMounted) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    menuRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  }, [open, menuMounted]);
 
   const pickOption = useCallback(
     (val: string) => {
@@ -535,12 +619,16 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
           </span>
         </button>
       )}
-      {open && (
+      {menuMounted && (
         <div
+          ref={menuRef}
+          aria-hidden={menuClosing || undefined}
           className={clsx(
             styles.menu,
             multiColumn && styles.menuAuto,
             scrolling && styles.menuScrolling,
+            hug && styles.menuHug,
+            menuClosing && styles.menuClosing,
           )}
         >
           {scrolling ? (
