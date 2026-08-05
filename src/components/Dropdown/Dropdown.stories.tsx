@@ -253,6 +253,51 @@ export const RubricSelector: Story = {
   },
 };
 
+/** Items selector (Figma "Items selector" 786:2570 — closed 786:2575 / open
+ *  786:2571): the sub-8 number dropdown, five page-size choices. Five options
+ *  don't scroll, so before 786:2570 the window fell back to the text
+ *  variants' 120px floor and stuck out past the 80px hug trigger; the window
+ *  now hugs whenever the trigger does (`.menuHug`). "Item dropdown"
+ *  (786:2680) is the labelled composition — body/sm "Items", space/6 from
+ *  the selector — as a page footer places it. */
+export const ItemsSelector: Story = {
+  render: () => {
+    const sizes: DropdownOption[] = ["10", "20", "30", "40", "50"].map((v) => ({
+      value: v,
+      label: v,
+    }));
+    return (
+      <main style={{ minHeight: 420, padding: 16 }}>
+        <h1 style={h1Style}>Items selector (10–50)</h1>
+        <div style={{ display: "flex", gap: 32, alignItems: "flex-start" }}>
+          <section>
+            <h2 style={h2Style}>Closed</h2>
+            <Dropdown hug label="Items per page" options={sizes} defaultValue={["10"]} />
+          </section>
+          <section>
+            <h2 style={h2Style}>Open</h2>
+            <Dropdown hug label="Items per page" options={sizes} defaultValue={["10"]} defaultOpen />
+          </section>
+          <section>
+            <h2 style={h2Style}>Item dropdown (786:2680)</h2>
+            <div style={{ display: "flex", gap: "var(--space-6)", alignItems: "center" }}>
+              <span
+                style={{
+                  font: "var(--font-body-sm-size) / var(--font-body-sm-lh) var(--font-sans)",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                Items
+              </span>
+              <Dropdown hug label="Items per page" options={sizes} defaultValue={["10"]} />
+            </div>
+          </section>
+        </div>
+      </main>
+    );
+  },
+};
+
 /** Type-to-filter (Figma 182:299 "Open start typing" 483:545 / "Open typing"
  *  483:977): `searchable` swaps the open trigger for a text input; typing
  *  filters the option list. Try typing "sc" or pressing a letter while the

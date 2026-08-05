@@ -133,6 +133,25 @@
   box-shadow: 0 2px 2px rgba(29, 29, 27, 0.12);
   box-sizing: border-box;
   animation: dropdownFadeIn 120ms ease-out;
+  /* Clearance the open-effect's scrollIntoView honours: a window brought to
+     the fold's edge keeps 20px of air below (space-6, Jens 2026-08-05). */
+  scroll-margin-bottom: var(--space-6);
+}
+
+/* The scroll-margin above only helps when the page HAS 20px of scroll room
+   below the window — a window at the very end of the page scrolls flush to
+   the fold and reads as if the list continues past it. This invisible tail
+   extends the scrollable overflow by space-6 below the border box, so the
+   clearance always exists to scroll to and the last option is visibly the
+   last (Jens, 2026-08-05). */
+.menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 1px;
+  height: var(--space-6);
+  pointer-events: none;
 }
 
 .menuAuto {
@@ -144,6 +163,15 @@
    120px for the text variants — lets the number dropdown's menu hug its
    80px trigger). */
 .menuScrolling {
+  min-width: 80px;
+}
+
+/* Hug-trigger window min-width (Figma 786:2570 "Items selector" — the sub-8
+   number window that 215:243 left unauthored): under a hug trigger the
+   window hugs too, sharing the trigger's 80px floor rather than the text
+   variants' 120px, whether or not the list scrolls. Before this rule a
+   five-option hug dropdown's window stuck out 30-odd px past its trigger. */
+.menuHug {
   min-width: 80px;
 }
 
@@ -308,6 +336,20 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Exit twin of dropdownFadeIn, applied during the close choreography: the
+   window fades while the page glides back to its clamp position. It is still
+   mounted (holding the scrollable space open) but no longer a target. */
+.menuClosing {
+  animation: dropdownFadeOut 120ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes dropdownFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-4px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
+  .menuClosing { animation: none; }
 }
