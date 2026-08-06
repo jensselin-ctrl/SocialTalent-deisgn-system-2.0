@@ -1,0 +1,135 @@
+.root {
+  width: 100%;
+  /* Containing block for the visually-hidden caption — see AccessTable: without
+     it the caption's position:absolute resolves against the PAGE and stretches
+     the document inside a scroll container. */
+  position: relative;
+  /* separate + zero spacing keeps the per-row l/r/b hairlines crisp and lets the
+     header cells carry the top radius (border-collapse: collapse drops it). */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+/* Border-box so the <col> widths are TOTAL widths. The UA stylesheet's
+   `padding: 1px` on cells has to be zeroed or content sits 1px inside its
+   boundary instead of flush (same trap as AccessTable). */
+.root th,
+.root td {
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 0;
+  vertical-align: middle;
+}
+
+/* Header at space/5 16px — a 48px row; body rows at space/6 20px — 56px with
+   the 16px line-height (Figma 787:2773 / 787:2779). Must hang off `.root th`,
+   not `.headerCell` — see AccessTable for why. */
+.root th {
+  padding-top: var(--space-5); /* 16px */
+  padding-bottom: var(--space-5);
+}
+
+.root td {
+  padding-top: var(--space-6); /* 20px */
+  padding-bottom: var(--space-6);
+}
+
+/* Column 1 "Email" — fluid, 24px in from the left edge. */
+.root th:first-child,
+.root td:first-child {
+  padding-left: var(--space-7); /* 24px */
+}
+
+/* "Created" — Figma's 24px gap after Status becomes left padding, inside the
+   224px total; the 24px right padding closes the row. Left-aligned — unlike
+   UsersTable there is no trailing CTA to right-align against. */
+.root th:last-child,
+.root td:last-child {
+  padding-left: var(--space-7); /* 24px */
+  padding-right: var(--space-7);
+}
+
+/* ---------- Header row (Figma "Property 1=Header invite" 787:2773) ---------- */
+.headerCell {
+  background-color: var(--color-bg-subtle);
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+  white-space: nowrap;
+}
+
+/* Header rounds the top corners (tl radius/xl, tr bound to space/4 — both 12px);
+   the last row mirrors them at the bottom so the table reads as a closed card
+   (Jens, 2026-07-29 — same treatment as the three sibling tables). */
+.headerCell:first-child {
+  border-top-left-radius: var(--radius-xl);
+}
+
+.headerCell:last-child {
+  border-top-right-radius: var(--radius-xl);
+}
+
+.root tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-xl);
+}
+
+.root tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+/* ---------- Body row (Figma "Property 1=Invite block" 787:2779) ----------
+   0.5px border on bottom/left/right only — no top, so stacked rows share a
+   single hairline and the header's fill provides the visual top edge. */
+.bodyCell {
+  border-bottom: 0.5px solid var(--color-border-subtle);
+}
+
+.bodyCell:first-child {
+  border-left: 0.5px solid var(--color-border-subtle);
+}
+
+.bodyCell:last-child {
+  border-right: 0.5px solid var(--color-border-subtle);
+}
+
+/* Status — ConnectionStatus's inline-flex box rides the text baseline, and the
+   line box's descender space would push the 56px row to 60 (the sibling tables
+   never see this — their rows are dominated by taller content). Block-level
+   flex makes the cell content exactly the 16px indicator. Scoped under .root
+   to out-rank the component's own `display: inline-flex`. */
+.root .statusIndicator {
+  display: flex;
+}
+
+/* Email + Organisations — both label/sm (12/16 MEDIUM) per 787:2779, unlike
+   UsersTable where only Organisations is. Wrap rather than widening the
+   fixed columns. */
+.email,
+.organisations {
+  font-size: var(--font-label-sm-size);
+  line-height: var(--font-label-sm-lh);
+  font-weight: var(--font-label-sm-weight);
+  overflow-wrap: break-word;
+}
+
+.created {
+  font-size: var(--font-body-xs-size);
+  line-height: var(--font-body-xs-lh);
+  font-weight: var(--font-body-xs-weight);
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

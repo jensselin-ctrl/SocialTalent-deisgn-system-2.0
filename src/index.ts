@@ -183,6 +183,9 @@ export type { SkillsTableProps, SkillsTableRow, SkillsTableLevel } from "./compo
 export { UsersTable } from "./components/UsersTable";
 export type { UsersTableProps, UsersTableRow } from "./components/UsersTable";
 
+export { InvitesTable } from "./components/InvitesTable";
+export type { InvitesTableProps, InvitesTableRow, InviteStatus } from "./components/InvitesTable";
+
 export { Pagination, paginationItems } from "./components/Pagination";
 export type { PaginationProps, PaginationItem } from "./components/Pagination";
 
