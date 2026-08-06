@@ -83,12 +83,13 @@ export const InvitesTable = forwardRef<HTMLTableElement, InvitesTableProps>(func
       {caption !== null && <caption className={styles.srOnly}>{caption}</caption>}
       {/* Cells are border-box, so these are TOTAL widths. Only column 1 is
           fluid — fixing the rest anchors Status to x=766 and Created to x=890
-          at the authored 1090px (Figma 787:2773/787:2779). 224 = the 300px
-          right group less Status 100, plus the row's 24 right inset — the
-          24px gap after Status lives inside it as padding. */}
+          at the authored 1090px (Figma 787:2773/787:2779; Organisations went
+          284 → 300 in the 2026-08-06 spacing re-pull). 224 = the 300px right
+          group less Status 100, plus the row's 24 right inset — the 24px gap
+          after Status lives inside it as padding. */}
       <colgroup>
         <col />
-        <col style={{ width: 284 }} />
+        <col style={{ width: 300 }} />
         <col style={{ width: 100 }} />
         <col style={{ width: 224 }} />
       </colgroup>
