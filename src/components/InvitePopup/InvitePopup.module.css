@@ -1,0 +1,127 @@
+/* ---------- Panel (Figma "Property 1=Variant2" 789:2839, the invite variant
+   of the "Agent block editing" set 697:4102) — the same shell as
+   AgentBlockEditing.module.css's .root, restated here because the two
+   components are siblings, not parent/child (per Jens, 2026-08-06). ---------- */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-9); /* 40px */
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-9); /* 40px */
+  background-color: var(--color-bg-default);
+  border-radius: var(--radius-xl); /* 12px */
+  font-family: var(--font-sans);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9); /* 40px between header / email / organisation group */
+  width: 100%;
+}
+
+/* ---------- Header (789:2841) ---------- */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2); /* 4px */
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  word-break: break-word;
+  font-size: var(--font-h5-size); /* 18 */
+  line-height: var(--font-h5-lh); /* 26 */
+  font-weight: var(--font-h5-weight); /* 600 */
+}
+
+.description {
+  margin: 0;
+  width: 100%;
+  word-break: break-word;
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
+}
+
+.field {
+  width: 100%;
+}
+
+/* ---------- Organisation group (789:3119) — the labelled full-width
+   Dropdown composition 789:3091: caption + trigger at a 4px gap (the Input
+   label pattern), helper line 8px below the trigger. ---------- */
+.organisationGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3); /* 8px */
+  width: 100%;
+}
+
+.organisationField {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2); /* 4px */
+  width: 100%;
+}
+
+/* Caption and helper both take body/xs with the 12px horizontal inset —
+   Input's label/hint geometry (266:1468). The helper stays text/primary as
+   authored (789:3116), deliberately darker than Input's muted hint. */
+.fieldLabel,
+.hint {
+  margin: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 var(--space-4); /* 12px */
+  word-break: break-word;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+  color: var(--color-text-primary);
+}
+
+/* ---------- Beyond Figma ---------- */
+
+/* The frame has no unavailable state; body/sm like the description, in the
+   fields' slot, so the popup keeps its shape when inviting is impossible. */
+.unavailable {
+  margin: 0;
+  width: 100%;
+  word-break: break-word;
+  font-size: var(--font-body-sm-size); /* 14 */
+  line-height: var(--font-body-sm-lh); /* 20 */
+  font-weight: var(--font-body-sm-weight); /* 400 */
+  color: var(--color-text-primary);
+}
+
+/* Submit-failure line — Input's error-hint precedent (hint colour swaps to
+   danger-text), same body/xs + 12px inset as the helper above. */
+.error {
+  margin: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 var(--space-4); /* 12px */
+  word-break: break-word;
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+  color: var(--color-danger-text);
+}
+
+/* ---------- CTA row (789:2846) — root is items-end; Cancel + primary,
+   24px apart. ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7); /* 24px */
+}

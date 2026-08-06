@@ -189,6 +189,9 @@ export type { InvitesTableProps, InvitesTableRow, InviteStatus } from "./compone
 export { Pagination, paginationItems } from "./components/Pagination";
 export type { PaginationProps, PaginationItem } from "./components/Pagination";
 
+export { InvitePopup } from "./components/InvitePopup";
+export type { InvitePopupProps, InvitePopupSubmit } from "./components/InvitePopup";
+
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";
 
