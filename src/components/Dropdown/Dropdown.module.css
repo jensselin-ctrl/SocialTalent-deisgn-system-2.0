@@ -129,8 +129,11 @@
   background-color: var(--color-dropdown-bg);
   border: 0.5px solid var(--color-border-subtle);
   border-radius: var(--space-2); /* 4px — matches Figma authoring */
-  /* Figma 500:2220 "Dropdown window" — same elevation as OptionList 494:886 */
-  box-shadow: 0 2px 2px rgba(29, 29, 27, 0.12);
+  /* Figma 500:2220 "Dropdown window", blur re-pulled 2026-08-06 (2 -> 1).
+     The old "same elevation as OptionList 494:886" cross-reference is dead —
+     that node is deleted from the file — so OptionList keeps its recorded
+     2px until its own frame reappears; the two now deliberately differ. */
+  box-shadow: 0 2px 1px rgba(29, 29, 27, 0.12);
   box-sizing: border-box;
   animation: dropdownFadeIn 120ms ease-out;
   /* Clearance the open-effect's scrollIntoView honours: a window brought to
