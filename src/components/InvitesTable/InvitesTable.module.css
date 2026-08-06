@@ -43,13 +43,14 @@
   padding-left: var(--space-7); /* 24px */
 }
 
-/* "Created" — Figma's 24px gap after Status becomes left padding, inside the
-   224px total; the 24px right padding closes the row. Left-aligned — unlike
+/* "Created" — Figma's 40px gap after Status (space/9, widened from space/7
+   24px in the 2026-08-06 spacing re-pull) becomes left padding, inside the
+   244px total; the 24px right padding closes the row. Left-aligned — unlike
    UsersTable there is no trailing CTA to right-align against. */
 .root th:last-child,
 .root td:last-child {
-  padding-left: var(--space-7); /* 24px */
-  padding-right: var(--space-7);
+  padding-left: var(--space-9); /* 40px */
+  padding-right: var(--space-7); /* 24px */
 }
 
 /* ---------- Header row (Figma "Property 1=Header invite" 787:2773) ---------- */
