@@ -205,6 +205,11 @@
           "light": "#00A75D",
           "dark": "#00A75D",
           "_note": "Light value matches dark brand text — may be intentionally identical in both modes."
+        },
+        "danger": {
+          "light": "#D91919",
+          "dark": "#D91919",
+          "_note": "2026-08-07 sync: Figma Dark re-pointed status/Stop dark #F87171 -> status/stop #D91919, so both modes are stop. ~2.2:1 on the dark #343432 surface — flagged to the designer."
         }
       },
       "border": {
@@ -312,8 +317,8 @@
         },
         "bgHover": {
           "light": "#EDEDED",
-          "dark": "#124035",
-          "_note": "Light changed pear #E2FFDC -> neutral/5 #EDEDED (2026-07-01 MCP sync, nodes 55:1913 + 265:1052 + 153:119 + 152:15). De-green pass — affects sidebar selected/hover item + all ghost buttons. Dark (forest) unchanged."
+          "dark": "#545452",
+          "_note": "Light changed pear #E2FFDC -> neutral/5 #EDEDED (2026-07-01 MCP sync). Dark changed forest #124035 -> neutral/75 #545452 (2026-08-07 variable-library sync) — de-greened dark ghost hover, same value as dark bg/subtle."
         },
         "text": {
           "light": "#02271F",

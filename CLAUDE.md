@@ -1125,7 +1125,9 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   + 2px padding), all colours from the **mode-aware** ghost-button tokens
   (`--button-ghost-bg` white/charcoal — dark is `neutral-90` `#343432`, matching
   `bg/default`; changed from Ocean on 2026-06-19, `--button-ghost-bg-hover`
-  neutral-5/forest — light de-greened from pear `#E2FFDC` → `#EDEDED` on 2026-07-01,
+  neutral-5/**neutral-75** — light de-greened from pear `#E2FFDC` → `#EDEDED` on
+  2026-07-01; dark de-greened from forest `#124035` → `#545452` on 2026-08-07
+  (variable-library sync),
   `--button-ghost-text` ocean/white) — so unlike the lime components, the X
   correctly flips for dark mode. Note the X glyph uses `button/ghost/text`
   (`#02271F`), **not** `icon/default`. `tooltip={null}` suppresses the tooltip.
@@ -1727,6 +1729,22 @@ without credentials.
   were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
   dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
   the REST sync to confirm).
+- **Designer task / WCAG (2026-08-07):** the 2026-08-07 variable sync applied
+  two dark-mode re-points from the library: `button/ghost/bgHover` forest →
+  **neutral/75 `#545452`** (de-green, matches dark `bg/subtle`; SidebarItem,
+  ToggleOptionChat pencil, RemoveButton, ghost Buttons all follow), and
+  `icon/danger` Dark **status/Stop dark `#F87171` → status/stop `#D91919`** —
+  both modes now plain stop. The second one is worth a second look: `#D91919`
+  is only **~2.2:1** on the dark `#343432` surface (WCAG 1.4.11 wants 3:1 for
+  meaningful graphics), and `RequirementItem`'s unmet-rule icon is a live
+  consumer. `danger/text` still resolves to Stop dark in Dark, so if the icon
+  change was accidental, re-pointing Dark back to `status/Stop dark` restores
+  the old rendering — code ships the authored value per convention 3a either
+  way. Same sync also flagged **two junk variables** in the Semantic
+  collection — `color/Color` and `Color`, both plain `#FFFFFF` in both modes
+  with default names — presumably created by accident; they are NOT emitted to
+  `tokens.css`; delete them in Figma when convenient.
+
 - **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
   AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`
   `#545452` (neutral-75) is **4.21:1**; 12px body/xs text needs 4.5:1. Axe

@@ -524,7 +524,10 @@
   --color-icon-subtle:    var(--color-neutral-50);
   --color-icon-success:   var(--color-green-leaf);
   --color-icon-info:      var(--color-status-link-dark);
-  --color-icon-danger:    var(--color-status-stop-dark);
+  /* icon/danger: 2026-08-07 sync — Figma re-pointed Dark back to status/stop
+     #D91919 (was status/Stop dark #F87171), so it now inherits light. Note
+     #D91919 is only ~2.2:1 on the dark #343432 surface — flagged to the
+     designer; RequirementItem's unmet icon is the visible consumer. */
   /* icon/brand, icon/onAction, icon/disabled, icon/danger, icon/warning unchanged */
 
   /* Overlay — scrim unchanged */
@@ -541,7 +544,7 @@
   --color-button-secondary-text-hover: var(--color-green-lime);
 
   --color-button-ghost-bg:       var(--color-neutral-90);
-  --color-button-ghost-bg-hover: var(--color-green-forest);
+  --color-button-ghost-bg-hover: var(--color-neutral-75);  /* 2026-08-07 sync: forest #124035 -> neutral-75 #545452 (variable library) — de-greens the dark ghost hover; same value as dark bg/subtle */
   --color-button-ghost-text:     var(--color-brand-white);
 
   /* Stop: same per Figma */
@@ -686,7 +689,7 @@
     --color-icon-subtle:  var(--color-neutral-50);
     --color-icon-success: var(--color-green-leaf);
     --color-icon-info:    var(--color-status-link-dark);
-    --color-icon-danger:  var(--color-status-stop-dark);
+    /* icon/danger: inherits light since the 2026-08-07 sync — mirrors [data-theme=dark] */
 
     --color-tooltip-bg:      var(--color-green-snow);
     --color-tooltip-text:    var(--color-brand-ocean);
@@ -705,7 +708,7 @@
     --color-button-secondary-text:       var(--color-green-lime);
     --color-button-secondary-text-hover: var(--color-green-lime);
     --color-button-ghost-bg:             var(--color-neutral-90);
-    --color-button-ghost-bg-hover:       var(--color-green-forest);
+    --color-button-ghost-bg-hover:       var(--color-neutral-75);  /* 2026-08-07 sync — mirrors [data-theme=dark] */
     --color-button-ghost-text:           var(--color-brand-white);
     --color-button-sleep-bg:             var(--color-neutral-75);
 
