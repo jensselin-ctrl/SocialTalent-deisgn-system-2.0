@@ -208,8 +208,8 @@
         },
         "danger": {
           "light": "#D91919",
-          "dark": "#D91919",
-          "_note": "2026-08-07 sync: Figma Dark re-pointed status/Stop dark #F87171 -> status/stop #D91919, so both modes are stop. ~2.2:1 on the dark #343432 surface — flagged to the designer."
+          "dark": "#F87171",
+          "_note": "2026-08-07: Dark briefly pointed at plain status/stop (2.44:1 on #343432); restored to status/Stop dark the same day via use_figma after designer confirmation."
         }
       },
       "border": {
@@ -248,6 +248,16 @@
           "light": "#D91919",
           "dark": "#F87171",
           "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
+        },
+        "default": {
+          "light": "#D91919",
+          "dark": "#F87171",
+          "_note": "2026-08-07: designer re-pointed Dark status/stop -> status/Stop dark, aligning the whole danger family."
+        },
+        "subtle": {
+          "light": "#D91919",
+          "dark": "#F87171",
+          "_note": "2026-08-07: designer re-pointed Dark status/stop -> status/Stop dark, aligning the whole danger family."
         }
       },
       "input": {

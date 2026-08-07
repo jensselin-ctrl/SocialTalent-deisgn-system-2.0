@@ -1729,21 +1729,21 @@ without credentials.
   were JSON-bookkeeping only). `menuItem/*` dark is still `???` (no reachable
   dark frame). `dropdown/bg` left as `#FFFFFFD9` (MCP strips the 85% alpha — use
   the REST sync to confirm).
-- **Designer task / WCAG (2026-08-07):** the 2026-08-07 variable sync applied
-  two dark-mode re-points from the library: `button/ghost/bgHover` forest →
-  **neutral/75 `#545452`** (de-green, matches dark `bg/subtle`; SidebarItem,
-  ToggleOptionChat pencil, RemoveButton, ghost Buttons all follow), and
-  `icon/danger` Dark **status/Stop dark `#F87171` → status/stop `#D91919`** —
-  both modes now plain stop. The second one is worth a second look: `#D91919`
-  is only **~2.2:1** on the dark `#343432` surface (WCAG 1.4.11 wants 3:1 for
-  meaningful graphics), and `RequirementItem`'s unmet-rule icon is a live
-  consumer. `danger/text` still resolves to Stop dark in Dark, so if the icon
-  change was accidental, re-pointing Dark back to `status/Stop dark` restores
-  the old rendering — code ships the authored value per convention 3a either
-  way. Same sync also flagged **two junk variables** in the Semantic
-  collection — `color/Color` and `Color`, both plain `#FFFFFF` in both modes
-  with default names — presumably created by accident; they are NOT emitted to
-  `tokens.css`; delete them in Figma when convenient.
+- **DONE (2026-08-07) — `icon/danger` dark contrast, fixed same day.** The
+  2026-08-07 variable sync applied two dark re-points from the library:
+  `button/ghost/bgHover` forest → **neutral/75 `#545452`** (de-green, matches
+  dark `bg/subtle`), and `icon/danger` Dark **Stop dark `#F87171` → status/stop
+  `#D91919`** — the latter flagged as a likely accident (2.44:1 on `#343432`,
+  under the 3:1 WCAG 1.4.11 asks of icons; `RequirementItem`'s unmet icon is a
+  live consumer). Confirmed with Jens: they re-pointed `danger/default` +
+  `danger/subtle` Dark → Stop dark in Figma, and `icon/danger` was completed
+  via `use_figma` (`VariableID:47:7`, Dark → `color/status/Stop dark`) — the
+  first WRITE to the Figma variable library from code in this repo. The whole
+  danger family now resolves `#D91919` light / `#F87171` dark (4.51:1);
+  verified in Storybook both modes + axe clean. **Still open in Figma:** the
+  junk Semantic variables `color/Color` and `Color` (both plain `#FFFFFF`,
+  default names, presumably accidental) are NOT emitted to `tokens.css` —
+  delete them in Figma when convenient; `radius/3xl 2` duplicate likewise.
 
 - **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
   AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`

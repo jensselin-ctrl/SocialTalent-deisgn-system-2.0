@@ -514,9 +514,12 @@
   --color-info-subtle:  var(--color-status-link-dark);
   --color-info-text:    var(--color-status-link-dark);
 
-  /* Danger (dark) — Figma's #D91919 only hits 3.12:1 on brand-ocean, so the
-     text + icon surfaces switch to status/stop-dark (#F87171 = 5.70:1, WCAG AA).
-     Mirrors the existing status/link-dark pattern. */
+  /* Danger (dark) — the whole family resolves to status/Stop dark (#F87171,
+     4.51:1 on the #343432 surface vs #D91919's 2.44:1). default + subtle were
+     re-pointed by the designer 2026-08-07; text has aliased it since
+     2026-07-29. Mirrors the status/link-dark pattern. */
+  --color-danger-default: var(--color-status-stop-dark);
+  --color-danger-subtle:  var(--color-status-stop-dark);
   --color-danger-text:    var(--color-status-stop-dark);
 
   /* Icons */
@@ -524,11 +527,8 @@
   --color-icon-subtle:    var(--color-neutral-50);
   --color-icon-success:   var(--color-green-leaf);
   --color-icon-info:      var(--color-status-link-dark);
-  /* icon/danger: 2026-08-07 sync — Figma re-pointed Dark back to status/stop
-     #D91919 (was status/Stop dark #F87171), so it now inherits light. Note
-     #D91919 is only ~2.2:1 on the dark #343432 surface — flagged to the
-     designer; RequirementItem's unmet icon is the visible consumer. */
-  /* icon/brand, icon/onAction, icon/disabled, icon/danger, icon/warning unchanged */
+  --color-icon-danger:    var(--color-status-stop-dark);  /* 2026-08-07: briefly re-pointed to plain stop in Figma; restored to Stop dark the same day (RequirementItem's unmet icon needs the 3:1) */
+  /* icon/brand, icon/onAction, icon/disabled, icon/warning unchanged */
 
   /* Overlay — scrim unchanged */
 
@@ -663,6 +663,8 @@
     --color-text-brand:     var(--color-green-leaf);
     --color-text-link:      var(--color-status-link-dark);
     --color-text-on-info:   var(--color-brand-black);
+    --color-danger-default: var(--color-status-stop-dark);  /* 2026-08-07 sync — mirrors [data-theme=dark] */
+    --color-danger-subtle:  var(--color-status-stop-dark);  /* 2026-08-07 sync — mirrors [data-theme=dark] */
     --color-danger-text:    var(--color-status-stop-dark);
 
     --color-border-default:           var(--color-neutral-75);
@@ -689,7 +691,7 @@
     --color-icon-subtle:  var(--color-neutral-50);
     --color-icon-success: var(--color-green-leaf);
     --color-icon-info:    var(--color-status-link-dark);
-    /* icon/danger: inherits light since the 2026-08-07 sync — mirrors [data-theme=dark] */
+    --color-icon-danger:  var(--color-status-stop-dark);  /* restored 2026-08-07 — mirrors [data-theme=dark] */
 
     --color-tooltip-bg:      var(--color-green-snow);
     --color-tooltip-text:    var(--color-brand-ocean);
