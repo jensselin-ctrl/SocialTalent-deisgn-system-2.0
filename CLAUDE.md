@@ -1740,10 +1740,13 @@ without credentials.
   via `use_figma` (`VariableID:47:7`, Dark → `color/status/Stop dark`) — the
   first WRITE to the Figma variable library from code in this repo. The whole
   danger family now resolves `#D91919` light / `#F87171` dark (4.51:1);
-  verified in Storybook both modes + axe clean. **Still open in Figma:** the
-  junk Semantic variables `color/Color` and `Color` (both plain `#FFFFFF`,
-  default names, presumably accidental) are NOT emitted to `tokens.css` —
-  delete them in Figma when convenient; `radius/3xl 2` duplicate likewise.
+  verified in Storybook both modes + axe clean. **Same-day cleanup:** the junk
+  Semantic variables `color/Color` and `Color` (both plain `#FFFFFF`, default
+  names, accidental) were **deleted from Figma via `use_figma`** on Jens's
+  request (`VariableID:756:2301` / `756:2302`, value-checked as plain white
+  before removal, 0 matches after). `radius/3xl 2` was left alone — it predates
+  this session and may be bound on canvas; check its usage count in the
+  Variables panel before deleting.
 
 - **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
   AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`
