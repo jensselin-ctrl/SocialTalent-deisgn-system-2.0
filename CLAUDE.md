@@ -1357,7 +1357,16 @@ the next pull from Figma doesn't blow them away.
   of the ChatInput CTA components `352:1660` (Send extended) + `352:1666`
   (Record); the odd name was a leftover of a deleted original. Code mirrors it
   as `--radius-3xl: 24px` in tokens.css + tokens.json.
-- `space/lg` is `16px` — duplicate alias of `space/5`.
+- `space/lg` — RESOLVED 2026-08-07: the whole semantic space t-shirt scale
+  (`space/xs`…`space/3xl`, 7 variables aliasing the numbered primitives) was
+  **deleted from Figma** via `use_figma`. Six of the seven had zero canvas
+  bindings; `space/lg` alone was bound — the 16px `itemSpacing` on the 18
+  icon-only Button variants (`Icon=Alone`, all types × states × sizes), whose
+  ~80 instance appearances across Sidebar/ChatInput/Playbook all inherited.
+  Those 18 mains were re-bound to primitive `space/5` FIRST (verified: gap
+  still 16, zero refs on every page), then the scale was removed. tokens.css
+  dropped its matching t-shirt block the same day (no component CSS ever used
+  it; tokens.json/tokens.ts never had it).
 - Tooltip `radius/2xl` and `radius/xl` are used as *padding* tokens in the
   generated CSS — that's intentional in the Figma file (resolved values are
   what matter: 16 / 12). Recently the big tooltip radius was changed from
@@ -1772,9 +1781,10 @@ without credentials.
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.
-- **Designer task:** clean up the `space/lg`/`space/5` duplicate aliases.
-  (`radius/3xl 2` is DONE — renamed to `radius/3xl` 2026-08-07, see the
-  authoring-quirks section.)
+- **DONE (2026-08-07):** both variable-library cleanups are closed —
+  `radius/3xl 2` renamed to `radius/3xl`, and the `space/lg`/`space/5`
+  duplication resolved by re-binding + deleting the semantic space t-shirt
+  scale (see the authoring-quirks section for both).
 - **RESOLVED, was a false alarm (2026-07-29 -> corrected 2026-07-29) — the Pill
   variables are fine.** A per-frame `get_variable_defs` read of `674:3381` (and
   the Pill instances inside `142:1638`, `675:3389`, `678:3781`) returned keys

@@ -324,15 +324,10 @@
   /* =========================================================
      SEMANTIC TIER 2 — t-shirt aliases over primitives
      ========================================================= */
-
-  /* Spacing (semantic t-shirt names → primitive scale steps) */
-  --space-xs:  var(--space-2);  /*  4px */
-  --space-sm:  var(--space-3);  /*  8px */
-  --space-md:  var(--space-4);  /* 12px */
-  --space-lg:  var(--space-5);  /* 16px */
-  --space-xl:  var(--space-7);  /* 24px */
-  --space-2xl: var(--space-8);  /* 32px */
-  --space-3xl: var(--space-10); /* 48px */
+  /* The semantic space t-shirt scale (space/xs…3xl) was DELETED from Figma
+     2026-08-07 — it duplicated the numbered primitives, no component CSS ever
+     used it, and its one canvas consumer (space/lg on the icon-only Button
+     variants' 16px gap) was re-bound to space/5 first. */
 
   /* Icon sizes for on-button placement */
   --icon-size-on-button-sm: var(--icon-size-sm); /* 14 */
