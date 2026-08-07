@@ -1351,8 +1351,12 @@ the next pull from Figma doesn't blow them away.
 - `color/text/disabled` has two different observed resolutions in the file
   (`#545452` from one frame, `#8A8A89` from foundations WCAG section). Likely
   a Figma authoring inconsistency.
-- `radius/3xl 2` (with a literal space in the name) = `24px`. Looks like a
-  duplicate/leftover — worth cleaning up in Figma.
+- `radius/3xl 2` — RESOLVED 2026-08-07: renamed to **`radius/3xl`** via
+  `use_figma`. It was never a duplicate — it is the ONLY 24px radius token
+  (the scale is none/sm/md/lg/xl/2xl/3xl/full), bound to all four corner radii
+  of the ChatInput CTA components `352:1660` (Send extended) + `352:1666`
+  (Record); the odd name was a leftover of a deleted original. Code mirrors it
+  as `--radius-3xl: 24px` in tokens.css + tokens.json.
 - `space/lg` is `16px` — duplicate alias of `space/5`.
 - Tooltip `radius/2xl` and `radius/xl` are used as *padding* tokens in the
   generated CSS — that's intentional in the Figma file (resolved values are
@@ -1744,9 +1748,8 @@ without credentials.
   Semantic variables `color/Color` and `Color` (both plain `#FFFFFF`, default
   names, accidental) were **deleted from Figma via `use_figma`** on Jens's
   request (`VariableID:756:2301` / `756:2302`, value-checked as plain white
-  before removal, 0 matches after). `radius/3xl 2` was left alone — it predates
-  this session and may be bound on canvas; check its usage count in the
-  Variables panel before deleting.
+  before removal, 0 matches after). `radius/3xl 2` turned out to be BOUND (ChatInput CTA corners) and the only
+  24px radius token — renamed to `radius/3xl` instead of deleted, same day.
 
 - **Designer task / WCAG (2026-07-14):** the dark-mode **neutral Pill** fails
   AA — `pill/neutral/text` `#C1C1C1` (neutral-25) on `pill/neutral/bg`
@@ -1769,8 +1772,9 @@ without credentials.
 - **Designer task:** decide canonical resolution for `color/text/disabled`
   (`#545452` vs `#8A8A89` — depends on which mode aliases through). Verify in
   the Figma Variables panel.
-- **Designer task:** clean up `radius/3xl 2` and the `space/lg`/`space/5`
-  duplicate aliases.
+- **Designer task:** clean up the `space/lg`/`space/5` duplicate aliases.
+  (`radius/3xl 2` is DONE — renamed to `radius/3xl` 2026-08-07, see the
+  authoring-quirks section.)
 - **RESOLVED, was a false alarm (2026-07-29 -> corrected 2026-07-29) — the Pill
   variables are fine.** A per-frame `get_variable_defs` read of `674:3381` (and
   the Pill instances inside `142:1638`, `675:3389`, `678:3781`) returned keys
