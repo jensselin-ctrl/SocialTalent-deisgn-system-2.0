@@ -192,6 +192,9 @@ export type { PaginationProps, PaginationItem } from "./components/Pagination";
 export { InvitePopup } from "./components/InvitePopup";
 export type { InvitePopupProps, InvitePopupSubmit } from "./components/InvitePopup";
 
+export { Breadcrumb } from "./components/Breadcrumb";
+export type { BreadcrumbProps, BreadcrumbItem } from "./components/Breadcrumb";
+
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";
 

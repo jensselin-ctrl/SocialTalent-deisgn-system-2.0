@@ -1,0 +1,57 @@
+/* Figma 787:2721 "Bred crumb" — crumbs + "/" separators in body/xs
+   text/tertiary, current page in label/sm text/primary, space/3 8px apart.
+   body/xs and label/sm share 12/16 and differ only in weight (400 vs 500) —
+   the same trap the tables document. */
+
+.root {
+  font-family: var(--font-sans);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 8 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The separator lives inside its crumb's <li>; same 8px gap either side. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 8 */
+}
+
+.crumb,
+.separator {
+  font-size: var(--font-body-xs-size); /* 12 */
+  line-height: var(--font-body-xs-lh); /* 16 */
+  font-weight: var(--font-body-xs-weight); /* 400 */
+  color: var(--text-tertiary);
+}
+
+/* Interactive crumb (<a>/<button>) — Figma authors static text only, so the
+   reset keeps the authored look; the underline is the code-side affordance. */
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Current page — must stay after .link so a linked current crumb reads
+   primary, not tertiary. */
+.current {
+  font-size: var(--font-label-sm-size); /* 12 */
+  line-height: var(--font-label-sm-lh); /* 16 */
+  font-weight: var(--font-label-sm-weight); /* 500 */
+  color: var(--text-primary);
+}
