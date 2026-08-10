@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AccessTable, type AccessTableRow } from "./AccessTable";
+import { AccessTable } from "./AccessTable";
+import { Button } from "../Button";
 import { Pill } from "../Pill";
+import { Toggle } from "../Toggle";
 
 const meta: Meta<typeof AccessTable> = {
   title: "Components/AccessTable",
@@ -18,37 +20,70 @@ const h1Style = {
   marginBottom: 24,
 } as const;
 
-const ZOOM: AccessTableRow = {
-  id: "zoom",
-  icon: "zoom",
-  name: "Zoom",
-  description: "Interview recordings and transcripts from your Zoom calls.",
-  connected: true,
-  permission: "Read and write",
-};
-
 /**
- * The Figma frame as authored (`757:801`, re-pulled 2026-07-29) — the
- * `bg/subtle` header row over a single connected tool row, whose "Coming soon"
- * `Pill` sits on the NAME line via `badge` (20px after the name, centred; the
- * Connection column stays a plain `ConnectionStatus`). The table fills its
- * container; Figma's 1090px is an example width, so the story constrains it to
- * show the authored proportions.
+ * The Figma frame as authored after the 2026-08-10 re-pull (`757:801`): the
+ * re-authored header ("Available apps…" + "Access") over the three connector
+ * block variants — `757:799` "Teams?slack connect" (not connected + secondary
+ * sm **Connect**), `811:3357` "Teams?slack connected" (connected + stop sm
+ * **Disconnect** — the first live consumer of the `button/stop/*` tokens),
+ * and `811:3435` "Tool to perform work" (connected + ON `Toggle`). Every row
+ * carries the "Coming soon" `Pill` (the frame's `comingSoon` boolean defaults
+ * true) and the authored copy verbatim — including its Teams-titled,
+ * Zoom-described placeholder text.
  */
 export const Default: Story = {
   render: () => (
     <main>
       <h1 style={h1Style}>Tool access</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
-        <AccessTable rows={[{ ...ZOOM, badge: <Pill variant="neutral">Coming soon</Pill> }]} />
+        <AccessTable
+          rows={[
+            {
+              id: "teams-connect",
+              icon: "microsoft-teams",
+              name: "Teams",
+              badge: <Pill variant="neutral">Coming soon</Pill>,
+              description: "Interview recordings and transcripts from your Zoom calls.",
+              connected: false,
+              action: (
+                <Button variant="secondary" size="sm">
+                  Connect
+                </Button>
+              ),
+            },
+            {
+              id: "teams-connected",
+              icon: "microsoft-teams",
+              name: "Teams",
+              badge: <Pill variant="neutral">Coming soon</Pill>,
+              description: "Interview recordings and transcripts from your Zoom calls.",
+              connected: true,
+              action: (
+                <Button variant="stop" size="sm">
+                  Disconnect
+                </Button>
+              ),
+            },
+            {
+              id: "teams-tool",
+              icon: "microsoft-teams",
+              name: "Teams",
+              badge: <Pill variant="neutral">Coming soon</Pill>,
+              description: "Interview recordings and transcripts from your Zoom calls.",
+              connected: true,
+              action: <Toggle defaultChecked aria-label="Enable Teams" />,
+            },
+          ]}
+        />
       </div>
     </main>
   ),
 };
 
 /**
- * Several tools with mixed connection states. Rows stack cleanly because each
- * carries its hairline on the bottom/left/right only — no doubled borders.
+ * Several tools with mixed connection states and actions. Rows stack cleanly
+ * because each carries its hairline on the bottom/left/right only — no
+ * doubled borders. `action` is a slot, so any control fits; rows may omit it.
  */
 export const MultipleTools: Story = {
   render: () => (
@@ -57,22 +92,37 @@ export const MultipleTools: Story = {
       <div style={{ width: 1090, maxWidth: "100%" }}>
         <AccessTable
           rows={[
-            ZOOM,
+            {
+              id: "zoom",
+              icon: "zoom",
+              name: "Zoom",
+              description: "Interview recordings and transcripts from your Zoom calls.",
+              connected: true,
+              action: (
+                <Button variant="stop" size="sm">
+                  Disconnect
+                </Button>
+              ),
+            },
             {
               id: "teams",
               icon: "microsoft-teams",
               name: "Microsoft Teams",
               description: "Schedule and run interviews without leaving Teams.",
               connected: true,
-              permission: "Read and write",
+              action: <Toggle defaultChecked aria-label="Enable Microsoft Teams" />,
             },
             {
               id: "calendar",
               icon: "calendar",
               name: "Google Calendar",
               description: "Two-way sync of interviewer availability.",
-              connected: true,
-              permission: "Read only",
+              connected: false,
+              action: (
+                <Button variant="secondary" size="sm">
+                  Connect
+                </Button>
+              ),
             },
             {
               id: "linkedin",
@@ -80,7 +130,6 @@ export const MultipleTools: Story = {
               name: "LinkedIn",
               description: "Source candidate profiles into your pipeline.",
               connected: false,
-              permission: "—",
             },
           ]}
         />
@@ -101,7 +150,18 @@ export const CustomGlyph: Story = {
       <div style={{ width: 1090, maxWidth: "100%" }}>
         <AccessTable
           rows={[
-            ZOOM,
+            {
+              id: "zoom",
+              icon: "zoom",
+              name: "Zoom",
+              description: "Interview recordings and transcripts from your Zoom calls.",
+              connected: true,
+              action: (
+                <Button variant="stop" size="sm">
+                  Disconnect
+                </Button>
+              ),
+            },
             {
               id: "acme-ats",
               iconSlot: (
@@ -115,7 +175,11 @@ export const CustomGlyph: Story = {
               name: "Acme ATS",
               description: "A brand mark the icon set doesn't carry, supplied by the consumer.",
               connected: false,
-              permission: "—",
+              action: (
+                <Button variant="secondary" size="sm">
+                  Connect
+                </Button>
+              ),
             },
           ]}
         />
@@ -125,9 +189,9 @@ export const CustomGlyph: Story = {
 };
 
 /**
- * `headers` overrides the column labels, per-row `connectionLabel` overrides the
- * status copy, and `description` is optional — the name then sits on its own
- * (the row shortens to 80px, since the 40px glyph becomes the tallest child).
+ * `headers` overrides the visible labels (and the hidden `actions` column
+ * name), per-row `connectionLabel` overrides the status copy, and
+ * `description` is optional — the name then sits on its own.
  *
  * Keep `connectionLabel` short. Figma sizes the Connection column at 100px and
  * `ConnectionStatus` doesn't wrap, so a long label widens that column and steals
@@ -139,7 +203,7 @@ export const CustomCopy: Story = {
       <h1 style={h1Style}>Custom copy</h1>
       <div style={{ width: 1090, maxWidth: "100%" }}>
         <AccessTable
-          headers={{ tool: "Integration", connection: "Status", permission: "Scope" }}
+          headers={{ tool: "Integration", connection: "Status", actions: "Manage" }}
           rows={[
             {
               id: "openai",
@@ -147,7 +211,11 @@ export const CustomCopy: Story = {
               name: "OpenAI",
               connected: true,
               connectionLabel: "Key valid",
-              permission: "Model inference",
+              action: (
+                <Button variant="stop" size="sm">
+                  Revoke
+                </Button>
+              ),
             },
             {
               id: "anthropic",
@@ -156,7 +224,11 @@ export const CustomCopy: Story = {
               description: "Powers Cara's reasoning and summarisation.",
               connected: false,
               connectionLabel: "Awaiting API key",
-              permission: "Not granted",
+              action: (
+                <Button variant="secondary" size="sm">
+                  Add key
+                </Button>
+              ),
             },
           ]}
         />

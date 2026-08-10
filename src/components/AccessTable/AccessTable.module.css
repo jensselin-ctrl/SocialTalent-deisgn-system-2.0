@@ -48,11 +48,11 @@
   padding-left: var(--space-7); /* 24px */
 }
 
-/* Column 3 "Permission level" — the 96px Figma gap becomes left padding and the
-   48px right inset closes the row. */
+/* Column 3 — the action column since the 2026-08-10 re-pull (the Permission
+   text column and its 96px gap are gone). Content right-aligns to the 48px
+   inset; no left padding since nothing anchors to the column's left edge. */
 .root th:last-child,
 .root td:last-child {
-  padding-left: var(--space-13); /* 96px */
   padding-right: var(--space-10); /* 48px */
 }
 
@@ -147,11 +147,13 @@
   font-weight: var(--font-body-xs-weight);
 }
 
-.permission {
-  font-size: var(--font-body-xs-size);
-  line-height: var(--font-body-xs-lh);
-  font-weight: var(--font-body-xs-weight);
-  white-space: nowrap;
+/* The per-row action (Connect / Disconnect / Toggle) hugs the row's right
+   inset — Figma's 300px right block is justify-between with the status on the
+   left and the action on the right. */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .srOnly {

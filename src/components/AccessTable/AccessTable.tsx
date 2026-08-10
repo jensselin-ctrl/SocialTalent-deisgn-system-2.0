@@ -39,18 +39,31 @@ export interface AccessTableRow {
    * a long value widens that column at the Tool column's expense.
    */
   connectionLabel?: ReactNode;
-  /** Permission column copy — `body/xs`, e.g. "Read and write". */
-  permission?: ReactNode;
+  /**
+   * Per-row control in the trailing column, right-aligned to the row's 48px
+   * inset. The 2026-08-10 re-pull of `757:801` replaced the old Permission
+   * text column with this: the frame authors three shapes — a secondary sm
+   * `Button` ("Connect", `757:799`), a stop sm `Button` ("Disconnect",
+   * `811:3357`), and an ON `Toggle` (`811:3435`) — but the column is a slot,
+   * so compose whichever applies.
+   */
+  action?: ReactNode;
 }
 
 export interface AccessTableProps extends Omit<HTMLAttributes<HTMLTableElement>, "children"> {
   /** The tool rows, in display order. */
   rows: AccessTableRow[];
-  /** Column headings. Defaults to "Tool" / "Connection" / "Permission level". */
+  /**
+   * Column headings. Defaults follow the re-authored `757:800` header:
+   * "Available apps where your team can communicate with Cara" over the Tool
+   * column and "Access" over the Connection column. The action column has no
+   * authored label, so `actions` (default "Actions") renders visually hidden —
+   * a column still needs a name for screen readers (the `UsersTable` call).
+   */
   headers?: {
     tool?: ReactNode;
     connection?: ReactNode;
-    permission?: ReactNode;
+    actions?: ReactNode;
   };
   /**
    * Accessible name for the table, rendered as a visually-hidden `<caption>`.
@@ -63,10 +76,12 @@ export interface AccessTableProps extends Omit<HTMLAttributes<HTMLTableElement>,
 const clsx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(" ");
 
 /**
- * Tool-access table (Figma "Access components" `757:801`): a `bg/subtle` header
- * row with 12px top corners over hairline-bordered tool rows, each showing a
- * 32px glyph, the tool name + description, its `ConnectionStatus`, and the
- * granted permission level.
+ * Tool-access table (Figma "Access components" `757:801`; connector variants
+ * re-pulled 2026-08-10): a `bg/subtle` header row with 12px top corners over
+ * hairline-bordered tool rows, each showing a 32px glyph, the tool name +
+ * optional badge + description, its `ConnectionStatus`, and a right-aligned
+ * per-row `action` (Connect / Disconnect / Toggle in the authored variants).
+ * The old Permission text column was retired by that re-pull.
  *
  * Renders a real `<table>` with `<thead>`/`<th scope="col">`/`<tbody>` — the
  * Figma set authors Header and Block as two variants of one row symbol, but
@@ -75,20 +90,21 @@ const clsx = (...c: Array<string | false | null | undefined>) => c.filter(Boolea
  * value belongs to, which stacked divs can't convey).
  *
  * Fills its container. Figma authors the row at a fixed 1090px, but only the
- * **right block is genuinely fixed** (348px = the 100px Connection column + the
- * 96px gap + the 104px Permission column + the 48px right inset); the Tool
- * column absorbs whatever is left, which is exactly what Figma's
- * `justify-between` does. So the widths here are the authored ones and the
- * table is fluid — same call as `MessageBox`'s 286px example width.
+ * **right block is genuinely fixed** (348px = the 100px Connection column +
+ * the 200px action column it shares a `justify-between` box with + the 48px
+ * right inset); the Tool column absorbs whatever is left, which is exactly
+ * what Figma's `justify-between` does. So the widths here are the authored
+ * ones and the table is fluid — same call as `MessageBox`'s 286px example
+ * width.
  */
 export const AccessTable = forwardRef<HTMLTableElement, AccessTableProps>(function AccessTable(
   { rows, headers, caption = "Tool access", className, ...rest },
   ref,
 ) {
   const {
-    tool = "Tool",
-    connection = "Connection",
-    permission = "Permission level",
+    tool = "Available apps where your team can communicate with Cara",
+    connection = "Access",
+    actions = "Actions",
   } = headers ?? {};
 
   return (
@@ -110,7 +126,7 @@ export const AccessTable = forwardRef<HTMLTableElement, AccessTableProps>(functi
             {connection}
           </th>
           <th scope="col" className={styles.headerCell}>
-            {permission}
+            <span className={styles.srOnly}>{actions}</span>
           </th>
         </tr>
       </thead>
@@ -138,7 +154,9 @@ export const AccessTable = forwardRef<HTMLTableElement, AccessTableProps>(functi
             <td className={styles.bodyCell}>
               <ConnectionStatus connected={row.connected} label={row.connectionLabel} />
             </td>
-            <td className={clsx(styles.bodyCell, styles.permission)}>{row.permission}</td>
+            <td className={styles.bodyCell}>
+              {row.action && <div className={styles.action}>{row.action}</div>}
+            </td>
           </tr>
         ))}
       </tbody>
