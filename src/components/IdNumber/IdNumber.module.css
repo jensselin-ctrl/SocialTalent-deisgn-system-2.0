@@ -1,0 +1,59 @@
+/* Figma 810:3128 "Id number component" — value in label/sm text/secondary,
+   space/3 8px to a 30×24 ghost copy CTA (instance 604:2094: 8/4 padding,
+   4px radius, 14px glyph). The CTA radius binds a rogue primitive literally
+   named "Radius" (4px) — same value as radius/md, which is what we use. */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3); /* 8 */
+  font-family: var(--font-sans);
+}
+
+.value {
+  font-size: var(--font-label-sm-size); /* 12 */
+  line-height: var(--font-label-sm-lh); /* 16 */
+  font-weight: var(--font-label-sm-weight); /* 500 */
+  color: var(--text-secondary);
+  white-space: nowrap; /* authored single line — the component hugs */
+}
+
+/* The small ghost CTA — same box ToggleOptionChat's pencil renders. */
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md); /* 4px */
+  background-color: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.copyButton:hover,
+.copyButton:focus-visible {
+  background-color: var(--button-ghost-bg-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyButton {
+    transition: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

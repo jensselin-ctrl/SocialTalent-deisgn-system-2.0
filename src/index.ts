@@ -195,6 +195,9 @@ export type { InvitePopupProps, InvitePopupSubmit } from "./components/InvitePop
 export { Breadcrumb } from "./components/Breadcrumb";
 export type { BreadcrumbProps, BreadcrumbItem } from "./components/Breadcrumb";
 
+export { IdNumber } from "./components/IdNumber";
+export type { IdNumberProps } from "./components/IdNumber";
+
 export { Cascade } from "./components/Cascade";
 export type { CascadeProps } from "./components/Cascade";
 
