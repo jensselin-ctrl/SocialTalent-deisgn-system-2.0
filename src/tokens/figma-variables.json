@@ -180,7 +180,8 @@
         },
         "tertiary": {
           "light": "#545452",
-          "dark": "#8A8A89"
+          "dark": "#C1C1C1",
+          "_note": "2026-08-10 library sync: Dark re-pointed color/neutral/50 -> color/neutral/25 by the designer (AA fix — #8A8A89 was 3.61:1 on the #343432 page, #C1C1C1 is 6.93:1). text/secondary, tertiary and disabled now all resolve identically per mode."
         },
         "disabled": {
           "light": "#545452",

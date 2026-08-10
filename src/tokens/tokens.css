@@ -468,7 +468,7 @@
   /* Text */
   --color-text-primary:    var(--color-brand-white);
   --color-text-secondary:  var(--color-neutral-25);
-  --color-text-tertiary:   var(--color-neutral-50);
+  --color-text-tertiary:   var(--color-neutral-25);  /* 2026-08-10 sync — was neutral-50 #8A8A89, 3.61:1 on the #343432 page; now 6.93:1, clears AA */
   --color-text-disabled:   var(--color-neutral-25);
   --color-text-inverse:    var(--color-brand-black);
   --color-text-brand:      var(--color-green-leaf);
@@ -653,7 +653,7 @@
 
     --color-text-primary:   var(--color-brand-white);
     --color-text-secondary: var(--color-neutral-25);
-    --color-text-tertiary:  var(--color-neutral-50);
+    --color-text-tertiary:  var(--color-neutral-25);  /* 2026-08-10 sync — mirrors [data-theme=dark] */
     --color-text-disabled:  var(--color-neutral-25);
     --color-text-inverse:   var(--color-brand-black);
     --color-text-brand:     var(--color-green-leaf);
