@@ -186,6 +186,9 @@ export type { UsersTableProps, UsersTableRow } from "./components/UsersTable";
 export { InvitesTable } from "./components/InvitesTable";
 export type { InvitesTableProps, InvitesTableRow, InviteStatus } from "./components/InvitesTable";
 
+export { UserDirectoryTable } from "./components/UserDirectoryTable";
+export type { UserDirectoryTableProps, UserDirectoryTableRow } from "./components/UserDirectoryTable";
+
 export { Pagination, paginationItems } from "./components/Pagination";
 export type { PaginationProps, PaginationItem } from "./components/Pagination";
 
