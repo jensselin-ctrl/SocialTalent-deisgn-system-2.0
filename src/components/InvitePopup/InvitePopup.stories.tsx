@@ -102,3 +102,23 @@ export const Unavailable: Story = {
     </main>
   ),
 };
+
+/**
+ * `organisations={null}` omits the organisation group for single-org
+ * consumers (the app's /people invite, scoped to the caller's own org) —
+ * the gate is the email alone. Title and copy are that consumer's.
+ */
+export const SingleOrganisation: Story = {
+  render: () => (
+    <main>
+      <h1 style={h1Style}>Invite popup — single organisation</h1>
+      <div style={{ width: 628, maxWidth: "100%" }}>
+        <InvitePopup
+          title="Invite a team member"
+          description="We’ll email an invitation to this address. They can then sign in with their work Google account, and they join as a member."
+          organisations={null}
+        />
+      </div>
+    </main>
+  ),
+};

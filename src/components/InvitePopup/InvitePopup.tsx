@@ -33,8 +33,13 @@ export interface InvitePopupProps
    *  frame authors this text in text/primary, which is exactly the DS
    *  Dropdown's unselected rendering). Defaults to `"Choose an organisation"`. */
   organisationPrompt?: string;
-  /** Organisations offered by the dropdown, in display order. */
-  organisations?: DropdownOption[];
+  /** Organisations offered by the dropdown, in display order. Pass `null` to
+   *  omit the organisation group entirely — for consumers whose invite is
+   *  intrinsically scoped to one organisation, so a picker would be a
+   *  question with one answer. With `null` the completeness gate is the
+   *  email alone and `onSubmit` reports `organisation: ""`. Behaviour beyond
+   *  Figma, same null-to-omit grammar as `organisationHint`. */
+  organisations?: DropdownOption[] | null;
   /** Initially-chosen organisation `value`. */
   defaultOrganisation?: string;
   /** Helper copy under the dropdown (body/xs — the frame authors it in
@@ -111,10 +116,18 @@ export const InvitePopup = forwardRef<HTMLDivElement, InvitePopupProps>(
     const [email, setEmail] = useState(defaultEmail);
     const [organisation, setOrganisation] = useState(defaultOrganisation);
 
-    // Completeness gate: an invite needs both fields, so the CTA wakes only
-    // when both hold a value — and never while unavailable or in flight.
+    // `null` = the consumer's invite is single-org, so there is no dropdown
+    // and the organisation half of the gate falls away.
+    const withOrganisation = organisations !== null;
+
+    // Completeness gate: an invite needs every rendered field, so the CTA
+    // wakes only when each holds a value — and never while unavailable or
+    // in flight.
     const canSubmit =
-      !unavailableNote && !pending && email.trim() !== "" && organisation !== "";
+      !unavailableNote &&
+      !pending &&
+      email.trim() !== "" &&
+      (!withOrganisation || organisation !== "");
 
     return (
       <div ref={ref} className={clsx(styles.root, className)} {...rest}>
@@ -136,23 +149,25 @@ export const InvitePopup = forwardRef<HTMLDivElement, InvitePopupProps>(
                 onChange={(e) => setEmail(e.target.value)}
                 className={styles.field}
               />
-              <div className={styles.organisationGroup}>
-                <div className={styles.organisationField}>
-                  <span className={styles.fieldLabel}>{organisationLabel}</span>
-                  <Dropdown
-                    label={organisationPrompt}
-                    options={organisations}
-                    selection="single"
-                    width="100%"
-                    disabled={pending}
-                    value={organisation === "" ? [] : [organisation]}
-                    onChange={(next) => setOrganisation(next[0] ?? "")}
-                  />
+              {withOrganisation && (
+                <div className={styles.organisationGroup}>
+                  <div className={styles.organisationField}>
+                    <span className={styles.fieldLabel}>{organisationLabel}</span>
+                    <Dropdown
+                      label={organisationPrompt}
+                      options={organisations}
+                      selection="single"
+                      width="100%"
+                      disabled={pending}
+                      value={organisation === "" ? [] : [organisation]}
+                      onChange={(next) => setOrganisation(next[0] ?? "")}
+                    />
+                  </div>
+                  {organisationHint != null && (
+                    <p className={styles.hint}>{organisationHint}</p>
+                  )}
                 </div>
-                {organisationHint != null && (
-                  <p className={styles.hint}>{organisationHint}</p>
-                )}
-              </div>
+              )}
             </>
           )}
           {errorMessage != null && (
