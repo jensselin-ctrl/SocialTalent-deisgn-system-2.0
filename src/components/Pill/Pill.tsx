@@ -1,14 +1,20 @@
 import { forwardRef, type HTMLAttributes } from "react";
 import styles from "./Pill.module.css";
 
-/** Visual emphasis of the pill (Figma "Pill" `674:3381`). */
+/**
+ * Visual emphasis of the pill (Figma "Pill" `674:3381`). The Figma variant
+ * labels were renamed 2026-08-13 to colour words — grey / green / black — but
+ * the underlying `color/pill/*` variables kept these names, so the code stays
+ * token-aligned: grey = `neutral`, green = `brand`, black = `strong`.
+ */
 export type PillVariant = "neutral" | "brand" | "strong";
 
 export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
   /**
-   * `neutral` — muted status (e.g. "Coming soon"); `brand` — highlighted
-   * (emerald, lime in dark); `strong` — high-emphasis (forest, pistache in
-   * dark). Defaults to `"neutral"`.
+   * `neutral` — muted status (e.g. "Coming soon"; Figma "grey"); `brand` —
+   * highlighted (emerald, lime in dark; Figma "green"); `strong` —
+   * high-emphasis (forest, white text; Figma "black"). Defaults to
+   * `"neutral"`.
    */
   variant?: PillVariant;
 }

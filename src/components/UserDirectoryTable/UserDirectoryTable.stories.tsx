@@ -48,9 +48,10 @@ export const Default: Story = {
 };
 
 /**
- * Several users with mixed roles and states. `role` is a slot, so each row
- * picks its own `Pill` variant — brand for elevated roles, neutral for
- * members — and a row with no `role` simply renders an empty cell.
+ * Several users with mixed roles and states. `role` is a slot, and the two
+ * authored roles map to Pill variants (Jens, 2026-08-13, Figma's renamed
+ * labels): Steward = green = `brand`, Member = black = `strong`. A row with
+ * no `role` simply renders an empty cell.
  */
 export const MultipleUsers: Story = {
   render: () => (
@@ -66,7 +67,7 @@ export const MultipleUsers: Story = {
               email: "sarah.dm@socialtalent.com",
               initials: "SD",
               organisations: "SocialTalent Internal",
-              role: <Pill variant="neutral">Member</Pill>,
+              role: <Pill variant="strong">Member</Pill>,
               active: true,
               joined: "12 Jul 2026, 09:14 UTC",
             },
@@ -103,7 +104,7 @@ export const CustomCopy: Story = {
               name: "Aoife Byrne",
               email: "aoife.b@socialtalent.com",
               organisations: "SocialTalent Internal",
-              role: <Pill variant="neutral">Viewer</Pill>,
+              role: <Pill variant="strong">Member</Pill>,
               active: false,
               statusLabel: "Deactivated",
               joined: "2 Feb 2026, 11:20 UTC",
@@ -113,7 +114,7 @@ export const CustomCopy: Story = {
               name: "Gavin Ryan",
               email: "gavin.r@socialtalent.com",
               organisations: "SocialTalent Internal, Holly's Test Org, Acme Demo",
-              role: <Pill variant="strong">Owner</Pill>,
+              role: <Pill variant="brand">Steward</Pill>,
               active: true,
               joined: "9 Jan 2026, 08:41 UTC",
             },

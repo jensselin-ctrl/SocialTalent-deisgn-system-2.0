@@ -20,10 +20,12 @@ export interface UserDirectoryTableRow {
    */
   organisations?: ReactNode;
   /**
-   * The Role cell — a slot, typically a `Pill` (the authored row nests
-   * `<Pill variant="brand">Steward</Pill>`, instance `824:267`). A slot rather
-   * than a string + baked Pill so a consumer can pick the Pill variant per
-   * role, or render something else entirely — same grammar as `AccessTable`'s
+   * The Role cell — a slot, typically a `Pill`. The two authored roles map to
+   * Pill variants per Jens (2026-08-13, using the renamed Figma labels):
+   * **Steward = green = `variant="brand"`** (the authored row's instance
+   * `824:267`) and **Member = black = `variant="strong"`**. A slot rather
+   * than a string + baked Pill so a consumer can pick the variant per role,
+   * or render something else entirely — same grammar as `AccessTable`'s
    * `badge`/`action` slots.
    */
   role?: ReactNode;
