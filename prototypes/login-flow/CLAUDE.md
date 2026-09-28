@@ -60,6 +60,21 @@ src/
   welcome image is `max(136px, calc(100vw * 136 / 1440))`: locked to 136px at
   ≤1440px viewports, then scales linearly with viewport width above that
   (40% wider screen → 40% wider gap). Implemented in `LoginPage.module.css`.
+- **Animated welcome image (2026-09-28).** Both `LoginPage` and
+  `CreatePasswordPage` render `<LoginWelcomeImage effect="ripple" />` — the
+  Figma `Property 1=animated` variant (`905:224`, WebGL water ripple: one
+  diagonal sweep on load, then pointer ripples). Both pages opt in so the
+  image doesn't flip between animated and static mid-flow. See the DS
+  CLAUDE.md note for fallbacks (reduced motion, no WebGL2).
+- **Typewriter headline after the cascade lands (2026-09-28).** Both pages
+  pass `typewriter typewriterStarted={landed}`; `landed` comes from
+  `useCascadeLanded(LOGIN_CASCADE_SELECTOR)` — a ref on the `Cascade` plus an
+  `animationend` listener on its **last** leaf, so the headline starts typing
+  the moment every login component is in place (measured: last leaf lands
+  794ms, first character 840ms, done ~2.2s). It latches, so the
+  login ↔ forgot block swap doesn't re-run it; the create-password page is a
+  fresh mount and types again. Under reduced motion there's no cascade and
+  the headline shows complete.
 - **<900px stack.** Below 900px the page collapses to a single column with
   the image on top and the login block horizontally centered. The
   `LoginWelcomeImage` component itself handles the headline size + position

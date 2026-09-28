@@ -12,6 +12,7 @@ import {
 export const LOGIN_CASCADE_SELECTOR =
   ":scope > * > h1, :scope > * > form > *, :scope > * > a, :scope > * > p, :scope > * > div > *, :scope > * > button";
 import styles from "./LoginPage.module.css";
+import { useCascadeLanded } from "./useCascadeLanded";
 
 interface LoginPageProps {
   onSuccess: () => void;
@@ -26,6 +27,7 @@ const LEAVE_MS = 400;
 export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProps) {
   const [block, setBlock] = useState<Block>("login");
   const [leaving, setLeaving] = useState(false);
+  const [cascadeRef, landed] = useCascadeLanded(LOGIN_CASCADE_SELECTOR);
 
   const swapTo = (next: Block) => {
     if (next === block || leaving) return;
@@ -49,6 +51,7 @@ export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProp
         <Cascade
           className={`${styles.blockSlot} ${leaving ? styles.leaving : ""}`}
           selector={LOGIN_CASCADE_SELECTOR}
+          ref={cascadeRef}
           key={block}
         >
           {block === "login" ? (
@@ -70,7 +73,12 @@ export function LoginPage({ onSuccess, onPasswordResetRequested }: LoginPageProp
         </div>
       </div>
       <div className={styles.rightColumn}>
-        <LoginWelcomeImage className={styles.imageFill} />
+        <LoginWelcomeImage
+          className={styles.imageFill}
+          effect="ripple"
+          typewriter
+          typewriterStarted={landed}
+        />
       </div>
     </div>
   );
