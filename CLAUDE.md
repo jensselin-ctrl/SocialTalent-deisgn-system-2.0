@@ -219,7 +219,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `SearchBar` | ✓ | `Components/SearchBar/States` | `431:1045` |
 | `LoginPageFooter` | ✓ | `Components/LoginPageFooter/Playground` | `400:792` |
 | `LoginBlock` | ✓ | `Components/LoginBlock/Default` | `406:1759` |
-| `LoginWelcomeImage` | ✓ | `Components/LoginWelcomeImage/Playground` | `406:1769` |
+| `LoginWelcomeImage` | ✓ | `Components/LoginWelcomeImage/Playground`, `…/CustomHeadline`, `…/Animated`, `…/Typewriter` | `406:1769` (Default) + `905:224` (`Property 1=animated`, added 2026-09-28 → `effect="ripple"`; see Behaviour beyond Figma) |
 | `RequirementItem` | ✓ | `Components/RequirementItem/BothStates`, `Components/RequirementItem/PasswordChecklist` | `438:737` |
 | `ForgotPasswordBlock` | ✓ | `Components/ForgotPasswordBlock/Default` | `434:484` |
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
@@ -1202,6 +1202,47 @@ the next pull from Figma doesn't blow them away.
   headline copy is now "Meet Cara. / The newest hire / on your talent team."
   (was the 2026-07-15 Figma pull "Building capacity. / Stay compliant. /
   Hire consistently."); authored by Jens, not yet re-pulled from Figma.
+  **2026-09-28: default copy re-aligned to Figma** (per Jens) — both
+  `406:1769` and `905:224` author "Build capacity. / Stay compliant. /
+  Hire consistently." (note "Build", not the "Building" recorded in the
+  2026-07-15 pull above), and that is now the `headline` default.
+- **`LoginWelcomeImage` — `effect="ripple"`, the animated variant
+  (`905:224`, added 2026-09-28).** Figma applies a custom **"Water ripple"**
+  shader effect (`905:226`) to the photo: a one-shot diagonal displacement
+  sweep over `sweepDuration` s after mount, then radial ripples that follow
+  the pointer. Figma's export targets its own shader runtime, which needs
+  **WebGPU plus the experimental HTML-in-Canvas API** — not available in
+  stock browsers — so the WGSL fragment shader is ported line-for-line to
+  **WebGL2 GLSL** in `rippleEffect.ts` and samples the photo directly as a
+  texture. The authored params are copied verbatim into
+  `FIGMA_RIPPLE_PARAMS` (sweepStrength 0.01, sweepDuration 1.9,
+  hoverStrength 0.011, hoverFrequency 35, hoverSpeed 4, hoverFalloff 3);
+  they are shader params, not motion tokens, so no token applies. The
+  effect node is the full 1566×876 photo (wider than the 795 card), so the
+  shader runs in **photo UV space**: the canvas covers the card and each
+  pixel is mapped through the same cover/centre crop the `<img>` uses —
+  verified pixel-identical to the static image at rest. The `<img>` stays
+  underneath as the fallback and a11y element; the canvas is `aria-hidden`
+  and only becomes visible after its first frame. Falls back to the static
+  photo under `prefers-reduced-motion`, without WebGL2, if the photo exceeds
+  `MAX_TEXTURE_SIZE`, or for a cross-origin `imageSrc` without CORS. The
+  render loop **idles** once the sweep has run out and the pointer is away
+  (verified: 0 frames after pointer-leave). **Gotcha:** starts on `load`
+  rather than `img.decode()` — `decode()` never resolves in a hidden
+  document, so the effect silently never started in the Browser pane (and
+  would not in a background tab). The first frame is drawn synchronously
+  for the same reason: the pane doesn't fire rAF.
+- **`LoginWelcomeImage` — typewriter headline (code-side, 2026-09-28).**
+  `typewriter` types the headline out at `typewriterSpeedMs` (default 28,
+  ThinkingAgent's pace); `typewriterStarted` (default `true`) gates it — the
+  headline stays hidden while `false` and starts typing when it flips, so a
+  page can start the reveal after its own entrance. The untyped remainder is
+  rendered `visibility: hidden` in the flow, so the bottom-anchored headline
+  keeps its final box from frame one (verified: height constant throughout);
+  the animated text is `aria-hidden` with the full headline in a
+  visually-hidden span, so screen readers get it once, not per character.
+  Reduced motion renders it complete. The login-flow prototype gates it on
+  its Cascade landing (see that prototype's CLAUDE.md).
 - **`ChatInput` — keyboard, auto-resize, and state-driven right CTA.** The
   Figma frame shows a flat textarea + Add/Record/Send/Stop buttons, but doesn't
   encode the runtime behaviour. Implementation choices:

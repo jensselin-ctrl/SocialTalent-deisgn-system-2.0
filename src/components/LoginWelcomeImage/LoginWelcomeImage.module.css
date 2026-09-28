@@ -29,6 +29,23 @@
   display: block;
 }
 
+/* WebGL ripple layer (effect="ripple", Figma 905:226). Stacks over the static
+   <img>, which stays as the fallback and the a11y-carrying element; hidden
+   until the first frame is drawn so there is never a blank flash. No fade —
+   the first frame is pixel-identical to the photo underneath. */
+.effect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  visibility: hidden;
+}
+
+.effectLive {
+  visibility: visible;
+}
+
 /* Bottom-to-transparent forest fade so headline reads on top of the photo.
    Matches Figma 406:1781 — height 329 (= 876 - 547), forest-green 99.6% → 0 at 6.8%. */
 .gradient {
@@ -56,6 +73,22 @@
   line-height: var(--font-line-height-6xl); /* 68 */
   font-weight: var(--font-weight-demibold); /* 600 */
   color: var(--color-green-pear);
+}
+
+.untyped {
+  visibility: hidden;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 899px) {
