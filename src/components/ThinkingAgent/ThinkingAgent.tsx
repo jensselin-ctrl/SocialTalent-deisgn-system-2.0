@@ -10,6 +10,7 @@ import {
 } from "react";
 import { LogoLoop, type LogoLoopHandle } from "../LogoLoop/LogoLoop";
 import styles from "./ThinkingAgent.module.css";
+import shimmerStyles from "../../styles/textShimmer.module.css";
 
 export interface ThinkingAgentProps extends Omit<HTMLAttributes<HTMLDivElement>, "aria-label"> {
   /** Static status label. Ignored when `tasks` is provided. Defaults to `"Thinking..."`. */
@@ -176,7 +177,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
         ? Math.max(500, sourceText.length * typewriterSpeedMs)
         : 1000;
     const shimmerStyle = shimmerOn
-      ? ({ "--thinking-agent-shimmer-duration": `${shimmerDurationMs}ms` } as CSSProperties)
+      ? ({ "--text-shimmer-duration": `${shimmerDurationMs}ms` } as CSSProperties)
       : undefined;
     const liveLabel = cycleMode
       ? sourceText
@@ -207,7 +208,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
         )}
         <span
           aria-hidden="true"
-          className={clsx(styles.label, shimmerOn && styles.shimmer, isIdle && styles.idle)}
+          className={clsx(styles.label, shimmerOn && shimmerStyles.shimmer, isIdle && styles.idle)}
           style={shimmerStyle}
         >
           {displayed}

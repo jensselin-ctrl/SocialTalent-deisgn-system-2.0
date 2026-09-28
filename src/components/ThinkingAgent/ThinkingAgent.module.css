@@ -2,12 +2,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
-  --thinking-agent-shimmer-base: var(--color-text-primary);
-  --thinking-agent-shimmer-highlight: var(--color-brand-emerald);
-}
-
-:global([data-theme="dark"]) .root {
-  --thinking-agent-shimmer-highlight: var(--color-green-lime);
 }
 
 .logoWrap {
@@ -32,26 +26,7 @@
   opacity: 0;
 }
 
-.shimmer {
-  background-image: linear-gradient(
-    100deg,
-    var(--thinking-agent-shimmer-base) 0%,
-    var(--thinking-agent-shimmer-base) 42%,
-    var(--thinking-agent-shimmer-highlight) 50%,
-    var(--thinking-agent-shimmer-base) 58%,
-    var(--thinking-agent-shimmer-base) 100%
-  );
-  background-size: 250% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: thinking-agent-shimmer var(--thinking-agent-shimmer-duration, 1.2s) linear infinite;
-}
-
-@keyframes thinking-agent-shimmer {
-  from { background-position: 100% 0; }
-  to   { background-position: 0% 0; }
-}
+/* The shimmer band itself is the shared src/styles/textShimmer.module.css. */
 
 .srOnly {
   position: absolute;
@@ -66,12 +41,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer {
-    background-image: none;
-    background-clip: initial;
-    -webkit-background-clip: initial;
-    color: var(--color-text-primary);
-    animation: none;
-  }
   .label { transition: none; }
 }

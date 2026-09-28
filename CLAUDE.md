@@ -1243,6 +1243,15 @@ the next pull from Figma doesn't blow them away.
   visually-hidden span, so screen readers get it once, not per character.
   Reduced motion renders it complete. The login-flow prototype gates it on
   its Cascade landing (see that prototype's CLAUDE.md).
+  **Shimmer (2026-09-28, per Jens: "it should all be standardized"):** the
+  headline uses the same shared `textShimmer` band as `ThinkingAgent`.
+  Because the headline is three lines and the band is horizontal, each line
+  gets its own pass: delay = the line's typed-char offset × speed, duration
+  = its length × speed, `--text-shimmer-iterations: 1` — so the band rides
+  each line exactly as it types, then rests. Colours: base pear (the
+  headline's own), band **lime** — the system's dark-surface highlight
+  (ThinkingAgent's dark-mode band), used in both themes because the headline
+  always sits on the forest fade.
 - **`ChatInput` — keyboard, auto-resize, and state-driven right CTA.** The
   Figma frame shows a flat textarea + Add/Record/Send/Stop buttons, but doesn't
   encode the runtime behaviour. Implementation choices:
@@ -1279,10 +1288,15 @@ the next pull from Figma doesn't blow them away.
   - **Gradient shimmer** on the label, `--color-text-primary` → `--color-brand-emerald`
     (light) / `--color-green-lime` (dark), via `background-clip: text` +
     animated `background-position`. The animation duration is set inline per
-    render as `--thinking-agent-shimmer-duration: chars × typewriterSpeedMs`
+    render as `--text-shimmer-duration: chars × typewriterSpeedMs`
     so one sweep ≈ one full type-out and the band tracks the typewriter.
     Sweep is left→right (`background-position: 100% → 0%`) matching the
-    reveal direction.
+    reveal direction. **Since 2026-09-28 the band lives in the shared
+    `src/styles/textShimmer.module.css`** (extracted verbatim; computed
+    gradient + timing re-verified identical in both modes) — the single
+    source for every typewriter shimmer. Knobs: `--text-shimmer-base`,
+    `-highlight`, `-duration`, `-delay`, `-iterations`. New typewriters must
+    use it rather than restating the gradient.
   - **Typewriter** reveal of the label, char-by-char at `typewriterSpeedMs`
     (default 28 ms). On by default when `tasks` is provided, off for a static
     `label`.

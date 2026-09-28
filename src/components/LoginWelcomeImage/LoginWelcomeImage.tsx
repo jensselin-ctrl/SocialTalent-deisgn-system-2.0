@@ -1,6 +1,14 @@
-import { forwardRef, useEffect, useRef, useState, type HTMLAttributes } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+} from "react";
 import findTalent from "../../assets/Find_Talent.png";
 import styles from "./LoginWelcomeImage.module.css";
+import shimmerStyles from "../../styles/textShimmer.module.css";
 import { FIGMA_RIPPLE_PARAMS, mountRipple } from "./rippleEffect";
 
 export interface LoginWelcomeImageProps extends HTMLAttributes<HTMLDivElement> {
@@ -24,9 +32,11 @@ export interface LoginWelcomeImageProps extends HTMLAttributes<HTMLDivElement> {
   effect?: "none" | "ripple";
   /**
    * Types the headline out character by character (code-side motion, no
-   * Figma spec). The full headline keeps its layout box from the first
-   * frame, so the bottom-anchored lines never shift as they type. Under
-   * `prefers-reduced-motion` the headline renders complete.
+   * Figma spec), with the shared typewriter shimmer band (the same one
+   * ThinkingAgent uses) sweeping each line in time with its typing. The full
+   * headline keeps its layout box from the first frame, so the
+   * bottom-anchored lines never shift as they type. Under
+   * `prefers-reduced-motion` the headline renders complete, no shimmer.
    */
   typewriter?: boolean;
   /** Per-character typewriter delay (ms). Defaults to `28`, ThinkingAgent's
@@ -44,6 +54,17 @@ export interface LoginWelcomeImageProps extends HTMLAttributes<HTMLDivElement> {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+
+/** Splits the headline on its authored `\n` breaks, recording where each
+ *  line starts in the typed character count (the `\n` itself is a char). */
+const headlineLines = (headline: string) => {
+  let offset = 0;
+  return headline.split("\n").map((text) => {
+    const line = { text, offset };
+    offset += text.length + 1;
+    return line;
+  });
+};
 
 const clsx = (...c: Array<string | false | null | undefined>) =>
   c.filter(Boolean).join(" ");
@@ -136,8 +157,28 @@ export const LoginWelcomeImage = forwardRef<HTMLDivElement, LoginWelcomeImagePro
               {/* Untyped remainder stays in the flow, invisible, so the
                   bottom-anchored block keeps its final size throughout. */}
               <span aria-hidden>
-                {headline.slice(0, typed)}
-                <span className={styles.untyped}>{headline.slice(typed)}</span>
+                {headlineLines(headline).map(({ text, offset }, i) => {
+                  const shown = Math.min(Math.max(typed - offset, 0), text.length);
+                  // One shimmer pass per line, starting when the line starts
+                  // typing and lasting exactly its type-out — ThinkingAgent's
+                  // "one sweep ≈ one type-out" pairing, applied per line.
+                  const shimmerVars = {
+                    "--text-shimmer-duration": `${Math.max(text.length, 1) * typewriterSpeedMs}ms`,
+                    "--text-shimmer-delay": `${offset * typewriterSpeedMs}ms`,
+                  } as CSSProperties;
+                  return (
+                    <span key={i}>
+                      {i > 0 && "\n"}
+                      <span
+                        className={clsx(typewriterStarted && shimmerStyles.shimmer)}
+                        style={typewriterStarted ? shimmerVars : undefined}
+                      >
+                        {text.slice(0, shown)}
+                        <span className={styles.untyped}>{text.slice(shown)}</span>
+                      </span>
+                    </span>
+                  );
+                })}
               </span>
             </p>
           )}

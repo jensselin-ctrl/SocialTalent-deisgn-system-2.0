@@ -73,6 +73,13 @@
   line-height: var(--font-line-height-6xl); /* 68 */
   font-weight: var(--font-weight-demibold); /* 600 */
   color: var(--color-green-pear);
+  /* Shared typewriter shimmer (src/styles/textShimmer.module.css): rests on
+     the headline's pear, band in lime — the system's dark-surface highlight
+     (ThinkingAgent's dark-mode band), since the headline always sits on the
+     forest fade regardless of theme. */
+  --text-shimmer-base: var(--color-green-pear);
+  --text-shimmer-highlight: var(--color-green-lime);
+  --text-shimmer-iterations: 1;
 }
 
 .untyped {

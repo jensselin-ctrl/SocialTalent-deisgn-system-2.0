@@ -1,0 +1,55 @@
+/* Shared typewriter shimmer (code-side motion, no Figma spec) — the gradient
+   band that sweeps left→right across text as it types. Extracted from
+   ThinkingAgent 2026-09-28 so every typewriter in the system uses the same
+   band; ThinkingAgent and LoginWelcomeImage both apply `.shimmer`.
+
+   Knobs (custom properties, set by the consumer):
+   --text-shimmer-base        resting text colour   (default text/primary)
+   --text-shimmer-highlight   band colour           (default emerald / lime in dark)
+   --text-shimmer-duration    one sweep; pair with the type-out time
+   --text-shimmer-delay       start offset (e.g. per-line typing offset)
+   --text-shimmer-iterations  `infinite` (ThinkingAgent) or `1` (play once) */
+
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--text-shimmer-base, var(--color-text-primary)) 0%,
+    var(--text-shimmer-base, var(--color-text-primary)) 42%,
+    var(--text-shimmer-highlight, var(--color-brand-emerald)) 50%,
+    var(--text-shimmer-base, var(--color-text-primary)) 58%,
+    var(--text-shimmer-base, var(--color-text-primary)) 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shimmer var(--text-shimmer-duration, 1.2s) linear
+    var(--text-shimmer-delay, 0ms) var(--text-shimmer-iterations, infinite);
+}
+
+/* Dark mode swaps the default band to lime unless the consumer set its own. */
+:global([data-theme="dark"]) .shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--text-shimmer-base, var(--color-text-primary)) 0%,
+    var(--text-shimmer-base, var(--color-text-primary)) 42%,
+    var(--text-shimmer-highlight, var(--color-green-lime)) 50%,
+    var(--text-shimmer-base, var(--color-text-primary)) 58%,
+    var(--text-shimmer-base, var(--color-text-primary)) 100%
+  );
+}
+
+@keyframes text-shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    background-image: none;
+    background-clip: initial;
+    -webkit-background-clip: initial;
+    color: var(--text-shimmer-base, var(--color-text-primary));
+    animation: none;
+  }
+}
