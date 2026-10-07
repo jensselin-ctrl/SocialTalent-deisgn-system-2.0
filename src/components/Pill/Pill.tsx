@@ -13,8 +13,8 @@ export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * `neutral` — muted status (e.g. "Coming soon"; Figma "grey"); `brand` —
    * highlighted (emerald, lime in dark; Figma "green"); `strong` —
-   * high-emphasis (forest, white text; Figma "black"). Defaults to
-   * `"neutral"`.
+   * high-emphasis (forest with white text, snow with black text in dark;
+   * Figma "black"). Defaults to `"neutral"`.
    */
   variant?: PillVariant;
 }

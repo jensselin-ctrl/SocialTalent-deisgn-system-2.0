@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Pill>;
 /**
  * The three pill variants (Figma "Pill" `674:3381`): `neutral` for muted
  * status, `brand` (emerald → lime in dark) for highlights, `strong`
- * (forest → pistache in dark) for high emphasis. Pills hug their content —
+ * (forest → snow in dark) for high emphasis. Pills hug their content —
  * 8/2 padding, full radius, body/xs text.
  */
 export const Variants: Story = {
