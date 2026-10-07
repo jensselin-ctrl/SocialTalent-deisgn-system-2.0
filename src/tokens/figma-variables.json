@@ -67,7 +67,7 @@
     "lastMcpSync": "2026-07-28 — scanned the 15 CLAUDE.md fallback nodes plus 757:4 (16 total; 12:2 skipped, it is a page). 2 changes found, both dark-mode: semantic border/subtle forest -> neutral/75 #545452, component button/secondary/bg forest -> neutral/90 #343432. Frames 142:1638, 512:2130, 512:2129 and 674:3381 were all in LIGHT mode this pass (they have resolved DARK on earlier passes), so no new dark values came from them and their existing dark entries were left untouched. NOT authoritative: the MCP path only sees variables actually consumed by these frames, so a renamed or brand-new unused variable is invisible to it — only `npm run tokens:sync` (REST, needs FIGMA_TOKEN) is complete.",
     "method": "get_variable_defs per node — values shown are the resolved hex for that node's current mode. Dark-mode resolutions captured only where a dark-mode frame was available.",
     "incompleteDarkResolutions": "Tokens marked 'dark: ???' need a dark-mode node to resolve. The Foundations file has only a dark-mode Buttons frame (305:488); other components' dark resolutions need to be added once dark-mode frames are produced in Figma.",
-    "lastFullSweep": "2026-07-29 — FULL sweep against the variable library read via use_figma (getLocalVariablesAsync: 86 primitives + 115 semantic colours, every mode, alias chains resolved). This is the first complete sync done without a Figma PAT; it supersedes the per-frame MCP fallback, which can only see one mode per frame and only variables a frame consumes. Code fixes: bg/brandSubtle light green-frost -> neutral/2-5; card/bg/default + card/bg/hover light realigned AND given the dark overrides they never had; card/small/iconBg/hover dark pistache -> moss (Figma reverted it); card/small/iconFg + card/small/text light re-aliased brand-black -> neutral/black (identical #1D1D1B). Verified: the [data-theme=dark] block and the @media (prefers-color-scheme: dark) mirror are now in step for every token whose dark differs from light. Deliberately NOT changed: --color-icon-danger keeps its dark status/stop-dark #F87171 override (Figma says stop #D91919, which fails contrast on the dark surface — a documented code-side a11y decision), and --color-shadow-default keeps its alpha. Outstanding in Figma: two stray white variables named `Color` and `color/Color` would generate junk --color / --color-color."
+    "lastFullSweep": "2026-10-07 — full sweep against the variable library via use_figma (30 colour primitives + 115 semantic colours, both modes, alias chains resolved), diffed programmatically against tokens.css. Light mode: no changes. Dark mode: 5 re-points — bg/muted forest -> neutral/75 (via a short-lived neutral/50), scrollbar/track forest -> neutral/50, selectItem/bgSelected pastel -> lime, toggle/content/segment/active forest -> brand/ocean, pill/strong/bg pistache -> snow. Applied to [data-theme=dark] and the @media (prefers-color-scheme: dark) mirror. After the patch the diff is empty (apart from --color-shadow-default, which is the same colour written as rgba, and --color-toggle-content-text, a code-only token with no Figma variable). The icon/danger dark value and the stray `Color` variables noted in the 2026-07-29 sweep are both resolved in Figma now. Previous sweep: 2026-07-29."
   },
   "primitive": {
     "color": {
@@ -159,9 +159,9 @@
         },
         "muted": {
           "light": "#EDEDED",
-          "dark": "#124035",
-          "_dark_note": "Resolved 2026-07-29 from the variable library: aliases color/green/forest. Matches what Input's disabled fill already renders in dark.",
-          "_sweep": "Aligned 2026-07-29 from the variable library (use_figma)."
+          "dark": "#545452",
+          "_dark_note": "Re-pointed 2026-10-07 in the variable library: color/green/forest -> color/neutral/50, then the same day -> color/neutral/75 #545452 (disabled text #C1C1C1 was only 1.92:1 on neutral/50; 4.22:1 on neutral/75). Backs the disabled fill of Input, Textarea and Stepper. Same value as dark border/subtle and bg/subtle.",
+          "_sweep": "Aligned 2026-10-07 from the variable library (use_figma)."
         },
         "brandSubtle": {
           "light": "#F3F3F2",
@@ -389,7 +389,8 @@
       "strong": {
         "bg": {
           "light": "#124035",
-          "dark": "#CBE8C5"
+          "dark": "#F2F6F2",
+          "_note": "Dark re-pointed pistache #CBE8C5 -> green/snow #F2F6F2 (2026-10-07 variable library)."
         },
         "text": {
           "light": "#FFFFFF",
@@ -457,7 +458,8 @@
     "scrollbar": {
       "track": {
         "light": "#F2F6F2",
-        "dark": "#124035"
+        "dark": "#8A8A89",
+        "_note": "Dark re-pointed forest #124035 -> neutral/50 #8A8A89 (2026-10-07 variable library)."
       },
       "thumb": {
         "light": "#124035",
@@ -479,7 +481,8 @@
       },
       "bgSelected": {
         "light": "#147D5C",
-        "dark": "#C2F4C4"
+        "dark": "#97F881",
+        "_note": "Dark re-pointed pastel #C2F4C4 -> green/lime #97F881 (2026-10-07 variable library)."
       }
     },
     "slider": {
@@ -532,9 +535,9 @@
       },
       "segmentActive": {
         "light": "#E2E2E2",
-        "dark": "#124035",
+        "dark": "#02271F",
         "_figmaName": "color/toggle/content/segment/active",
-        "_note": "Light changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 142:1638). Dark (forest) unchanged."
+        "_note": "Light changed pistache #CBE8C5 -> neutral/10 #E2E2E2 (2026-07-01 MCP sync, node 142:1638). Dark re-pointed forest #124035 -> brand/ocean #02271F (2026-10-07 variable library)."
       },
       "text": {
         "light": "#02271F",

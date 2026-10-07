@@ -343,7 +343,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
   (the Variants story does). **Changes in dark mode** (Figma `532:2625` has a
   dark resolution): the `[data-theme=dark]` block re-points the three
   `--color-toggle-content-*` tokens — track → `neutral-75`, active segment →
-  `green-forest`, text → `brand-white`. Light is track `neutral-2-5` / segment
+  `brand-ocean` `#02271F` (was `green-forest` until 2026-10-07), text → `brand-white`. Light is track `neutral-2-5` / segment
   `neutral-10` (`#E2E2E2` — changed from `green-pistache` `#CBE8C5` on 2026-07-01
   via MCP sync, node `142:1638`) / text `brand-ocean`. Verified in both modes
   (computed + screenshot): 204×28px, all tokens match Figma, axe 0 violations.
@@ -1492,6 +1492,16 @@ the next pull from Figma doesn't blow them away.
   filled forest chip — the same treatment `button/ghost/bg` already had. Verified
   live: bg `#343432`, border + label lime `#97F881` (9.54:1 on the surface), axe
   0 violations on `Components/Button/Matrix` in dark.
+- **2026-10-07 dark re-points** (variable-library sweep): `--color-bg-muted`
+  forest → `neutral-75` `#545452` (Input/Textarea/Stepper disabled fill;
+  briefly `neutral-50`, rejected because disabled text `#C1C1C1` fell to 1.92:1 —
+  now 4.22:1. Same value as dark `border/subtle` + `bg/subtle`, so a disabled
+  field reads as a borderless filled block and would vanish on a `bg/subtle` surface),
+  `--color-scrollbar-track` forest → `neutral-50` (ScrollArea, Modal, Dropdown),
+  `--color-select-item-bg-selected` pastel → `lime` `#97F881` (SelectItem
+  checked fill + ring), `--color-toggle-content-segment-active` forest →
+  `brand-ocean` `#02271F` (SegmentedToggle), `--color-pill-strong-bg`
+  pistache → `snow` `#F2F6F2` (Pill strong). Light mode unchanged.
 - `--color-border-subtle` light: `#EDEDED` (Neutral-5), dark: `#545452`
   (Neutral-75 — **changed from Forest `#124035` on 2026-07-29** via `305:488`).
   Note this makes it **identical to `--color-border-default` in dark**, so the
@@ -1499,8 +1509,9 @@ the next pull from Figma doesn't blow them away.
   were already only one step apart, neutral-5 vs neutral-10). Practical effect on
   the text fields, which use `border/subtle` for **disabled** and
   `border/default` for resting: in dark those strokes now match — but the
-  disabled state stays unambiguous because its *fill* is still forest via
-  `bg/muted` (verified on `Components/Input/States` in dark). Separately, and
+  disabled state stays unambiguous because its *fill* differs via `bg/muted`
+  (forest until 2026-10-07, now `neutral-75` `#545452` — a filled block, 1.64:1
+  against the `#343432` page vs forest's 1.08:1). Separately, and
   **pre-dating this change**: dark hairlines at `#545452` are only 1.64:1 on the
   `#343432` surface, and a dark text field is identified by that stroke alone
   (its fill matches the page) — below the 3:1 WCAG 1.4.11 asks of component

@@ -30,8 +30,8 @@ const clsx = (...c: Array<string | false | null | undefined>) =>
 
 /**
  * Segmented single-select toggle — the Figma "Toggle of content" (532:2625)
- * content filter (e.g. "All" / "My playbooks"). A pistache-filled active
- * segment slides between two-or-more options on a neutral track.
+ * content filter (e.g. "All" / "My playbooks"). A filled active
+ * segment (neutral-10, brand-ocean in dark) slides between two-or-more options on a neutral track.
  *
  * Built as a `radiogroup` with roving focus (Arrow/Home/End move + select,
  * click selects), matching the OptionList / SelectRow pattern. Light-only —
