@@ -34,6 +34,8 @@
     "tokens:sync": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-tokens.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build:playbooks": "npm run build --prefix \"prototypes/Playbooks app\" -- --base=/playbooks/",
+    "build:vercel": "npm run build-storybook && npm run build:playbooks && rm -rf storybook-static/playbooks && cp -r \"prototypes/Playbooks app/dist\" storybook-static/playbooks",
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
     "typecheck": "tsc --noEmit"
