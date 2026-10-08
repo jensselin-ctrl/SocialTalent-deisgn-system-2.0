@@ -11,7 +11,7 @@ node `423:9305` ("Desktop - 32").
 
 - **React 19** + **TypeScript 5**, **Vite 5** dev server (port 5174 — 5173 is
   taken by `login-flow`).
-- Lives inside the design-system repo at `prototypes/Playbooks app/`. Design
+- Lives inside the design-system repo at `prototypes/playbooks-app/`. Design
   system pulled in via path alias `@design-system` → `../../src` (see
   `vite.config.ts` + `tsconfig.json` paths). Edits in the design-system source
   hot-reload here automatically — same git checkout, same Vercel build.

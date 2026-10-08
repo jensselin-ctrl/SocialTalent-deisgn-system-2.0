@@ -1,4 +1,4 @@
-# Playbooks app
+# playbooks-app
 
 Prototype of the SocialTalent **AI Playbooks** landing page, built on the
 SocialTalent Design System 2.0. Figma source: Agent 2.0, node `423:9305`.

@@ -32,7 +32,7 @@
         "run",
         "dev",
         "--prefix",
-        "prototypes/Playbooks app"
+        "prototypes/playbooks-app"
       ],
       "port": 5174
     },
@@ -43,7 +43,7 @@
         "run",
         "preview",
         "--prefix",
-        "prototypes/Playbooks app",
+        "prototypes/playbooks-app",
         "--",
         "--port",
         "4173",
