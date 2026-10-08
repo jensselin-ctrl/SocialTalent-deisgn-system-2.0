@@ -132,7 +132,7 @@ export type {
 export { AgentBlock } from "./components/AgentBlock";
 export type { AgentBlockProps } from "./components/AgentBlock";
 
-export { JobDescriptionWindow } from "./components/JobDescriptionWindow";
+export { JobDescriptionWindow, DEFAULT_THINKING_TASKS } from "./components/JobDescriptionWindow";
 export type {
   JobDescriptionWindowProps,
   JobDescriptionWindowState,

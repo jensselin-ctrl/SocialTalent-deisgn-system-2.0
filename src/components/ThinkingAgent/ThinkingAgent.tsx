@@ -24,6 +24,10 @@ export interface ThinkingAgentProps extends Omit<HTMLAttributes<HTMLDivElement>,
    *  short pause before the next is typed. Wraps around. Overrides `label` and enables
    *  typewriter mode. */
   tasks?: string[];
+  /** Wrap back to the first task after the last. Defaults to `true`. Pass `false` for staged
+   *  progress copy — the last task types out and then stays on screen (logo and shimmer keep
+   *  running) until the consumer unmounts the indicator. */
+  loopTasks?: boolean;
   /** Time (ms) to keep a fully-written task on screen before clearing it. Defaults to `1600`. */
   taskHoldMs?: number;
   /** Idle gap (ms) between tasks: text faded out, shimmer off, animated logo finishes its
@@ -64,6 +68,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
       orientation = "horizontal",
       label = "Thinking...",
       tasks,
+      loopTasks = true,
       taskHoldMs = 1600,
       taskGapMs = 2500,
       typewriterSpeedMs = 28,
@@ -113,6 +118,8 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
         return;
       }
       if (phase === "holding") {
+        // Non-looping: the last task is final — stay in `holding` indefinitely.
+        if (!loopTasks && taskIndex === (tasks?.length ?? 1) - 1) return;
         const t = setTimeout(() => setPhase("idle"), taskHoldMs);
         return () => clearTimeout(t);
       }
@@ -132,6 +139,8 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
       effectiveTypewriter,
       cycleMode,
       tasks,
+      loopTasks,
+      taskIndex,
       typewriterSpeedMs,
       taskHoldMs,
       taskGapMs,

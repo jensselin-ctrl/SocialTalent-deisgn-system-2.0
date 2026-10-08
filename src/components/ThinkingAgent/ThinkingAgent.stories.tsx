@@ -72,6 +72,15 @@ export const VerticalTaskCycle: Story = {
   },
 };
 
+/** Staged progress — `loopTasks={false}` plays the tasks once and parks on the last one. */
+export const StagedTasks: Story = {
+  args: {
+    orientation: "vertical",
+    loopTasks: false,
+    tasks: ["Reading document...", "Preparing job post...", "Finishing up..."],
+  },
+};
+
 export const CustomLabel: Story = {
   args: { label: "Searching the docs..." },
 };
