@@ -62,6 +62,17 @@ worked it's a no-op. The same guard is in the `login-flow` prototype. The
 login heading is overridden to **"Welcome to Cara's AI
 Playbooks"** (DS `LoginBlock` default is "Welcome to Cara").
 
+**Login experience synced with `login-flow` (2026-10-08, per Jens).**
+`LoginPage.tsx`, `CreatePasswordPage.tsx`, `LoginPage.module.css` and
+`useCascadeLanded.ts` are copied from `prototypes/login-flow/src/` — the only
+intended difference is the `title` override above. That brings in the
+`LoginWelcomeImage` `effect="ripple"` water-ripple photo, the typewriter
+headline gated on the Cascade landing (`typewriterStarted={landed}`), the
+sticky full-height image column, the short-viewport (<700px) block
+alignment and the centred stacked (<900px) block. **When login-flow changes,
+re-copy these four files and re-apply the title** (`diff` the two `src/`
+folders to confirm nothing else drifted).
+
 Inside the app, `App.tsx` also holds a `useState<Playbook | null>`. Clicking a
 card on the landing (`onOpenPlaybook`) sets it → an editor renders; the
 editor's sidebar **home** item calls `onBack` → back to the landing. The

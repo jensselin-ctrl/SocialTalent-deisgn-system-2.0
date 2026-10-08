@@ -33,6 +33,11 @@
   align-items: stretch;
   min-width: 0;
   animation: fadeIn 1400ms ease-out both;
+  /* The image card always fits the window: pin the column to the viewport
+     and let only the left column scroll when it overflows. */
+  position: sticky;
+  top: 0;
+  height: 100vh;
 }
 
 /* The waterfall itself is the design system's <Cascade> — LoginPage wraps the
@@ -70,6 +75,15 @@
   height: 100%;
 }
 
+/* Short viewports in the two-column layout: pull the login block up so its
+   top aligns with the top of the image card (the card sits var(--space-4)
+   below the page edge, inside LoginWelcomeImage's own padding). */
+@media (min-width: 901px) and (max-height: 699px) {
+  .leftColumn {
+    padding-block: var(--space-4) 80px;
+  }
+}
+
 @media (max-width: 900px) {
   .page {
     grid-template-columns: 1fr;
@@ -86,9 +100,17 @@
     margin-left: 0;
   }
 
+  /* Stacked layout centers the login block under the image. */
+  .blockSlot {
+    justify-content: center;
+  }
+
   .rightColumn {
     order: 1;
     min-height: 320px;
+    /* Stacked layout scrolls as one page — no pinning. */
+    position: static;
+    height: auto;
   }
 
   .imageFill {
