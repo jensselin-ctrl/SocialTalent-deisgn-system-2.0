@@ -1,0 +1,20 @@
+.anchor {
+  display: inline-flex;
+}
+
+/* Portaled to <body>, fixed from the avatar's rect (left/bottom set inline).
+   Same z-index and 120ms opacity fade as the TooltipTrigger floater it
+   replaces, so the hover affordance keeps its existing feel. */
+.floater {
+  z-index: 1100;
+  animation: userMenuFadeIn 120ms ease-out;
+}
+
+@keyframes userMenuFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floater { animation: none; }
+}

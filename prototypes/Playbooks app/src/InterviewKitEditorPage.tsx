@@ -5,7 +5,6 @@ import {
   type ToggleBlock,
   Sidebar,
   SidebarItem,
-  Initials,
   TooltipTrigger,
   PreviewHeader,
   AgentBlock,
@@ -22,6 +21,7 @@ import {
   type DropdownOption,
   type ScoringRubricItem,
 } from "@design-system";
+import { UserMenu } from "./UserMenu";
 import type { Playbook } from "./playbooks.data";
 import { CompanyGuidelinesModal } from "./CompanyGuidelinesModal";
 import { InterviewPlanDoc } from "./InterviewPlanDoc";
@@ -36,7 +36,6 @@ const BLOCKS_LOADING_MS = 1500;
 // Deploy simulates work: a soft logo-animation overlay before the success toast.
 const DEPLOY_MS = 2200;
 
-const USER_NAME = "Gavin Fogarty";
 
 const NAV: { id: string; icon: IconName; label: string }[] = [
   { id: "home", icon: "home", label: "Home" },
@@ -377,9 +376,7 @@ export function InterviewKitEditorPage({ onBack }: InterviewKitEditorPageProps) 
           <>
             <SidebarItem icon="ai-powered" label="Agents" onClick={() => {}} />
             <SidebarItem icon="admin" label="Settings" onClick={() => {}} />
-            <TooltipTrigger content={USER_NAME} placement="right" size="sm">
-              <Initials name={USER_NAME} aria-label={USER_NAME} tabIndex={0} role="button" />
-            </TooltipTrigger>
+            <UserMenu />
           </>
         }
       >

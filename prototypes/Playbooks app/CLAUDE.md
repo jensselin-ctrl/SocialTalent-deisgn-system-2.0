@@ -74,8 +74,24 @@ every other card opens `PlaybookEditorPage` — the Job-Post design (Figma
 
 - **`Sidebar` + `SidebarItem` + `Initials`** — the 64px icon rail. Logo defaults
   to `st-icon`; nav = home / edit-pencil / email / data-sources / grid; footer =
-  `ai-powered` + `my-settings` + a "GF" `Initials` avatar (wrapped in a right
-  `TooltipTrigger`, mirroring the Sidebar story).
+  `ai-powered` + `my-settings` + the account avatar, `UserMenu.tsx` (shared by
+  all three pages; replaced the name tooltip 2026-10-08, per Jens).
+- **`UserMenu` (`UserMenu.tsx`) — account popover.** Hovering (or focusing +
+  Enter/Space, or clicking) the "GF" `Initials` opens the DS `UserMenuCard`,
+  portaled + `position: fixed` 8px right of the **sidebar rail** (not the
+  avatar — so it never overlaps the rail edge) and bottom-aligned with the
+  avatar. A 150ms close grace lets the pointer cross the gap; Escape closes.
+  The avatar and the card's `UserTag` both derive from one `USER_NAME`
+  ("Gavin Fogarty"), so the initials always match the card. Two sample orgs
+  (single-select, local state), version `v2.1.10`, Sign out just closes.
+- **Dark mode (`theme.ts`).** The card's Dark mode switch drives an app-wide
+  store that writes `data-theme` on `<html>` (the DS `[data-theme="dark"]`
+  token block does the rest) and persists to localStorage
+  (`playbooks-theme`); first load follows the OS preference. Since this sets
+  an explicit `data-theme`, the app no longer relies on the tokens'
+  `prefers-color-scheme` fallback block. Verified 2026-10-08: hover opens at
+  x=72 (rail 64 + 8), toggling flips the page to `#343432` with the card
+  open, leave/Escape close, 0 console errors.
 - **`SegmentedToggle`** — the All / My playbooks filter (top-right). Drives the
   `filter` state.
 - **`PlaybookOption`** — `featured` variant for the "Featured" row
