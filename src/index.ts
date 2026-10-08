@@ -74,7 +74,7 @@ export { CreatePasswordBlock } from "./components/CreatePasswordBlock";
 export type { CreatePasswordBlockProps } from "./components/CreatePasswordBlock";
 
 export { ThinkingAgent } from "./components/ThinkingAgent";
-export type { ThinkingAgentProps } from "./components/ThinkingAgent";
+export type { ThinkingAgentProps, ThinkingAgentOrientation } from "./components/ThinkingAgent";
 
 export { UserMessage } from "./components/UserMessage";
 export type { UserMessageProps, UserMessageSize } from "./components/UserMessage";
