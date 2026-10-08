@@ -2,16 +2,14 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import {
   Sidebar,
   SidebarItem,
-  Initials,
-  TooltipTrigger,
   SegmentedToggle,
   PlaybookOption,
   type IconName,
 } from "@design-system";
+import { UserMenu } from "./UserMenu";
 import { FEATURED, SECTIONS, type Playbook } from "./playbooks.data";
 import styles from "./PlaybooksPage.module.css";
 
-const USER_NAME = "Gavin Fogarty";
 
 const NAV: { id: string; icon: IconName; label: string }[] = [
   { id: "home", icon: "home", label: "Home" },
@@ -105,9 +103,7 @@ export function PlaybooksPage({ onOpenPlaybook }: PlaybooksPageProps = {}) {
           <>
             <SidebarItem icon="ai-powered" label="Agents" onClick={() => {}} />
             <SidebarItem icon="admin" label="Settings" onClick={() => {}} />
-            <TooltipTrigger content={USER_NAME} placement="right" size="sm">
-              <Initials name={USER_NAME} aria-label={USER_NAME} tabIndex={0} role="button" />
-            </TooltipTrigger>
+            <UserMenu />
           </>
         }
       >
