@@ -58,6 +58,12 @@ export const DEFAULT_THINKING_TASKS = [
   "Finishing up...",
 ];
 
+/** Staged-task pacing, tighter than ThinkingAgent's chat defaults (1600 / 2500)
+ *  so all three default steps land inside a ~4s generation: each step types
+ *  (~0.5s), holds 800ms, then a 300ms blank beat — step 3 is on screen by ~3.7s. */
+const THINKING_TASK_HOLD_MS = 800;
+const THINKING_TASK_GAP_MS = 300;
+
 const clsx = (...c: Array<string | false | null | undefined>) =>
   c.filter(Boolean).join(" ");
 
@@ -135,6 +141,8 @@ export const JobDescriptionWindow = forwardRef<HTMLElement, JobDescriptionWindow
                 orientation="vertical"
                 tasks={thinkingTasks}
                 loopTasks={false}
+                taskHoldMs={THINKING_TASK_HOLD_MS}
+                taskGapMs={THINKING_TASK_GAP_MS}
                 aria-label={thinkingLabel}
               />
             )}
