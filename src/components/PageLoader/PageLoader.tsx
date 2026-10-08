@@ -40,7 +40,7 @@ export interface PageLoaderProps {
 /**
  * Full-page loading view: the animated SocialTalent logo centred on
  * `bg/default`. Promoted from the identical `LoadingPage` hand-rolled in
- * both prototypes (login-flow + Playbooks app).
+ * both prototypes (login-flow + playbooks-app).
  */
 export const PageLoader = forwardRef<HTMLDivElement, PageLoaderProps>(function PageLoader(
   { label = "Loading", size = "lg", speed, overlay = false, statusText, children, className, style },
