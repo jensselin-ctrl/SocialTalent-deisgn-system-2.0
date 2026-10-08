@@ -223,7 +223,7 @@ and fixed 4 real issues (unused imports + a useless regex escape in
 | `RequirementItem` | ✓ | `Components/RequirementItem/BothStates`, `Components/RequirementItem/PasswordChecklist` | `438:737` |
 | `ForgotPasswordBlock` | ✓ | `Components/ForgotPasswordBlock/Default` | `434:484` |
 | `CreatePasswordBlock` | ✓ | `Components/CreatePasswordBlock/Default` | `438:552` + `438:782` |
-| `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` |
+| `ThinkingAgent` | ✓ | `Components/ThinkingAgent/Default`, `…/Vertical`, `…/Orientations`, `…/VerticalTaskCycle`, `…/CustomLabel`, `…/TypewriterOnce`, `…/NoShimmer`, `…/Paused`, `…/TaskCycle`, `…/InChatThread`, `…/RotatingLabels` | `335:1021` — `Property 1=horizontal` `335:1020` (default) + `Property 1=vertical` `1098:1908` (added 2026-10-08 → `orientation="vertical"`: column, 32px `LogoLoop size="md"` over a centred body/xs label, same `space/4` 12px gap; measured 53×60 vs Figma 54×60, horizontal 89×24 vs 90×24 — the 1px is label text-width rounding) |
 | `UserMessage` | ✓ | `Components/UserMessage/Default`, `…/Small`, `…/ShortMessage`, `…/BothSizes`, `…/InChatThread` | `337:1030` |
 | `ChatInput` | ✓ | `Components/ChatInput/Default`, `…/WithText`, `…/Recording`, `…/WithAttachment`, `…/Attachments`, `…/WithDisclaimer`, `…/Playground` | `330:1503` + `328:1002` (CTA states) + `330:2097` (disclaimer wrapper) + `503:1414` (Variant5 — file attachment) |
 | `Initials` | ✓ | `Components/Initials/Playground`, `…/States`, `…/FromName` | `494:1443` (Default) + `494:1447` (Hover) |

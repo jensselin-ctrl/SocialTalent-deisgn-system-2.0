@@ -12,7 +12,12 @@ import { LogoLoop, type LogoLoopHandle } from "../LogoLoop/LogoLoop";
 import styles from "./ThinkingAgent.module.css";
 import shimmerStyles from "../../styles/textShimmer.module.css";
 
+export type ThinkingAgentOrientation = "horizontal" | "vertical";
+
 export interface ThinkingAgentProps extends Omit<HTMLAttributes<HTMLDivElement>, "aria-label"> {
+  /** Layout. `horizontal` (default) = 24px logo beside the label; `vertical` = 32px logo
+   *  stacked above a centred label (Figma `1098:1908`). */
+  orientation?: ThinkingAgentOrientation;
   /** Static status label. Ignored when `tasks` is provided. Defaults to `"Thinking..."`. */
   label?: ReactNode;
   /** List of task strings to cycle through. Each is typed out, held, then cleared for a
@@ -51,11 +56,12 @@ type Phase = "writing" | "holding" | "idle";
  * Animated ST logo (LogoLoop) + a shimmering label. Optionally cycles through a
  * list of `tasks`, typing each one out, holding, then pausing for a beat (logo
  * frozen at frame 0, no text) before the next is typed.
- * Matches Figma node 335:1021.
+ * Matches Figma node 335:1021 (`horizontal` 335:1020, `vertical` 1098:1908).
  */
 export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
   function ThinkingAgent(props, ref) {
     const {
+      orientation = "horizontal",
       label = "Thinking...",
       tasks,
       taskHoldMs = 1600,
@@ -190,7 +196,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
     return (
       <div
         ref={ref}
-        className={clsx(styles.root, className)}
+        className={clsx(styles.root, orientation === "vertical" && styles.vertical, className)}
         role="status"
         aria-label={ariaLabel}
         {...rest}
@@ -199,7 +205,7 @@ export const ThinkingAgent = forwardRef<HTMLDivElement, ThinkingAgentProps>(
           <span className={styles.logoWrap}>
             <LogoLoop
               ref={logoRef}
-              size="sm"
+              size={orientation === "vertical" ? "md" : "sm"}
               autoplay={!paused}
               loop={!paused}
               onLoopComplete={handleLoopComplete}

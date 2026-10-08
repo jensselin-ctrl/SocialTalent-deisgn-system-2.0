@@ -4,6 +4,16 @@
   gap: var(--space-4);
 }
 
+/* Figma 1098:1908 — 32px logo stacked over a centred label, same 12px gap. */
+.vertical {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vertical .label {
+  text-align: center;
+}
+
 .logoWrap {
   display: inline-flex;
 }

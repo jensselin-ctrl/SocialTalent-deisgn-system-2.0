@@ -6,6 +6,7 @@ const meta: Meta<typeof ThinkingAgent> = {
   title: "Components/ThinkingAgent",
   component: ThinkingAgent,
   args: {
+    orientation: "horizontal",
     label: "Thinking...",
     paused: false,
     shimmer: true,
@@ -14,6 +15,7 @@ const meta: Meta<typeof ThinkingAgent> = {
     taskGapMs: 2500,
   },
   argTypes: {
+    orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     label: { control: "text" },
     paused: { control: "boolean" },
     shimmer: { control: "boolean" },
@@ -30,7 +32,8 @@ const meta: Meta<typeof ThinkingAgent> = {
           "Animated `LogoLoop` (size `sm`, 24 px) + a `body/xs` label. The label can shimmer (gradient sweep) " +
           "and optionally typewriter-reveal. Pass `tasks` to cycle through several task strings — each is " +
           "written out, held briefly, cleared, then the next is written. " +
-          "Mirrors Figma node `335:1021`.",
+          "`orientation=\"vertical\"` stacks a 32 px logo above a centred label. " +
+          "Mirrors Figma node `335:1021` (horizontal `335:1020`, vertical `1098:1908`).",
       },
     },
   },
@@ -41,6 +44,33 @@ type Story = StoryObj<typeof ThinkingAgent>;
 
 /** Static label with the gradient shimmer running across it. */
 export const Default: Story = {};
+
+/** Vertical — 32 px logo stacked above a centred label (Figma `1098:1908`). */
+export const Vertical: Story = {
+  args: { orientation: "vertical" },
+};
+
+/** Both orientations side by side. */
+export const Orientations: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", gap: 48, alignItems: "center" }}>
+      <ThinkingAgent {...args} orientation="horizontal" />
+      <ThinkingAgent {...args} orientation="vertical" />
+    </div>
+  ),
+};
+
+/** Vertical with cycling tasks — the label stays centred as each task types out. */
+export const VerticalTaskCycle: Story = {
+  args: {
+    orientation: "vertical",
+    tasks: [
+      "Searching candidate database...",
+      "Matching role requirements...",
+      "Ranking by fit score...",
+    ],
+  },
+};
 
 export const CustomLabel: Story = {
   args: { label: "Searching the docs..." },
